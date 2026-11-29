@@ -1382,10 +1382,10 @@
   }
 
   .board-inner-clip {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    width: 100%;
+    height: 100%;
     border-radius: 8px;
-    overflow: hidden;
   }
 
   .ludo-15 {
@@ -1396,6 +1396,8 @@
     height: 100%;
     position: relative;
     z-index: 1;
+    border-radius: 8px;
+    overflow: hidden;
   }
 
   .sq {
@@ -1449,68 +1451,68 @@
     pointer-events: none;
   }
 
-  /* ================= CLEAN GLOSSY GOTI — EXACT 1:1 PROPORTION & ZERO CLIPPING ================= */
+  /* ================= STRICTLY CONTAINED GLOSSY GOTI INSIDE KHAND ================= */
   .gem-goti {
     position: absolute;
-    width: 7.4%;
-    height: 7.4%;
-    transform: translate(-50%, -52%) scale(var(--g-scale, 1));
+    width: 6.8%;
+    height: 6.8%;
+    transform: translate(-50%, -50%) scale(var(--g-scale, 1));
     pointer-events: auto;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.52));
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
     transition: left 0.12s linear, top 0.12s linear;
   }
 
   .gem-goti.goti-fear {
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
     z-index: 7;
   }
 
   .gem-goti.goti-killer {
-    filter: drop-shadow(0 0 7px rgba(255, 42, 85, 0.85)) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 0 6px rgba(255, 42, 85, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
     z-index: 8;
   }
 
   .gem-goti.can-pick {
     animation: gotiPickPopUp 0.62s ease-in-out infinite alternate !important;
-    filter: drop-shadow(0 0 7px #ffea00) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.68));
+    filter: drop-shadow(0 0 6px #ffea00) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
     z-index: 12 !important;
   }
 
   .gem-goti.can-pick::before {
     content: "";
     position: absolute;
-    bottom: -4%;
+    bottom: -2%;
     left: 50%;
-    width: 112%;
-    height: 36%;
+    width: 102%;
+    height: 28%;
     transform: translateX(-50%);
     border-radius: 50%;
-    border: 2px solid #ffea00;
-    background: radial-gradient(circle, rgba(255, 234, 0, 0.42), transparent 72%);
-    box-shadow: 0 0 8px rgba(255, 234, 0, 0.85);
+    border: 1.8px solid #ffea00;
+    background: radial-gradient(circle, rgba(255, 234, 0, 0.4), transparent 72%);
+    box-shadow: 0 0 6px rgba(255, 234, 0, 0.8);
     animation: pickRingPulse 0.62s ease-in-out infinite alternate;
     pointer-events: none;
   }
 
   @keyframes pickRingPulse {
     0%   { transform: translateX(-50%) scale(0.92); opacity: 0.72; }
-    100% { transform: translateX(-50%) scale(1.10); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1.06); opacity: 1; }
   }
 
   @keyframes gotiPickPopUp {
-    0%   { transform: translate(-50%, -52%) scale(1.04); }
-    100% { transform: translate(-50%, -58%) scale(1.12); }
+    0%   { transform: translate(-50%, -50%) scale(1.02); }
+    100% { transform: translate(-50%, -55%) scale(1.08); }
   }
 
   .gem-goti.is-moving {
-    transform: translate(-50%, -58%) scale(1.14) !important;
+    transform: translate(-50%, -54%) scale(1.1) !important;
     animation: none !important;
     z-index: 13 !important;
-    filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
   }
 
   .gem-goti svg {
@@ -1521,18 +1523,18 @@
 
   .pin-emo-tag {
     position: absolute;
-    top: -12px;
+    top: -9px;
     left: 50%;
     transform: translateX(-50%);
     background: #ffffff;
     color: #0f172a;
-    border: 1.4px solid #1e293b;
+    border: 1.2px solid #1e293b;
     border-radius: 999px;
-    padding: 0 4px;
-    font-size: 9px;
+    padding: 0 3px;
+    font-size: 7.5px;
     font-weight: 900;
-    line-height: 1.2;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    line-height: 1.15;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     white-space: nowrap;
     z-index: 14;
   }
@@ -2347,7 +2349,7 @@
           <div id="ludoGrid15" class="ludo-15"></div>
 
           <svg class="board-overlay-svg" viewBox="0 0 1500 1500">
-            <!-- Red Yard (Rows 0..5, Cols 0..5 -> 0..600) -->
+            <!-- Red Yard -->
             <rect x="80" y="80" width="440" height="440" rx="28" fill="#ffffff" stroke="#991b1b" stroke-width="10"/>
             <rect x="98" y="98" width="404" height="404" rx="20" fill="#fff5f5" stroke="#fecdd3" stroke-width="4"/>
             <circle cx="215" cy="215" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
@@ -2355,7 +2357,7 @@
             <circle cx="215" cy="385" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
             <circle cx="385" cy="385" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
 
-            <!-- Green Yard (Rows 0..5, Cols 9..14 -> 900..1500) -->
+            <!-- Green Yard -->
             <rect x="980" y="80" width="440" height="440" rx="28" fill="#ffffff" stroke="#065f46" stroke-width="10"/>
             <rect x="998" y="98" width="404" height="404" rx="20" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="4"/>
             <circle cx="1115" cy="215" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
@@ -2363,7 +2365,7 @@
             <circle cx="1115" cy="385" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
             <circle cx="1285" cy="385" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
 
-            <!-- Blue Yard (Rows 9..14, Cols 0..5 -> 900..1500 Y, 0..600 X) -->
+            <!-- Blue Yard -->
             <rect x="80" y="980" width="440" height="440" rx="28" fill="#ffffff" stroke="#075985" stroke-width="10"/>
             <rect x="98" y="998" width="404" height="404" rx="20" fill="#f0f9ff" stroke="#bae6fd" stroke-width="4"/>
             <circle cx="215" cy="1115" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
@@ -2371,7 +2373,7 @@
             <circle cx="215" cy="1285" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
             <circle cx="385" cy="1285" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
 
-            <!-- Yellow Yard (Rows 9..14, Cols 9..14 -> 900..1500 Y, 900..1500 X) -->
+            <!-- Yellow Yard -->
             <rect x="980" y="980" width="440" height="440" rx="28" fill="#ffffff" stroke="#92400e" stroke-width="10"/>
             <rect x="998" y="998" width="404" height="404" rx="20" fill="#fefce8" stroke="#fef08a" stroke-width="4"/>
             <circle cx="1115" cy="1115" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
@@ -2379,7 +2381,7 @@
             <circle cx="1115" cy="1285" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
             <circle cx="1285" cy="1285" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
 
-            <!-- Center Home Triangles (Rows 6..8, Cols 6..8 -> 600..900) -->
+            <!-- Center Home Triangles -->
             <polygon points="600,600 900,600 750,750" fill="#10b981" stroke="#1e293b" stroke-width="7"/>
             <polygon points="900,600 900,900 750,750" fill="#eab308" stroke="#1e293b" stroke-width="7"/>
             <polygon points="900,900 600,900 750,750" fill="#0284c7" stroke="#1e293b" stroke-width="7"/>
@@ -2461,7 +2463,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "dlr_pro_studio_v30";
+  const STORAGE_KEY = "dlr_pro_studio_v31";
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
     name: "राजा खिलाड़ी",
     gems: 150,
@@ -2616,7 +2618,6 @@
 
   const SAFE_SPOTS = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 
-  /* Exact SVG circle centers in 1500x1500 converted to percentage */
   const YARD_SPOT_PCT = {
     red:    [[215 / 15, 215 / 15], [385 / 15, 215 / 15], [215 / 15, 385 / 15], [385 / 15, 385 / 15]],
     green:  [[1115 / 15, 215 / 15], [1285 / 15, 215 / 15], [1115 / 15, 385 / 15], [1285 / 15, 385 / 15]],
@@ -3206,36 +3207,11 @@
     return `<div class="pip-grid">${dots}</div>`;
   }
 
-  /* ================= CLEAN GLOSSY STUDIO GOTI ================= */
   const STUDIO_GOTI_PALETTE = {
-    red: {
-      hi: "#ffb3ba",
-      top: "#ff4757",
-      mid: "#d61c2e",
-      low: "#7c0a16",
-      beak: "#ffd166"
-    },
-    green: {
-      hi: "#bbf7d0",
-      top: "#10b981",
-      mid: "#059669",
-      low: "#064e3b",
-      beak: "#fde047"
-    },
-    blue: {
-      hi: "#bae6fd",
-      top: "#0ea5e9",
-      mid: "#0284c7",
-      low: "#0c4a6e",
-      beak: "#fde047"
-    },
-    yellow: {
-      hi: "#fef9c3",
-      top: "#facc15",
-      mid: "#eab308",
-      low: "#854d0e",
-      beak: "#fff7ed"
-    }
+    red:    { hi: "#ffb3ba", top: "#ff4757", mid: "#d61c2e", low: "#7c0a16", beak: "#ffd166" },
+    green:  { hi: "#bbf7d0", top: "#10b981", mid: "#059669", low: "#064e3b", beak: "#fde047" },
+    blue:   { hi: "#bae6fd", top: "#0ea5e9", mid: "#0284c7", low: "#0c4a6e", beak: "#fde047" },
+    yellow: { hi: "#fef9c3", top: "#facc15", mid: "#eab308", low: "#854d0e", beak: "#fff7ed" }
   };
 
   function buildCuteGotiSvg(color, uid, mood = "smile") {
@@ -3325,7 +3301,6 @@
     `;
   }
 
-  /* ================= FEAR & KILLER THREAT RADAR ================= */
   function computeThreatStates() {
     const fearMap = {};
     const killerMap = {};
@@ -3382,7 +3357,6 @@
     );
   }
 
-  /* ================= GRAND VICTORY FIREWORKS ================= */
   function startFireworksCelebration(durationMs = 0) {
     stopFireworksCelebration();
     const overlay = document.getElementById("victoryOverlay");
@@ -4309,11 +4283,12 @@
     return TRACK_52[(COLOR_START[color] + step) % 52];
   }
 
+  /* Tight sub-cell offsets so grouped tokens stay strictly inside their single 1/15 cell */
   const CLUSTER_OFFSETS = [
     [[0, 0]],
-    [[-1.0, 0], [1.0, 0]],
-    [[-1.0, -0.55], [1.0, -0.55], [0, 0.65]],
-    [[-1.0, -0.6], [1.0, -0.6], [-1.0, 0.65], [1.0, 0.65]]
+    [[-0.65, 0], [0.65, 0]],
+    [[-0.65, -0.45], [0.65, -0.45], [0, 0.52]],
+    [[-0.65, -0.5], [0.65, -0.5], [-0.65, 0.52], [0.65, 0.52]]
   ];
 
   const GOLD_STAR_SVG = `<svg width="68%" height="68%" viewBox="0 0 24 24"><polygon points="12,2 15,8.5 22,9.3 16.8,14 18.2,21 12,17.5 5.8,21 7.2,14 2,9.3 9,8.5" fill="#ffca28" stroke="#92400e" stroke-width="1.5"/></svg>`;
@@ -4397,7 +4372,7 @@
 
     allTokens.forEach(item => {
       const { col, step, idx, xy } = item;
-      let leftPct, topPct, scaleVal = 1;
+      let leftPct, topPct, scaleVal = 0.94;
 
       if (step === -1) {
         [leftPct, topPct] = YARD_SPOT_PCT[col][idx];
@@ -4409,9 +4384,9 @@
         const slot = group.indexOf(item);
         const count = Math.min(4, group.length);
         const [dx, dy] = CLUSTER_OFFSETS[count - 1][slot % 4];
-        leftPct = Math.min(94.5, Math.max(5.5, baseLeft + dx));
-        topPct = Math.min(94.5, Math.max(6.2, baseTop + dy));
-        if (count > 1) scaleVal = 0.78;
+        leftPct = Math.min(95.5, Math.max(4.5, baseLeft + dx));
+        topPct = Math.min(95.5, Math.max(4.8, baseTop + dy));
+        if (count > 1) scaleVal = 0.72;
       }
 
       const tKey = `${col}-${idx}`;
