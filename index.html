@@ -356,14 +356,14 @@
 
   .splash-pawn-badge {
     position: absolute;
-    width: 32px;
-    height: 38px;
+    width: 34px;
+    height: 40px;
     filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.68));
     z-index: 3;
   }
 
-  .spb-left  { left: -18px; bottom: 8px; animation: badgeFloat 1.5s ease-in-out infinite; }
-  .spb-right { right: -18px; top: 8px; animation: badgeFloat 1.5s ease-in-out 0.35s infinite; }
+  .spb-left  { left: -19px; bottom: 8px; animation: badgeFloat 1.5s ease-in-out infinite; }
+  .spb-right { right: -19px; top: 8px; animation: badgeFloat 1.5s ease-in-out 0.35s infinite; }
 
   .splash-mini-die {
     position: absolute;
@@ -742,10 +742,10 @@
     filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.68));
   }
 
-  .dp-r { width: 29px; height: 35px; left: 45px; top: 2px; }
-  .dp-g { width: 29px; height: 35px; right: 45px; top: 2px; }
-  .dp-b { width: 37px; height: 45px; left: 23px; bottom: 0px; z-index: 3; }
-  .dp-y { width: 37px; height: 45px; right: 23px; bottom: 0px; z-index: 3; }
+  .dp-r { width: 32px; height: 38px; left: 43px; top: 0px; }
+  .dp-g { width: 32px; height: 38px; right: 43px; top: 0px; }
+  .dp-b { width: 40px; height: 48px; left: 21px; bottom: -2px; z-index: 3; }
+  .dp-y { width: 40px; height: 48px; right: 21px; bottom: -2px; z-index: 3; }
 
   .dio-dice {
     position: absolute;
@@ -1447,11 +1447,11 @@
     pointer-events: none;
   }
 
-  /* ================= CUTE & UNIQUE GOTIS — BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
+  /* ================= LITTLE CUTE BALLOON GOTIS — BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
   .gem-goti {
     position: absolute;
-    width: 8.2%;
-    height: 9.0%;
+    width: 8.6%;
+    height: 9.8%;
     transform: translate(-50%, -74%) scale(var(--g-scale, 1));
     pointer-events: auto;
     cursor: pointer;
@@ -1481,10 +1481,10 @@
   .gem-goti.can-pick::before {
     content: "";
     position: absolute;
-    bottom: 8%;
+    bottom: 6%;
     left: 50%;
-    width: 116%;
-    height: 44%;
+    width: 114%;
+    height: 38%;
     transform: translateX(-50%);
     border-radius: 50%;
     border: 2px solid #ffea00;
@@ -1668,8 +1668,8 @@
   }
 
   .vic-pawn-dance {
-    width: 46px;
-    height: 54px;
+    width: 48px;
+    height: 56px;
     animation: gotiPickPopUp 0.55s ease-in-out infinite alternate;
   }
 
@@ -2456,7 +2456,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "dlr_pro_studio_v25";
+  const STORAGE_KEY = "dlr_pro_studio_v26";
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
     name: "राजा खिलाड़ी",
     gems: 150,
@@ -3211,69 +3211,74 @@
     return `<div class="pip-grid">${dots}</div>`;
   }
 
-  /* ================= CUTE & UNIQUE GLOSSY GOTI DESIGN ================= */
-  const CUTE_PAWN_PALETTE = {
-    red:    { top: "#ffc2c9", mid: "#ff2a55", deep: "#880e4f", rim: "#fff1f2", blush: "#ff85a1" },
-    green:  { top: "#a7f3d0", mid: "#10b981", deep: "#064e3b", rim: "#ecfdf5", blush: "#fb7185" },
-    blue:   { top: "#bae6fd", mid: "#0ea5e9", deep: "#0c4a6e", rim: "#f0f9ff", blush: "#f472b6" },
-    yellow: { top: "#fef08a", mid: "#facc15", deep: "#854d0e", rim: "#fefce8", blush: "#fb7185" }
+  /* ================= LITTLE CUTE BALLOON GOTI WITH BIG EYES & SMILE ================= */
+  const BALLOON_GOTI_PALETTE = {
+    red:    { hi: "#ffe4e6", main: "#ff2a55", shade: "#9f1239", rim: "#fff1f2", cheek: "#ff758f", knot: "#be123c" },
+    green:  { hi: "#d1fae5", main: "#10b981", shade: "#065f46", rim: "#ecfdf5", cheek: "#fb7185", knot: "#047857" },
+    blue:   { hi: "#e0f2fe", main: "#0ea5e9", shade: "#075985", rim: "#f0f9ff", cheek: "#f472b6", knot: "#0369a1" },
+    yellow: { hi: "#fef9c3", main: "#facc15", shade: "#a16207", rim: "#fefce8", cheek: "#fb7185", knot: "#ca8a04" }
   };
 
-  function buildCuteGotiSvg(color, uid, mood = "cute") {
-    const p = CUTE_PAWN_PALETTE[color];
-    const gBody = `cgb_${color}_${uid}`;
-    const gHead = `cgh_${color}_${uid}`;
-    const gGold = `cgg_${color}_${uid}`;
+  function buildCuteGotiSvg(color, uid, mood = "smile") {
+    const p = BALLOON_GOTI_PALETTE[color];
+    const gBalloon = `bln_${color}_${uid}`;
+    const gGold = `blg_${color}_${uid}`;
 
-    let eyesMarkup = `
-      <circle cx="27.2" cy="18.2" r="2.35" fill="#1e1b4b"/>
-      <circle cx="36.8" cy="18.2" r="2.35" fill="#1e1b4b"/>
-      <circle cx="26.4" cy="17.3" r="0.9" fill="#ffffff"/>
-      <circle cx="36.0" cy="17.3" r="0.9" fill="#ffffff"/>
-      <ellipse cx="23.5" cy="20.6" rx="2.3" ry="1.25" fill="${p.blush}" opacity="0.72"/>
-      <ellipse cx="40.5" cy="20.6" rx="2.3" ry="1.25" fill="${p.blush}" opacity="0.72"/>
-      <path d="M29.6 21.3 Q32 23.4 34.4 21.3" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    /* Default: Big cute eyes + sweet smile */
+    let faceMarkup = `
+      <ellipse cx="25.8" cy="28.2" rx="4.6" ry="5.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+      <ellipse cx="38.2" cy="28.2" rx="4.6" ry="5.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+      <circle cx="26.2" cy="28.6" r="2.7" fill="#1e1b4b"/>
+      <circle cx="37.8" cy="28.6" r="2.7" fill="#1e1b4b"/>
+      <circle cx="25.0" cy="27.0" r="1.35" fill="#ffffff"/>
+      <circle cx="36.6" cy="27.0" r="1.35" fill="#ffffff"/>
+      <circle cx="27.4" cy="30.0" r="0.65" fill="#ffffff"/>
+      <circle cx="39.0" cy="30.0" r="0.65" fill="#ffffff"/>
+      <ellipse cx="20.2" cy="32.4" rx="2.9" ry="1.65" fill="${p.cheek}" opacity="0.82"/>
+      <ellipse cx="43.8" cy="32.4" rx="2.9" ry="1.65" fill="${p.cheek}" opacity="0.82"/>
+      <path d="M27.6 34.4 Q32 39.2 36.4 34.4" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
     `;
 
-    if (mood === "killer") {
-      eyesMarkup = `
-        <circle cx="27.2" cy="18.2" r="2.35" fill="#1e1b4b"/>
-        <circle cx="36.8" cy="18.2" r="2.35" fill="#1e1b4b"/>
-        <path d="M24.5 15.2 L29.5 16.8" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M39.5 15.2 L34.5 16.8" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M29.4 21.8 Q32 20.1 34.6 21.8" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    if (mood === "happy") {
+      faceMarkup = `
+        <path d="M22.2 28.8 Q25.8 25.0 29.4 28.8" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+        <path d="M34.6 28.8 Q38.2 25.0 41.8 28.8" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+        <ellipse cx="20.2" cy="32.2" rx="3.1" ry="1.75" fill="${p.cheek}" opacity="0.88"/>
+        <ellipse cx="43.8" cy="32.2" rx="3.1" ry="1.75" fill="${p.cheek}" opacity="0.88"/>
+        <path d="M27.0 33.8 Q32 40.5 37.0 33.8 Z" fill="#ff4d6d" stroke="#1e1b4b" stroke-width="1.5" stroke-linejoin="round"/>
+      `;
+    } else if (mood === "killer") {
+      faceMarkup = `
+        <ellipse cx="25.8" cy="28.6" rx="4.4" ry="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+        <ellipse cx="38.2" cy="28.6" rx="4.4" ry="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+        <circle cx="26.2" cy="29.0" r="2.5" fill="#1e1b4b"/>
+        <circle cx="37.8" cy="29.0" r="2.5" fill="#1e1b4b"/>
+        <circle cx="25.1" cy="27.6" r="1.2" fill="#ffffff"/>
+        <circle cx="36.7" cy="27.6" r="1.2" fill="#ffffff"/>
+        <path d="M21.5 24.4 L29.5 26.8" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round"/>
+        <path d="M42.5 24.4 L34.5 26.8" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round"/>
+        <path d="M28.2 35.6 Q32 33.2 35.8 35.6" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
       `;
     } else if (mood === "fear") {
-      eyesMarkup = `
-        <circle cx="27.2" cy="18.0" r="2.65" fill="#1e1b4b"/>
-        <circle cx="36.8" cy="18.0" r="2.65" fill="#1e1b4b"/>
-        <circle cx="26.2" cy="17.0" r="1.05" fill="#ffffff"/>
-        <circle cx="35.8" cy="17.0" r="1.05" fill="#ffffff"/>
-        <ellipse cx="32" cy="21.8" rx="1.6" ry="2.0" fill="#1e1b4b"/>
-      `;
-    } else if (mood === "happy") {
-      eyesMarkup = `
-        <path d="M25.0 18.4 Q27.2 16.0 29.4 18.4" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-        <path d="M34.6 18.4 Q36.8 16.0 39.0 18.4" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-        <ellipse cx="23.5" cy="20.4" rx="2.4" ry="1.3" fill="${p.blush}" opacity="0.8"/>
-        <ellipse cx="40.5" cy="20.4" rx="2.4" ry="1.3" fill="${p.blush}" opacity="0.8"/>
-        <path d="M28.8 20.8 Q32 24.2 35.2 20.8 Z" fill="#ff5c8a" stroke="#1e1b4b" stroke-width="1.2" stroke-linejoin="round"/>
+      faceMarkup = `
+        <circle cx="25.8" cy="28.4" r="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+        <circle cx="38.2" cy="28.4" r="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
+        <circle cx="25.8" cy="28.4" r="2.1" fill="#1e1b4b"/>
+        <circle cx="38.2" cy="28.4" r="2.1" fill="#1e1b4b"/>
+        <circle cx="24.8" cy="27.0" r="1.1" fill="#ffffff"/>
+        <circle cx="37.2" cy="27.0" r="1.1" fill="#ffffff"/>
+        <ellipse cx="32" cy="35.8" rx="2.3" ry="2.8" fill="#1e1b4b"/>
       `;
     }
 
     return `
       <svg viewBox="0 0 64 76">
         <defs>
-          <radialGradient id="${gBody}" cx="36%" cy="28%" r="76%">
-            <stop offset="0%" stop-color="${p.top}"/>
-            <stop offset="52%" stop-color="${p.mid}"/>
-            <stop offset="100%" stop-color="${p.deep}"/>
-          </radialGradient>
-          <radialGradient id="${gHead}" cx="35%" cy="24%" r="74%">
+          <radialGradient id="${gBalloon}" cx="34%" cy="24%" r="76%">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="28%" stop-color="${p.top}"/>
-            <stop offset="72%" stop-color="${p.mid}"/>
-            <stop offset="100%" stop-color="${p.deep}"/>
+            <stop offset="22%" stop-color="${p.hi}"/>
+            <stop offset="62%" stop-color="${p.main}"/>
+            <stop offset="100%" stop-color="${p.shade}"/>
           </radialGradient>
           <linearGradient id="${gGold}" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fff9c4"/>
@@ -3282,32 +3287,24 @@
           </linearGradient>
         </defs>
 
-        <!-- Ground shadow -->
-        <ellipse cx="32" cy="63" rx="22" ry="8.5" fill="rgba(2, 6, 23, 0.44)"/>
+        <!-- Soft ground shadow -->
+        <ellipse cx="32" cy="64.5" rx="18" ry="6.5" fill="rgba(2, 6, 23, 0.42)"/>
 
-        <!-- Golden royal base ring -->
-        <ellipse cx="32" cy="57.5" rx="21" ry="11" fill="url(#${gGold})" stroke="#451a03" stroke-width="1.4"/>
-        <ellipse cx="32" cy="56" rx="17.5" ry="8.8" fill="url(#${gBody})"/>
+        <!-- Tiny cute balloon knot + mini gold base -->
+        <path d="M28.5 52.5 L32 49.5 L35.5 52.5 L33.5 56 L30.5 56 Z"
+              fill="${p.knot}" stroke="${p.rim}" stroke-width="1.0" stroke-linejoin="round"/>
+        <ellipse cx="32" cy="59.5" rx="14.5" ry="5.5" fill="url(#${gGold})" stroke="#451a03" stroke-width="1.2"/>
 
-        <!-- Chubby cute body -->
-        <path d="M15.5 55.5 C15.5 41.5, 23.5 34, 26.5 28 L37.5 28 C40.5 34, 48.5 41.5, 48.5 55.5 Z"
-              fill="url(#${gBody})" stroke="${p.rim}" stroke-width="1.1" stroke-linejoin="round"/>
+        <!-- Little puffy round balloon body -->
+        <path d="M32 7.5 C46.5 7.5, 53.5 19.5, 53.5 31.5 C53.5 42.5, 43.5 50.5, 32 50.5 C20.5 50.5, 10.5 42.5, 10.5 31.5 C10.5 19.5, 17.5 7.5, 32 7.5 Z"
+              fill="url(#${gBalloon})" stroke="${p.rim}" stroke-width="1.5"/>
 
-        <!-- Golden collar -->
-        <ellipse cx="32" cy="28.2" rx="8.2" ry="2.6" fill="url(#${gGold})" stroke="#78350f" stroke-width="0.8"/>
+        <!-- Glossy balloon shine arc -->
+        <ellipse cx="22.8" cy="15.8" rx="5.2" ry="2.6" transform="rotate(-28 22.8 15.8)" fill="rgba(255,255,255,0.88)"/>
+        <circle cx="17.8" cy="20.4" r="1.6" fill="rgba(255,255,255,0.75)"/>
 
-        <!-- Cute round head -->
-        <circle cx="32" cy="18" r="13.5" fill="url(#${gHead})" stroke="${p.rim}" stroke-width="1.1"/>
-
-        <!-- Tiny cute mini-crown on top -->
-        <path d="M26.5 6.8 L25.2 2.2 L29.6 4.8 L32 1.6 L34.4 4.8 L38.8 2.2 L37.5 6.8 Z"
-              fill="url(#${gGold})" stroke="#78350f" stroke-width="0.9" stroke-linejoin="round"/>
-
-        <!-- Glossy highlight on head -->
-        <ellipse cx="26.5" cy="11.2" rx="4.2" ry="1.8" transform="rotate(-24 26.5 11.2)" fill="rgba(255,255,255,0.88)"/>
-
-        <!-- Expressive cute eyes & smile -->
-        ${eyesMarkup}
+        <!-- Cute eyes & smiling face -->
+        ${faceMarkup}
       </svg>
     `;
   }
@@ -3562,10 +3559,10 @@
     document.getElementById("splashPawnRight").innerHTML = buildCuteGotiSvg("green", "sp_r", "happy");
     document.getElementById("splashMiniDie").innerHTML = buildPippedDiceHtml(6);
 
-    document.getElementById("dioPawnR").innerHTML = buildCuteGotiSvg("red", "hero_r", "cute");
+    document.getElementById("dioPawnR").innerHTML = buildCuteGotiSvg("red", "hero_r", "smile");
     document.getElementById("dioPawnG").innerHTML = buildCuteGotiSvg("green", "hero_g", "happy");
-    document.getElementById("dioPawnB").innerHTML = buildCuteGotiSvg("blue", "hero_b", "cute");
-    document.getElementById("dioPawnY").innerHTML = buildCuteGotiSvg("yellow", "hero_y", "cute");
+    document.getElementById("dioPawnB").innerHTML = buildCuteGotiSvg("blue", "hero_b", "smile");
+    document.getElementById("dioPawnY").innerHTML = buildCuteGotiSvg("yellow", "hero_y", "smile");
 
     const sIco = profile.sound ? "🔊" : "🔇";
     const sBtn1 = document.getElementById("startSoundBtn");
@@ -4423,7 +4420,7 @@
       }
       if (isMoving) goti.classList.add("is-moving");
 
-      let mood = "cute";
+      let mood = "smile";
       if (step === 56) mood = "happy";
       else if (isKiller) mood = "killer";
       else if (isFear) mood = "fear";
