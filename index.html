@@ -356,8 +356,8 @@
 
   .splash-pawn-badge {
     position: absolute;
-    width: 30px;
-    height: 36px;
+    width: 32px;
+    height: 38px;
     filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.68));
     z-index: 3;
   }
@@ -666,7 +666,6 @@
     filter: drop-shadow(0 0 10px rgba(255, 234, 0, 0.75)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
   }
 
-  /* Small GREEN badge above large LUDO */
   .brand-green-sm {
     font-size: 11px;
     line-height: 1.1;
@@ -681,7 +680,6 @@
     box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
   }
 
-  /* Large LUDO title */
   .brand-ludo-big {
     font-size: 32px;
     line-height: 1.05;
@@ -744,10 +742,10 @@
     filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.68));
   }
 
-  .dp-r { width: 27px; height: 34px; left: 46px; top: 3px; }
-  .dp-g { width: 27px; height: 34px; right: 46px; top: 3px; }
-  .dp-b { width: 35px; height: 44px; left: 24px; bottom: 1px; z-index: 3; }
-  .dp-y { width: 35px; height: 44px; right: 24px; bottom: 1px; z-index: 3; }
+  .dp-r { width: 29px; height: 35px; left: 45px; top: 2px; }
+  .dp-g { width: 29px; height: 35px; right: 45px; top: 2px; }
+  .dp-b { width: 37px; height: 45px; left: 23px; bottom: 0px; z-index: 3; }
+  .dp-y { width: 37px; height: 45px; right: 23px; bottom: 0px; z-index: 3; }
 
   .dio-dice {
     position: absolute;
@@ -1449,34 +1447,34 @@
     pointer-events: none;
   }
 
-  /* ================= BOLD 3D GOTIS — CALM BY DEFAULT, BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
+  /* ================= CUTE & UNIQUE GOTIS — BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
   .gem-goti {
     position: absolute;
-    width: 7.6%;
-    height: 8.4%;
-    transform: translate(-50%, -73.7%) scale(var(--g-scale, 1));
+    width: 8.2%;
+    height: 9.0%;
+    transform: translate(-50%, -74%) scale(var(--g-scale, 1));
     pointer-events: auto;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.52));
     transition: left 0.12s linear, top 0.12s linear;
   }
 
   .gem-goti.goti-fear {
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75)) drop-shadow(0 4px 5px rgba(0,0,0,0.65));
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8)) drop-shadow(0 4px 5px rgba(0,0,0,0.62));
     z-index: 7;
   }
 
   .gem-goti.goti-killer {
-    filter: drop-shadow(0 0 6px rgba(239, 35, 60, 0.78)) drop-shadow(0 4px 6px rgba(0,0,0,0.7));
+    filter: drop-shadow(0 0 6px rgba(239, 35, 60, 0.82)) drop-shadow(0 4px 6px rgba(0,0,0,0.68));
     z-index: 8;
   }
 
   .gem-goti.can-pick {
     animation: gotiPickPopUp 0.62s ease-in-out infinite alternate !important;
-    filter: drop-shadow(0 0 6px #ffea00) drop-shadow(0 5px 7px rgba(0, 0, 0, 0.68));
+    filter: drop-shadow(0 0 6px #ffea00) drop-shadow(0 5px 7px rgba(0, 0, 0, 0.65));
     z-index: 12 !important;
   }
 
@@ -1486,12 +1484,12 @@
     bottom: 8%;
     left: 50%;
     width: 116%;
-    height: 45%;
+    height: 44%;
     transform: translateX(-50%);
     border-radius: 50%;
     border: 2px solid #ffea00;
-    background: radial-gradient(circle, rgba(255, 234, 0, 0.34), transparent 72%);
-    box-shadow: 0 0 8px rgba(255, 234, 0, 0.8);
+    background: radial-gradient(circle, rgba(255, 234, 0, 0.36), transparent 72%);
+    box-shadow: 0 0 8px rgba(255, 234, 0, 0.85);
     animation: pickRingPulse 0.62s ease-in-out infinite alternate;
     pointer-events: none;
   }
@@ -1502,15 +1500,15 @@
   }
 
   @keyframes gotiPickPopUp {
-    0%   { transform: translate(-50%, -74%) scale(1.02); }
-    100% { transform: translate(-50%, -83%) scale(1.11); }
+    0%   { transform: translate(-50%, -74%) scale(1.03); }
+    100% { transform: translate(-50%, -83%) scale(1.12); }
   }
 
   .gem-goti.is-moving {
-    transform: translate(-50%, -82%) scale(1.12) !important;
+    transform: translate(-50%, -82%) scale(1.13) !important;
     animation: none !important;
     z-index: 13 !important;
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7));
   }
 
   .gem-goti svg {
@@ -1670,8 +1668,8 @@
   }
 
   .vic-pawn-dance {
-    width: 44px;
-    height: 52px;
+    width: 46px;
+    height: 54px;
     animation: gotiPickPopUp 0.55s ease-in-out infinite alternate;
   }
 
@@ -1875,7 +1873,6 @@
   .m-dark { background: rgba(255, 255, 255, 0.16); color: #fff; }
 
   @media (max-width: 375px) {
-    .ludo-orb { width: 33px; height: 33px; font-size: 16px; }
     .card-artwork { height: 52px; }
     .card-ribbon { font-size: 10px; }
     .star-stage { width: 156px; height: 156px; }
@@ -3214,30 +3211,68 @@
     return `<div class="pip-grid">${dots}</div>`;
   }
 
-  const STUDIO_PAWN_PALETTE = {
-    red:    { top: "#ff9aa2", mid: "#ef233c", deep: "#880e4f", rim: "#ffe4e6" },
-    green:  { top: "#a7f3d0", mid: "#059669", deep: "#022c22", rim: "#d1fae5" },
-    blue:   { top: "#bae6fd", mid: "#0284c7", deep: "#082f49", rim: "#e0f2fe" },
-    yellow: { top: "#fef08a", mid: "#eab308", deep: "#713f12", rim: "#fef9c3" }
+  /* ================= CUTE & UNIQUE GLOSSY GOTI DESIGN ================= */
+  const CUTE_PAWN_PALETTE = {
+    red:    { top: "#ffc2c9", mid: "#ff2a55", deep: "#880e4f", rim: "#fff1f2", blush: "#ff85a1" },
+    green:  { top: "#a7f3d0", mid: "#10b981", deep: "#064e3b", rim: "#ecfdf5", blush: "#fb7185" },
+    blue:   { top: "#bae6fd", mid: "#0ea5e9", deep: "#0c4a6e", rim: "#f0f9ff", blush: "#f472b6" },
+    yellow: { top: "#fef08a", mid: "#facc15", deep: "#854d0e", rim: "#fefce8", blush: "#fb7185" }
   };
 
-  function buildStudioGotiSvg(color, uid) {
-    const p = STUDIO_PAWN_PALETTE[color];
-    const gBody = `gb_${color}_${uid}`;
-    const gHead = `gh_${color}_${uid}`;
-    const gGold = `gg_${color}_${uid}`;
+  function buildCuteGotiSvg(color, uid, mood = "cute") {
+    const p = CUTE_PAWN_PALETTE[color];
+    const gBody = `cgb_${color}_${uid}`;
+    const gHead = `cgh_${color}_${uid}`;
+    const gGold = `cgg_${color}_${uid}`;
+
+    let eyesMarkup = `
+      <circle cx="27.2" cy="18.2" r="2.35" fill="#1e1b4b"/>
+      <circle cx="36.8" cy="18.2" r="2.35" fill="#1e1b4b"/>
+      <circle cx="26.4" cy="17.3" r="0.9" fill="#ffffff"/>
+      <circle cx="36.0" cy="17.3" r="0.9" fill="#ffffff"/>
+      <ellipse cx="23.5" cy="20.6" rx="2.3" ry="1.25" fill="${p.blush}" opacity="0.72"/>
+      <ellipse cx="40.5" cy="20.6" rx="2.3" ry="1.25" fill="${p.blush}" opacity="0.72"/>
+      <path d="M29.6 21.3 Q32 23.4 34.4 21.3" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    `;
+
+    if (mood === "killer") {
+      eyesMarkup = `
+        <circle cx="27.2" cy="18.2" r="2.35" fill="#1e1b4b"/>
+        <circle cx="36.8" cy="18.2" r="2.35" fill="#1e1b4b"/>
+        <path d="M24.5 15.2 L29.5 16.8" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M39.5 15.2 L34.5 16.8" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M29.4 21.8 Q32 20.1 34.6 21.8" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      `;
+    } else if (mood === "fear") {
+      eyesMarkup = `
+        <circle cx="27.2" cy="18.0" r="2.65" fill="#1e1b4b"/>
+        <circle cx="36.8" cy="18.0" r="2.65" fill="#1e1b4b"/>
+        <circle cx="26.2" cy="17.0" r="1.05" fill="#ffffff"/>
+        <circle cx="35.8" cy="17.0" r="1.05" fill="#ffffff"/>
+        <ellipse cx="32" cy="21.8" rx="1.6" ry="2.0" fill="#1e1b4b"/>
+      `;
+    } else if (mood === "happy") {
+      eyesMarkup = `
+        <path d="M25.0 18.4 Q27.2 16.0 29.4 18.4" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        <path d="M34.6 18.4 Q36.8 16.0 39.0 18.4" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        <ellipse cx="23.5" cy="20.4" rx="2.4" ry="1.3" fill="${p.blush}" opacity="0.8"/>
+        <ellipse cx="40.5" cy="20.4" rx="2.4" ry="1.3" fill="${p.blush}" opacity="0.8"/>
+        <path d="M28.8 20.8 Q32 24.2 35.2 20.8 Z" fill="#ff5c8a" stroke="#1e1b4b" stroke-width="1.2" stroke-linejoin="round"/>
+      `;
+    }
+
     return `
       <svg viewBox="0 0 64 76">
         <defs>
-          <radialGradient id="${gBody}" cx="35%" cy="30%" r="75%">
+          <radialGradient id="${gBody}" cx="36%" cy="28%" r="76%">
             <stop offset="0%" stop-color="${p.top}"/>
-            <stop offset="48%" stop-color="${p.mid}"/>
+            <stop offset="52%" stop-color="${p.mid}"/>
             <stop offset="100%" stop-color="${p.deep}"/>
           </radialGradient>
-          <radialGradient id="${gHead}" cx="34%" cy="26%" r="72%">
+          <radialGradient id="${gHead}" cx="35%" cy="24%" r="74%">
             <stop offset="0%" stop-color="#ffffff"/>
             <stop offset="28%" stop-color="${p.top}"/>
-            <stop offset="68%" stop-color="${p.mid}"/>
+            <stop offset="72%" stop-color="${p.mid}"/>
             <stop offset="100%" stop-color="${p.deep}"/>
           </radialGradient>
           <linearGradient id="${gGold}" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -3246,14 +3281,33 @@
             <stop offset="100%" stop-color="#92400e"/>
           </linearGradient>
         </defs>
-        <ellipse cx="32" cy="61.5" rx="22" ry="9" fill="rgba(2, 6, 23, 0.45)"/>
-        <ellipse cx="32" cy="56.5" rx="20.5" ry="11.5" fill="url(#${gGold})" stroke="#451a03" stroke-width="1.4"/>
-        <ellipse cx="32" cy="55" rx="17" ry="9.2" fill="url(#${gBody})"/>
-        <path d="M16 54.5 C16.5 41, 24 33, 26 26 L38 26 C40 33, 47.5 41, 48 54.5 Z"
-              fill="url(#${gBody})" stroke="${p.rim}" stroke-width="1" stroke-linejoin="round"/>
-        <ellipse cx="32" cy="26.5" rx="7.6" ry="2.6" fill="url(#${gGold})"/>
-        <circle cx="32" cy="17" r="12.5" fill="url(#${gHead})" stroke="${p.rim}" stroke-width="1"/>
-        <ellipse cx="27" cy="12.2" rx="3.8" ry="2.2" transform="rotate(-28 27 12.2)" fill="rgba(255,255,255,0.9)"/>
+
+        <!-- Ground shadow -->
+        <ellipse cx="32" cy="63" rx="22" ry="8.5" fill="rgba(2, 6, 23, 0.44)"/>
+
+        <!-- Golden royal base ring -->
+        <ellipse cx="32" cy="57.5" rx="21" ry="11" fill="url(#${gGold})" stroke="#451a03" stroke-width="1.4"/>
+        <ellipse cx="32" cy="56" rx="17.5" ry="8.8" fill="url(#${gBody})"/>
+
+        <!-- Chubby cute body -->
+        <path d="M15.5 55.5 C15.5 41.5, 23.5 34, 26.5 28 L37.5 28 C40.5 34, 48.5 41.5, 48.5 55.5 Z"
+              fill="url(#${gBody})" stroke="${p.rim}" stroke-width="1.1" stroke-linejoin="round"/>
+
+        <!-- Golden collar -->
+        <ellipse cx="32" cy="28.2" rx="8.2" ry="2.6" fill="url(#${gGold})" stroke="#78350f" stroke-width="0.8"/>
+
+        <!-- Cute round head -->
+        <circle cx="32" cy="18" r="13.5" fill="url(#${gHead})" stroke="${p.rim}" stroke-width="1.1"/>
+
+        <!-- Tiny cute mini-crown on top -->
+        <path d="M26.5 6.8 L25.2 2.2 L29.6 4.8 L32 1.6 L34.4 4.8 L38.8 2.2 L37.5 6.8 Z"
+              fill="url(#${gGold})" stroke="#78350f" stroke-width="0.9" stroke-linejoin="round"/>
+
+        <!-- Glossy highlight on head -->
+        <ellipse cx="26.5" cy="11.2" rx="4.2" ry="1.8" transform="rotate(-24 26.5 11.2)" fill="rgba(255,255,255,0.88)"/>
+
+        <!-- Expressive cute eyes & smile -->
+        ${eyesMarkup}
       </svg>
     `;
   }
@@ -3446,7 +3500,7 @@
       const div = document.createElement("div");
       div.className = "vic-pawn-dance";
       div.style.animationDelay = `${i * 0.14}s`;
-      div.innerHTML = buildStudioGotiSvg(winnerColor, `vic_${i}`);
+      div.innerHTML = buildCuteGotiSvg(winnerColor, `vic_${i}`, "happy");
       parade.appendChild(div);
     }
 
@@ -3504,14 +3558,14 @@
     document.getElementById("langSelect").value = profile.lang;
     document.getElementById("heroDiceFace").innerHTML = buildPippedDiceHtml(5);
 
-    document.getElementById("splashPawnLeft").innerHTML = buildStudioGotiSvg("blue", "sp_l");
-    document.getElementById("splashPawnRight").innerHTML = buildStudioGotiSvg("green", "sp_r");
+    document.getElementById("splashPawnLeft").innerHTML = buildCuteGotiSvg("blue", "sp_l", "happy");
+    document.getElementById("splashPawnRight").innerHTML = buildCuteGotiSvg("green", "sp_r", "happy");
     document.getElementById("splashMiniDie").innerHTML = buildPippedDiceHtml(6);
 
-    document.getElementById("dioPawnR").innerHTML = buildStudioGotiSvg("red", "hero_r");
-    document.getElementById("dioPawnG").innerHTML = buildStudioGotiSvg("green", "hero_g");
-    document.getElementById("dioPawnB").innerHTML = buildStudioGotiSvg("blue", "hero_b");
-    document.getElementById("dioPawnY").innerHTML = buildStudioGotiSvg("yellow", "hero_y");
+    document.getElementById("dioPawnR").innerHTML = buildCuteGotiSvg("red", "hero_r", "cute");
+    document.getElementById("dioPawnG").innerHTML = buildCuteGotiSvg("green", "hero_g", "happy");
+    document.getElementById("dioPawnB").innerHTML = buildCuteGotiSvg("blue", "hero_b", "cute");
+    document.getElementById("dioPawnY").innerHTML = buildCuteGotiSvg("yellow", "hero_y", "cute");
 
     const sIco = profile.sound ? "🔊" : "🔇";
     const sBtn1 = document.getElementById("startSoundBtn");
@@ -4344,7 +4398,7 @@
         const [dx, dy] = CLUSTER_OFFSETS[count - 1][slot % 4];
         leftPct = Math.min(95.5, Math.max(4.5, baseLeft + dx));
         topPct = Math.min(96.5, Math.max(5.2, baseTop + dy));
-        if (count > 1) scaleVal = 0.82;
+        if (count > 1) scaleVal = 0.80;
       }
 
       const tKey = `${col}-${idx}`;
@@ -4369,7 +4423,13 @@
       }
       if (isMoving) goti.classList.add("is-moving");
 
-      goti.innerHTML = buildStudioGotiSvg(col, idx);
+      let mood = "cute";
+      if (step === 56) mood = "happy";
+      else if (isKiller) mood = "killer";
+      else if (isFear) mood = "fear";
+      else if (canPick || isMoving) mood = "happy";
+
+      goti.innerHTML = buildCuteGotiSvg(col, idx, mood);
 
       const emoInfo = match.tokenReactions[tKey];
       if (emoInfo) {
