@@ -1164,28 +1164,28 @@
   .title-tr { top: 1.4%; right: 6.8%; }
   .title-bl { bottom: 1.4%; left: 11.5%; }
 
-  .tokens-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .tokens-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; border-radius: 8px; }
 
   .gem-goti {
     position: absolute;
-    width: 6.8%;
-    height: 6.8%;
+    width: 5.8%;
+    height: 5.8%;
     transform: translate(-50%, -50%) scale(var(--g-scale, 1));
     pointer-events: auto;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.45));
     transition: left 0.12s linear, top 0.12s linear;
   }
 
-  .gem-goti.goti-fear { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); z-index: 7; }
-  .gem-goti.goti-killer { filter: drop-shadow(0 0 6px rgba(255, 42, 85, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65)); z-index: 8; }
+  .gem-goti.goti-fear { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.8)) drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.55)); z-index: 7; }
+  .gem-goti.goti-killer { filter: drop-shadow(0 0 5px rgba(255, 42, 85, 0.8)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); z-index: 8; }
 
   .gem-goti.can-pick {
     animation: gotiPickPopUp 0.62s ease-in-out infinite alternate !important;
-    filter: drop-shadow(0 0 6px #ffea00) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 0 5px #ffea00) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
     z-index: 12 !important;
   }
 
@@ -1194,37 +1194,37 @@
     position: absolute;
     bottom: -2%;
     left: 50%;
-    width: 102%;
-    height: 28%;
+    width: 96%;
+    height: 24%;
     transform: translateX(-50%);
     border-radius: 50%;
-    border: 1.8px solid #ffea00;
+    border: 1.5px solid #ffea00;
     background: radial-gradient(circle, rgba(255, 234, 0, 0.4), transparent 72%);
     pointer-events: none;
   }
 
   @keyframes gotiPickPopUp {
-    0%   { transform: translate(-50%, -50%) scale(1.02); }
-    100% { transform: translate(-50%, -55%) scale(1.08); }
+    0%   { transform: translate(-50%, -50%) scale(0.98); }
+    100% { transform: translate(-50%, -52%) scale(1.04); }
   }
 
-  .gem-goti.is-moving { transform: translate(-50%, -54%) scale(1.1) !important; animation: none !important; z-index: 13 !important; }
-  .gem-goti svg { width: 100%; height: 100%; overflow: visible; }
+  .gem-goti.is-moving { transform: translate(-50%, -52%) scale(1.04) !important; animation: none !important; z-index: 13 !important; }
+  .gem-goti svg { width: 100%; height: 100%; overflow: hidden; }
 
   .pin-emo-tag {
     position: absolute;
-    top: -9px;
+    top: -8px;
     left: 50%;
     transform: translateX(-50%);
     background: #ffffff;
     color: #0f172a;
-    border: 1.2px solid #1e293b;
+    border: 1.1px solid #1e293b;
     border-radius: 999px;
-    padding: 0 3px;
-    font-size: 7.5px;
+    padding: 0 2.5px;
+    font-size: 7px;
     font-weight: 900;
-    line-height: 1.15;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     white-space: nowrap;
     z-index: 14;
   }
@@ -1934,7 +1934,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "green_ludo_pro_v36";
+  const STORAGE_KEY = "green_ludo_pro_v37";
   const todayStr = new Date().toISOString().slice(0, 10);
 
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -2524,7 +2524,7 @@
         <b style="color:#ffea00;">❓ Help & About Green Ludo:</b><br>
         • यह 100% फ्री मनोरंजन लूडो गेम है (कोई रियल पैसा या जुआ नहीं)।<br>
         • Back दबाने पर मैच या ऐप बंद करने से पहले चेतावनी मिलेगी।<br>
-        • वर्जन: Green Ludo Studio v3.6
+        • वर्जन: Green Ludo Studio v3.7
       </div>
     `;
 
@@ -3304,9 +3304,9 @@
 
   const CLUSTER_OFFSETS = [
     [[0, 0]],
-    [[-0.65, 0], [0.65, 0]],
-    [[-0.65, -0.45], [0.65, -0.45], [0, 0.52]],
-    [[-0.65, -0.5], [0.65, -0.5], [-0.65, 0.52], [0.65, 0.52]]
+    [[-0.42, 0], [0.42, 0]],
+    [[-0.42, -0.34], [0.42, -0.34], [0, 0.38]],
+    [[-0.42, -0.36], [0.42, -0.36], [-0.42, 0.38], [0.42, 0.38]]
   ];
 
   const GOLD_STAR_SVG = `<svg width="68%" height="68%" viewBox="0 0 24 24"><polygon points="12,2 15,8.5 22,9.3 16.8,14 18.2,21 12,17.5 5.8,21 7.2,14 2,9.3 9,8.5" fill="#ffca28" stroke="#92400e" stroke-width="1.5"/></svg>`;
@@ -3367,7 +3367,7 @@
 
     allTokens.forEach(item => {
       const { col, step, idx, xy } = item;
-      let leftPct, topPct, scaleVal = 0.94;
+      let leftPct, topPct, scaleVal = 0.86;
 
       if (step === -1) {
         [leftPct, topPct] = YARD_SPOT_PCT[col][idx];
@@ -3379,9 +3379,9 @@
         const slot = group.indexOf(item);
         const count = Math.min(4, group.length);
         const [dx, dy] = CLUSTER_OFFSETS[count - 1][slot % 4];
-        leftPct = Math.min(95.5, Math.max(4.5, baseLeft + dx));
-        topPct = Math.min(95.5, Math.max(4.8, baseTop + dy));
-        if (count > 1) scaleVal = 0.72;
+        leftPct = Math.min(93.8, Math.max(6.2, baseLeft + dx));
+        topPct = Math.min(93.8, Math.max(6.2, baseTop + dy));
+        if (count > 1) scaleVal = 0.62;
       }
 
       const tKey = `${col}-${idx}`;
