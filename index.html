@@ -16,10 +16,42 @@
     --gold-amber: #ff8f00;
     --gold-shadow: #78350f;
 
-    --red: #ef233c;
-    --green: #06d6a0;
-    --yellow: #ffd166;
-    --blue: #118ab2;
+    --lobby-bg:
+      radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.65), transparent 46%),
+      radial-gradient(circle at 14% 42%, rgba(236, 72, 153, 0.52), transparent 45%),
+      radial-gradient(circle at 86% 44%, rgba(168, 85, 247, 0.52), transparent 45%),
+      radial-gradient(circle at 22% 80%, rgba(16, 185, 129, 0.42), transparent 46%),
+      radial-gradient(circle at 80% 82%, rgba(245, 158, 11, 0.40), transparent 46%),
+      linear-gradient(170deg, #0b246b 0%, #1d4ed8 32%, #4c1d95 66%, #0c2366 100%);
+
+    --board-frame: linear-gradient(145deg, #fff59d 0%, #ffca28 38%, #d97706 75%, #92400e 100%);
+    --board-surface: #f8fafc;
+  }
+
+  /* Unlockable Theme Palettes */
+  body.theme-emerald {
+    --lobby-bg:
+      radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.65), transparent 48%),
+      radial-gradient(circle at 18% 70%, rgba(16, 185, 129, 0.48), transparent 48%),
+      linear-gradient(170deg, #022c22 0%, #065f46 45%, #064e3b 100%);
+    --board-frame: linear-gradient(145deg, #a7f3d0 0%, #10b981 45%, #047857 100%);
+  }
+
+  body.theme-cyber {
+    --lobby-bg:
+      radial-gradient(circle at 50% 20%, rgba(232, 121, 249, 0.62), transparent 48%),
+      radial-gradient(circle at 80% 72%, rgba(34, 211, 238, 0.55), transparent 48%),
+      linear-gradient(170deg, #090d26 0%, #311042 48%, #0f172a 100%);
+    --board-frame: linear-gradient(145deg, #67e8f9 0%, #c084fc 50%, #4f46e5 100%);
+    --board-surface: #e2e8f0;
+  }
+
+  body.theme-palace {
+    --lobby-bg:
+      radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.65), transparent 48%),
+      radial-gradient(circle at 20% 65%, rgba(225, 29, 72, 0.48), transparent 48%),
+      linear-gradient(170deg, #3b0712 0%, #7f1d1d 46%, #451a03 100%);
+    --board-frame: linear-gradient(145deg, #fef08a 0%, #f59e0b 48%, #78350f 100%);
   }
 
   * {
@@ -74,7 +106,7 @@
 
   @keyframes cardBob {
     0%, 100% { transform: translateY(0px) scale(1); }
-    50%      { transform: translateY(-3.5px) scale(1.015); }
+    50%      { transform: translateY(-3.5px) scale(1.018); }
   }
 
   @keyframes badgeFloat {
@@ -90,19 +122,19 @@
   @keyframes optionHighlightPulse {
     0%, 100% {
       box-shadow:
-        0 0 0 1.5px rgba(255, 255, 255, 0.62),
-        0 0 14px rgba(255, 234, 0, 0.45),
-        0 5px 0 #5c2404,
-        0 10px 20px rgba(0, 0, 0, 0.55),
-        inset 0 2px 5px rgba(255, 255, 255, 0.72);
+        0 0 0 1.8px rgba(255, 255, 255, 0.72),
+        0 0 16px rgba(255, 234, 0, 0.52),
+        0 5px 0 #3b1302,
+        0 10px 20px rgba(0, 0, 0, 0.58),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85);
     }
     50% {
       box-shadow:
-        0 0 0 2px rgba(255, 255, 255, 0.92),
-        0 0 22px rgba(255, 234, 0, 0.78),
-        0 5px 0 #5c2404,
-        0 12px 24px rgba(0, 0, 0, 0.6),
-        inset 0 2px 6px rgba(255, 255, 255, 0.88);
+        0 0 0 2.2px #ffffff,
+        0 0 24px rgba(255, 234, 0, 0.85),
+        0 5px 0 #3b1302,
+        0 12px 24px rgba(0, 0, 0, 0.65),
+        inset 0 3px 8px rgba(255, 255, 255, 0.95);
     }
   }
 
@@ -126,22 +158,22 @@
     position: absolute;
     top: -40%;
     left: -140%;
-    width: 44%;
-    height: 180%;
+    width: 46%;
+    height: 185%;
     background: linear-gradient(
       115deg,
-      transparent 15%,
-      rgba(255, 255, 255, 0.45) 50%,
-      transparent 85%
+      transparent 10%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 90%
     );
-    transform: skewX(-20deg);
-    animation: sheenSweep 3.8s infinite ease-in-out;
+    transform: skewX(-22deg);
+    animation: sheenSweep 3.2s infinite ease-in-out;
     pointer-events: none;
   }
 
   @keyframes sheenSweep {
     0%   { left: -140%; }
-    32%  { left: 165%; }
+    34%  { left: 165%; }
     100% { left: 165%; }
   }
 
@@ -164,14 +196,6 @@
     transition: opacity 0.32s ease, transform 0.32s ease;
   }
 
-  #greenStarSplash::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 55%);
-    pointer-events: none;
-  }
-
   #greenStarSplash.hide-splash {
     opacity: 0;
     transform: scale(1.04);
@@ -188,8 +212,8 @@
 
   .star-stage {
     position: relative;
-    width: 184px;
-    height: 184px;
+    width: 176px;
+    height: 176px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -211,8 +235,8 @@
 
   .star-halo-glow {
     position: absolute;
-    width: 138px;
-    height: 138px;
+    width: 134px;
+    height: 134px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(52, 211, 153, 0.85) 0%, rgba(16, 185, 129, 0.25) 55%, transparent 76%);
     animation: haloPulse 1.6s ease-in-out infinite alternate;
@@ -224,53 +248,24 @@
   }
 
   .green-star-hero {
-    width: 148px;
-    height: 148px;
+    width: 142px;
+    height: 142px;
     position: relative;
     z-index: 3;
     filter:
       drop-shadow(0 0 18px rgba(16, 185, 129, 0.95))
       drop-shadow(0 14px 22px rgba(0, 0, 0, 0.72));
-    animation:
-      cuteStarEntrance 0.72s cubic-bezier(0.22, 1.45, 0.36, 1) forwards,
-      cuteStarFlow 2.2s ease-in-out 0.7s infinite;
-  }
-
-  @keyframes cuteStarEntrance {
-    0%   { transform: scale(0.16) rotate(-45deg) translateY(20px); opacity: 0; }
-    55%  { transform: scale(1.16, 0.9) rotate(10deg) translateY(-7px); opacity: 1; }
-    78%  { transform: scale(0.94, 1.07) rotate(-5deg) translateY(2px); opacity: 1; }
-    100% { transform: scale(1, 1) rotate(0deg) translateY(0px); opacity: 1; }
+    animation: cuteStarFlow 2.2s ease-in-out infinite;
   }
 
   @keyframes cuteStarFlow {
-    0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
-    25%  { transform: translate(6px, -8px) rotate(6deg) scale(1.05, 0.97); }
-    50%  { transform: translate(0px, -2px) rotate(0deg) scale(0.97, 1.04); }
-    75%  { transform: translate(-6px, -8px) rotate(-6deg) scale(1.05, 0.97); }
-    100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
-  }
-
-  .cute-sparkle {
-    position: absolute;
-    z-index: 4;
-    pointer-events: none;
-    animation: sparkleTwinkle 1.15s ease-in-out infinite alternate;
-  }
-
-  .sp-1 { top: 12px; left: 16px; width: 22px; height: 22px; animation-delay: 0s; }
-  .sp-2 { top: 16px; right: 14px; width: 19px; height: 19px; animation-delay: 0.3s; }
-  .sp-3 { bottom: 20px; left: 20px; width: 16px; height: 16px; animation-delay: 0.6s; }
-  .sp-4 { bottom: 16px; right: 18px; width: 22px; height: 22px; animation-delay: 0.18s; }
-
-  @keyframes sparkleTwinkle {
-    0%   { transform: scale(0.4) rotate(0deg); opacity: 0.3; }
-    100% { transform: scale(1.24) rotate(30deg); opacity: 1; }
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+    50%      { transform: translate(0px, -6px) rotate(3deg) scale(1.04); }
   }
 
   .splash-title {
     margin: 4px 0 3px;
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 950;
     letter-spacing: 1.3px;
     background: linear-gradient(180deg, #ffffff 0%, #ffea00 52%, #ff8f00 100%);
@@ -288,106 +283,49 @@
     border: 1.8px solid #ffea00;
     padding: 4px 18px;
     border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55);
   }
 
-  .splash-green-sm {
-    font-size: 11px;
-    font-weight: 950;
-    letter-spacing: 1.4px;
-    color: #6ee7b7;
-  }
-
+  .splash-green-sm { font-size: 11px; font-weight: 950; letter-spacing: 1.4px; color: #6ee7b7; }
   .splash-ludo-lg {
-    font-size: 20px;
-    font-weight: 950;
-    letter-spacing: 2px;
+    font-size: 20px; font-weight: 950; letter-spacing: 2px;
     background: linear-gradient(180deg, #ffffff 0%, #ffea00 60%, #ff9100 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
 
   .splash-board-dock {
     width: 100%;
-    max-width: 285px;
-    position: relative;
-    z-index: 2;
-    background: linear-gradient(180deg, rgba(37, 99, 235, 0.75) 0%, rgba(76, 29, 149, 0.85) 55%, rgba(15, 23, 42, 0.95) 100%);
+    max-width: 280px;
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.78) 0%, rgba(76, 29, 149, 0.88) 55%, rgba(15, 23, 42, 0.95) 100%);
     border: 2.2px solid #ffea00;
     border-radius: 22px;
     padding: 12px 14px 10px;
-    box-shadow:
-      0 6px 0 #451a03,
-      0 0 24px rgba(56, 189, 248, 0.45),
-      0 14px 28px rgba(0, 0, 0, 0.75),
-      inset 0 2px 5px rgba(255, 255, 255, 0.55);
+    box-shadow: 0 6px 0 #451a03, 0 14px 28px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 7px;
-    animation: splashBoardRise 0.65s cubic-bezier(0.2, 1.25, 0.35, 1) 0.2s both;
-  }
-
-  @keyframes splashBoardRise {
-    0%   { transform: translateY(28px) scale(0.86); opacity: 0; }
-    100% { transform: translateY(0px) scale(1); opacity: 1; }
   }
 
   .splash-board-stage {
     position: relative;
-    width: 126px;
-    height: 126px;
+    width: 120px;
+    height: 120px;
     padding: 4px;
     border-radius: 14px;
     background: linear-gradient(145deg, #fff59d, #ffca28, #d97706);
-    box-shadow: 0 5px 0 #78350f, 0 10px 18px rgba(0, 0, 0, 0.65);
   }
 
-  .splash-mini-board {
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1.5px solid #451a03;
-    background: #ffffff;
-  }
-
-  .splash-pawn-badge {
-    position: absolute;
-    width: 36px;
-    height: 36px;
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.68));
-    z-index: 3;
-  }
-
-  .spb-left  { left: -20px; bottom: 5px; animation: badgeFloat 1.5s ease-in-out infinite; }
-  .spb-right { right: -20px; top: 5px; animation: badgeFloat 1.5s ease-in-out 0.35s infinite; }
-
+  .splash-mini-board { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #fff; }
+  .splash-pawn-badge { position: absolute; width: 34px; height: 34px; z-index: 3; }
+  .spb-left { left: -18px; bottom: 5px; }
+  .spb-right { right: -18px; top: 5px; }
   .splash-mini-die {
-    position: absolute;
-    right: -18px;
-    bottom: -6px;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: linear-gradient(145deg, #ffffff, #e2e8f0);
-    border: 1.8px solid #0f172a;
-    padding: 3px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
-    transform: rotate(12deg);
-    z-index: 4;
+    position: absolute; right: -16px; bottom: -5px; width: 32px; height: 32px;
+    border-radius: 8px; background: #fff; border: 1.8px solid #0f172a; padding: 3px; z-index: 4;
   }
-
-  .splash-dock-caption {
-    font-size: 11px;
-    font-weight: 950;
-    color: #ffea00;
-    letter-spacing: 0.5px;
-  }
+  .splash-dock-caption { font-size: 11px; font-weight: 950; color: #ffea00; }
 
   .splash-skip-btn {
-    position: relative;
-    z-index: 2;
     border: 2.2px solid #ffffff;
     border-radius: 999px;
     padding: 11px 34px;
@@ -396,11 +334,7 @@
     font-size: 15px;
     font-weight: 950;
     cursor: pointer;
-    box-shadow:
-      0 0 20px rgba(255, 234, 0, 0.65),
-      0 5px 0 #8c3800,
-      0 10px 20px rgba(0, 0, 0, 0.55),
-      inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 20px rgba(255, 234, 0, 0.65), 0 5px 0 #8c3800;
   }
 
   /* ================= COLOURFUL + GLOSSY PRO ROYAL LOBBY (#startScreen) ================= */
@@ -410,13 +344,7 @@
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    background:
-      radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.65), transparent 46%),
-      radial-gradient(circle at 14% 42%, rgba(236, 72, 153, 0.52), transparent 45%),
-      radial-gradient(circle at 86% 44%, rgba(168, 85, 247, 0.52), transparent 45%),
-      radial-gradient(circle at 22% 80%, rgba(16, 185, 129, 0.42), transparent 46%),
-      radial-gradient(circle at 80% 82%, rgba(245, 158, 11, 0.40), transparent 46%),
-      linear-gradient(170deg, #0b246b 0%, #1d4ed8 32%, #4c1d95 66%, #0c2366 100%);
+    background: var(--lobby-bg);
   }
 
   #startScreen::before {
@@ -437,17 +365,6 @@
     mask-image: radial-gradient(circle at 50% 40%, black 15%, transparent 70%);
   }
 
-  #startScreen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 90% 34% at 50% 4%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.10) 52%, transparent 80%),
-      linear-gradient(142deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 34%, transparent 48%, rgba(255, 234, 0, 0.12) 78%, rgba(56, 189, 248, 0.22) 100%);
-  }
-
   #startScreen > * {
     position: relative;
     z-index: 1;
@@ -457,21 +374,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 5px;
+    gap: 4px;
     padding: 8px 8px;
-    background: linear-gradient(180deg, rgba(30, 58, 138, 0.92) 0%, rgba(76, 29, 149, 0.88) 55%, rgba(15, 23, 42, 0.94) 100%);
+    background: linear-gradient(180deg, rgba(30, 58, 138, 0.94) 0%, rgba(76, 29, 149, 0.9) 55%, rgba(15, 23, 42, 0.95) 100%);
     border-bottom: 2.2px solid #ffea00;
-    box-shadow:
-      0 4px 18px rgba(0, 0, 0, 0.55),
-      inset 0 2px 3px rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.45);
   }
 
-  .hud-left {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
+  .hud-left { display: flex; align-items: center; gap: 5px; }
 
   .dp-frame {
     position: relative;
@@ -483,15 +393,10 @@
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: 0 0 12px rgba(255, 234, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 12px rgba(255, 234, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.7);
   }
 
-  .dp-frame img {
-    width: 100%;
-    height: 100%;
-    border-radius: 9px;
-    object-fit: cover;
-  }
+  .dp-frame img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; }
 
   .lvl-badge {
     position: absolute;
@@ -521,16 +426,7 @@
     box-shadow: 0 0 10px rgba(56, 189, 248, 0.45), 0 2px 0 #051233, inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
   }
 
-  .hud-icon-pill.pill-off {
-    opacity: 0.55;
-    filter: grayscale(0.75);
-  }
-
-  .hud-right {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+  .hud-right { display: flex; align-items: center; gap: 4px; }
 
   .wallet-pill {
     display: flex;
@@ -538,12 +434,11 @@
     gap: 3px;
     padding: 3px 4px 3px 6px;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(30, 27, 75, 0.92));
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.94));
     border: 1.6px solid #ffca28;
     font-size: 10px;
     font-weight: 950;
     color: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 202, 40, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.35);
   }
 
   .plus-chip {
@@ -558,13 +453,11 @@
     cursor: pointer;
     display: grid;
     place-items: center;
-    line-height: 1;
-    box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
   }
 
   .lang-select {
     height: 29px;
-    max-width: 68px;
+    max-width: 64px;
     border-radius: 10px;
     border: 1.6px solid #ffea00;
     background: linear-gradient(180deg, #312e81, #0f172a);
@@ -573,7 +466,6 @@
     font-weight: 950;
     padding: 0 2px;
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(255, 234, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
   }
 
   .lobby-center-stack {
@@ -622,18 +514,11 @@
     align-items: center;
     gap: 2px;
     cursor: pointer;
-    box-shadow:
-      0 0 12px rgba(255, 234, 0, 0.5),
-      0 4px 0 #451a03,
-      0 6px 12px rgba(0, 0, 0, 0.55),
-      inset 0 2px 3px rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 12px rgba(255, 234, 0, 0.5), 0 4px 0 #451a03, inset 0 2px 3px rgba(255, 255, 255, 0.78);
     transition: transform 0.14s ease;
   }
 
-  .rail-btn:active {
-    transform: scale(0.92);
-  }
-
+  .rail-btn:active { transform: scale(0.92); }
   .rail-gold   { background: linear-gradient(180deg, #f59e0b 0%, #b45309 55%, #451a03 100%); border-color: #fef08a; }
   .rail-purple { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 55%, #3b0764 100%); border-color: #f3e8ff; }
   .rail-cyan   { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%); border-color: #e0f2fe; }
@@ -647,26 +532,13 @@
     font-weight: 950;
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-    letter-spacing: 0.3px;
   }
 
-  .brand-lockup {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-  }
-
-  .brand-crown {
-    width: 56px;
-    height: 29px;
-    margin-bottom: 1px;
-    filter: drop-shadow(0 0 10px rgba(255, 234, 0, 0.75)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
-  }
+  .brand-lockup { display: flex; flex-direction: column; align-items: center; }
+  .brand-crown { width: 54px; height: 28px; margin-bottom: 1px; filter: drop-shadow(0 0 10px rgba(255, 234, 0, 0.75)); }
 
   .brand-green-sm {
     font-size: 11px;
-    line-height: 1.1;
     padding: 2px 12px;
     border-radius: 999px;
     font-weight: 950;
@@ -674,12 +546,10 @@
     color: #ecfdf5;
     background: linear-gradient(180deg, #10b981, #047857);
     border: 1.5px solid #a7f3d0;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
   }
 
   .brand-ludo-big {
-    font-size: 32px;
+    font-size: 31px;
     line-height: 1.05;
     margin: 2px 0 3px;
     font-weight: 950;
@@ -687,7 +557,7 @@
     background: linear-gradient(180deg, #ffffff 0%, #ffea00 54%, #ff6d00 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 0 #78350f) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+    filter: drop-shadow(0 3px 0 #78350f);
   }
 
   .brand-star-pill {
@@ -699,16 +569,11 @@
     font-size: 10px;
     font-weight: 950;
     letter-spacing: 1.2px;
-    box-shadow:
-      0 0 14px rgba(255, 202, 40, 0.75),
-      0 3px 0 #78350f,
-      0 5px 10px rgba(0, 0, 0, 0.45),
-      inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
   }
 
   .studio-diorama {
     width: 244px;
-    height: 86px;
+    height: 82px;
     position: relative;
     margin-top: 2px;
     display: flex;
@@ -718,12 +583,11 @@
 
   .diorama-board {
     width: 158px;
-    height: 58px;
+    height: 56px;
     background: #ffffff;
     border: 3px solid #ffea00;
     border-radius: 11px;
     transform: perspective(220px) rotateX(36deg);
-    box-shadow: 0 0 18px rgba(255, 234, 0, 0.55), 0 10px 22px rgba(0, 0, 0, 0.68);
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
@@ -735,11 +599,7 @@
   .db-b { background: linear-gradient(135deg, #40c4ff, #0091ea); }
   .db-y { background: linear-gradient(135deg, #ffff00, #ffab00); }
 
-  .dio-pawn {
-    position: absolute;
-    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.72));
-  }
-
+  .dio-pawn { position: absolute; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.72)); }
   .dp-r { width: 34px; height: 34px; left: 38px; top: -2px; }
   .dp-g { width: 34px; height: 34px; right: 38px; top: -2px; }
   .dp-b { width: 40px; height: 40px; left: 14px; bottom: 0px; z-index: 3; }
@@ -747,7 +607,7 @@
 
   .dio-dice {
     position: absolute;
-    top: 12px;
+    top: 10px;
     left: 50%;
     transform: translateX(-50%) rotate(-12deg);
     width: 38px;
@@ -757,9 +617,9 @@
     border: 2px solid #0f172a;
     padding: 4px;
     z-index: 4;
-    box-shadow: 0 0 14px rgba(255, 255, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.65);
   }
 
+  /* ================= ULTRA-GLOSSY 3D MODE SELECTION BUTTONS ================= */
   .modes-wrap {
     padding: 2px 10px;
     display: flex;
@@ -788,8 +648,8 @@
 
   .studio-card {
     width: 100%;
-    border-radius: 18px;
-    border: 2.4px solid #ffea00;
+    border-radius: 20px;
+    border: 2.6px solid #ffffff;
     overflow: hidden;
     cursor: pointer;
     display: flex;
@@ -799,33 +659,33 @@
   }
 
   .studio-card:active {
-    transform: scale(0.94) !important;
-    filter: brightness(1.15);
+    transform: scale(0.93) !important;
+    filter: brightness(1.18);
   }
 
   .card-online {
-    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #0c4a6e 100%);
-    border-color: #bae6fd;
+    background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 46%, #082f49 100%);
+    border-color: #e0f2fe;
   }
 
   .card-team {
-    background: linear-gradient(180deg, #34d399 0%, #059669 48%, #064e3b 100%);
-    border-color: #a7f3d0;
+    background: linear-gradient(180deg, #6ee7b7 0%, #059669 46%, #022c22 100%);
+    border-color: #d1fae5;
   }
 
   .card-friends {
-    background: linear-gradient(180deg, #fb7185 0%, #db2777 48%, #701a75 100%);
-    border-color: #fecdd3;
+    background: linear-gradient(180deg, #fda4af 0%, #e11d48 46%, #4c0519 100%);
+    border-color: #ffe4e6;
   }
 
   .card-bot {
-    background: linear-gradient(180deg, #c084fc 0%, #7c3aed 48%, #2e1065 100%);
-    border-color: #e9d5ff;
+    background: linear-gradient(180deg, #d8b4fe 0%, #7c3aed 46%, #2e1065 100%);
+    border-color: #f3e8ff;
   }
 
   .card-pass {
-    background: linear-gradient(180deg, #fb923c 0%, #ea580c 48%, #7c2d12 100%);
-    border-color: #fed7aa;
+    background: linear-gradient(180deg, #fdba74 0%, #ea580c 46%, #431407 100%);
+    border-color: #ffedd5;
   }
 
   .card-artwork {
@@ -835,52 +695,63 @@
     justify-content: center;
     padding: 4px;
     position: relative;
-    background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.34), transparent 72%);
+    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.52), transparent 72%);
   }
 
+  /* Glossy 3D Glass Dome Highlight */
   .card-artwork::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 52%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 100%);
-    border-bottom-left-radius: 50% 18%;
-    border-bottom-right-radius: 50% 18%;
+    top: 2px;
+    left: 4px;
+    right: 4px;
+    height: 54%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 100%);
+    border-radius: 14px 14px 50% 50% / 14px 14px 24% 24%;
     pointer-events: none;
   }
 
-  .modes-2 .card-artwork {
-    height: 56px;
+  .card-badge-chip {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #ffea00;
+    font-size: 7.5px;
+    font-weight: 950;
+    padding: 1px 5px;
+    border-radius: 999px;
+    z-index: 2;
   }
 
+  .modes-2 .card-artwork { height: 56px; }
+
   .card-ribbon {
-    background: linear-gradient(180deg, #fff9c4 0%, #ffca28 50%, #f57f17 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #ffea00 38%, #ff9100 100%);
     border-top: 2px solid #ffffff;
     padding: 5px 4px 6px;
     text-align: center;
     font-size: 11px;
     font-weight: 950;
     color: #240900;
-    letter-spacing: 0.4px;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.95);
   }
 
   .online-count {
     margin-top: 5px;
     padding: 1.5px 9px;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(30, 27, 75, 0.9));
-    border: 1.2px solid rgba(255, 234, 0, 0.55);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(30, 27, 75, 0.92));
+    border: 1.2px solid rgba(255, 234, 0, 0.6);
     font-size: 9px;
     font-weight: 900;
     color: #ffffff;
     display: flex;
     align-items: center;
     gap: 4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   }
 
   .pulse-dot {
@@ -908,11 +779,7 @@
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow:
-      0 0 14px rgba(236, 72, 153, 0.65),
-      0 4px 0 #451a03,
-      0 8px 14px rgba(0, 0, 0, 0.55),
-      inset 0 2px 4px rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.65), 0 4px 0 #451a03, inset 0 2px 4px rgba(255, 255, 255, 0.78);
     flex-shrink: 0;
   }
 
@@ -928,17 +795,13 @@
     justify-content: center;
     gap: 6px;
     cursor: pointer;
-    box-shadow:
-      0 0 18px rgba(255, 234, 0, 0.55),
-      0 4px 0 #451a03,
-      0 8px 16px rgba(0, 0, 0, 0.55),
-      inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 18px rgba(255, 234, 0, 0.55), 0 4px 0 #451a03, inset 0 2px 4px rgba(255, 255, 255, 0.72);
   }
 
   .tourney-txt {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 950;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     background: linear-gradient(180deg, #ffffff 0%, #ffea00 60%, #ff9100 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -959,11 +822,7 @@
     padding: 5px 10px;
     text-align: center;
     cursor: pointer;
-    box-shadow:
-      0 0 14px rgba(16, 185, 129, 0.6),
-      0 4px 0 #064e3b,
-      0 6px 12px rgba(0, 0, 0, 0.5),
-      inset 0 2px 3px rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.6), 0 4px 0 #064e3b, inset 0 2px 3px rgba(255, 255, 255, 0.72);
     flex-shrink: 0;
   }
 
@@ -979,11 +838,7 @@
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    box-shadow:
-      0 0 20px rgba(255, 202, 40, 0.7),
-      0 5px 0 #8c3800,
-      0 8px 16px rgba(0, 0, 0, 0.5),
-      inset 0 2px 4px rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 20px rgba(255, 202, 40, 0.7), 0 5px 0 #8c3800, inset 0 2px 4px rgba(255, 255, 255, 0.9);
   }
 
   .season-tag {
@@ -997,33 +852,18 @@
     line-height: 1.15;
   }
 
-  .claim-label {
-    font-size: 16.5px;
-    font-weight: 950;
-    color: #240900;
-    letter-spacing: 0.6px;
-  }
+  .claim-label { font-size: 15.5px; font-weight: 950; color: #240900; letter-spacing: 0.5px; }
 
   .spin-wheel-btn {
     width: 53px;
     height: 53px;
     border-radius: 50%;
     border: 2.6px solid #ffffff;
-    background: conic-gradient(
-      #ef233c 0deg 60deg,
-      #ffd166 60deg 120deg,
-      #06d6a0 120deg 180deg,
-      #118ab2 180deg 240deg,
-      #a855f7 240deg 300deg,
-      #ff6d00 300deg 360deg
-    );
+    background: conic-gradient(#ef233c 0deg 60deg, #ffd166 60deg 120deg, #06d6a0 120deg 180deg, #118ab2 180deg 240deg, #a855f7 240deg 300deg, #ff6d00 300deg 360deg);
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow:
-      0 0 18px rgba(255, 234, 0, 0.75),
-      0 4px 0 #78350f,
-      0 6px 14px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 18px rgba(255, 234, 0, 0.75), 0 4px 0 #78350f;
     flex-shrink: 0;
   }
 
@@ -1044,7 +884,6 @@
     border-top: 2.2px solid #ffea00;
     padding: 5px 4px 7px;
     gap: 4px;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.35);
   }
 
   .nav-tab {
@@ -1056,7 +895,7 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 950;
     cursor: pointer;
     padding: 4px 2px;
@@ -1069,7 +908,6 @@
     border-color: #ffffff;
     color: #240900;
     transform: translateY(-3px);
-    box-shadow: 0 0 14px rgba(255, 234, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.85);
   }
 
   .new-pill {
@@ -1093,11 +931,9 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 8px 10px 10px;
-    gap: 8px;
+    gap: 7px;
     position: relative;
-    background:
-      radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.34), transparent 62%),
-      linear-gradient(180deg, #06163d 0%, #0e388a 50%, #051233 100%);
+    background: var(--lobby-bg);
   }
 
   .game-header {
@@ -1107,41 +943,20 @@
     background: linear-gradient(180deg, rgba(4, 14, 40, 0.94), rgba(10, 34, 88, 0.9));
     border: 1.6px solid #ffca28;
     border-radius: 12px;
-    padding: 6px 9px;
-    gap: 6px;
-  }
-
-  .game-logo {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    white-space: nowrap;
-  }
-
-  .hdr-green-sm {
-    font-size: 10px;
-    font-weight: 950;
-    color: #34d399;
-    letter-spacing: 0.6px;
-  }
-
-  .hdr-ludo-lg {
-    font-size: 15px;
-    font-weight: 950;
-    color: #ffea00;
-    letter-spacing: 1px;
-  }
-
-  .header-actions {
-    display: flex;
+    padding: 6px 8px;
     gap: 5px;
-    align-items: center;
   }
+
+  .game-logo { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .hdr-green-sm { font-size: 10px; font-weight: 950; color: #34d399; letter-spacing: 0.6px; }
+  .hdr-ludo-lg { font-size: 14.5px; font-weight: 950; color: #ffea00; letter-spacing: 1px; }
+
+  .header-actions { display: flex; gap: 4px; align-items: center; }
 
   .mini-btn {
     border: 1.4px solid rgba(255, 202, 40, 0.85);
     border-radius: 9px;
-    padding: 4px 7px;
+    padding: 4px 6.5px;
     background: linear-gradient(180deg, #2563eb, #1e3a8a);
     color: #ffffff;
     font-size: 11px;
@@ -1149,25 +964,9 @@
     cursor: pointer;
   }
 
-  .mini-btn.pill-off {
-    opacity: 0.58;
-    filter: grayscale(0.7);
-  }
-
-  .mini-btn.active-rec {
-    background: linear-gradient(180deg, #ef233c, #991b1b);
-    animation: pulseRec 0.65s infinite alternate;
-  }
-
-  @keyframes pulseRec {
-    from { transform: scale(1); }
-    to   { transform: scale(1.08); }
-  }
-
-  .mini-exit {
-    background: linear-gradient(180deg, #ef233c, #991b1b);
-    border-color: #ffffff;
-  }
+  .mini-btn.pill-off { opacity: 0.58; filter: grayscale(0.7); }
+  .mini-btn.active-rec { background: linear-gradient(180deg, #ef233c, #991b1b); }
+  .mini-exit { background: linear-gradient(180deg, #ef233c, #991b1b); border-color: #ffffff; }
 
   .reaction-ribbon {
     background: linear-gradient(180deg, rgba(4, 14, 40, 0.94), rgba(10, 34, 88, 0.9));
@@ -1181,17 +980,12 @@
     min-height: 30px;
   }
 
-  .reaction-badge {
-    font-size: 15px;
-    line-height: 1;
-  }
-
+  .reaction-badge { font-size: 15px; line-height: 1; }
   .reaction-text {
     flex: 1;
     font-size: 11px;
     font-weight: 850;
     color: #ffffff;
-    text-align: left;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1227,14 +1021,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    opacity: 0.88;
+    opacity: 0.86;
     transition: all 0.15s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    position: relative;
   }
 
-  .seat-pod.pod-right {
-    margin-left: auto;
-  }
+  .seat-pod.pod-right { margin-left: auto; }
 
   .seat-pod.pod-active {
     opacity: 1;
@@ -1243,39 +1035,25 @@
     box-shadow: 0 0 18px rgba(255, 234, 0, 0.85);
   }
 
-  .pod-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .pod-name {
-    font-size: 11.5px;
+  .turn-indicator-pill {
+    position: absolute;
+    top: -8px;
+    left: 10px;
+    background: linear-gradient(180deg, #00e676, #059669);
+    color: #022c22;
+    border: 1.2px solid #ffffff;
+    border-radius: 999px;
+    font-size: 7.5px;
     font-weight: 950;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 0 6px;
+    letter-spacing: 0.4px;
   }
 
-  .pod-pips-bar {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-  }
-
-  .mini-home-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1.2px solid rgba(255, 255, 255, 0.7);
-    background: rgba(15, 23, 42, 0.65);
-  }
-
-  .mini-home-dot.done {
-    background: #ffea00;
-    box-shadow: 0 0 6px #ffea00;
-  }
+  .pod-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .pod-name { font-size: 11.5px; font-weight: 950; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pod-pips-bar { display: flex; align-items: center; gap: 3px; }
+  .mini-home-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.2px solid rgba(255, 255, 255, 0.7); background: rgba(15, 23, 42, 0.65); }
+  .mini-home-dot.done { background: #ffea00; box-shadow: 0 0 6px #ffea00; }
 
   .pod-dice-big {
     width: 48px;
@@ -1314,61 +1092,24 @@
   }
 
   @keyframes dieThrownArc {
-    0% {
-      transform: translate(0px, 0px) rotate(0deg) scale(1);
-      box-shadow: 0 5px 0 #78350f, 0 8px 14px rgba(0, 0, 0, 0.55);
-    }
-    28% {
-      transform: translate(12px, -22px) rotate(135deg) scale(1.3);
-      box-shadow: 0 0 22px rgba(255, 234, 0, 0.95), 0 24px 18px rgba(0, 0, 0, 0.55);
-    }
-    58% {
-      transform: translate(-10px, -26px) rotate(265deg) scale(1.34);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.95), 0 28px 20px rgba(0, 0, 0, 0.55);
-    }
-    82% {
-      transform: translate(3px, 4px) rotate(350deg) scale(0.95);
-      box-shadow: 0 2px 0 #78350f, 0 4px 8px rgba(0, 0, 0, 0.5);
-    }
-    100% {
-      transform: translate(0px, -3px) rotate(360deg) scale(1.04);
-      box-shadow: 0 0 14px rgba(0, 230, 118, 0.9), 0 6px 12px rgba(0, 0, 0, 0.45);
-    }
+    0% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+    35% { transform: translate(10px, -22px) rotate(160deg) scale(1.3); }
+    70% { transform: translate(-8px, -20px) rotate(290deg) scale(1.25); }
+    100% { transform: translate(0px, -3px) rotate(360deg) scale(1.04); }
   }
 
-  .pip-grid {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    place-items: center;
-  }
-
-  .pip-dot {
-    width: 7.5px;
-    height: 7.5px;
-    border-radius: 50%;
-    background: #0f172a;
-  }
-
-  .pip-dot.pip-red {
-    width: 9.5px;
-    height: 9.5px;
-    background: #ef233c;
-  }
+  .pip-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+  .pip-dot { width: 7.5px; height: 7.5px; border-radius: 50%; background: #0f172a; }
+  .pip-dot.pip-red { width: 9.5px; height: 9.5px; background: #ef233c; }
 
   /* ================= TRUE 1:1 SQUARE LUXURY LUDO BOARD ================= */
   .board-stage {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: linear-gradient(145deg, #fff59d 0%, #ffca28 38%, #d97706 75%, #92400e 100%);
+    background: var(--board-frame);
     padding: 6px;
     border-radius: 16px;
-    box-shadow:
-      0 6px 0 #451a03,
-      0 14px 28px rgba(0, 0, 0, 0.72),
-      inset 0 2px 3px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 6px 0 #451a03, 0 14px 28px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.8);
     position: relative;
   }
 
@@ -1378,7 +1119,7 @@
     height: 100%;
     border: 2px solid #451a03;
     border-radius: 10px;
-    background: #f8fafc;
+    background: var(--board-surface);
   }
 
   .board-inner-clip {
@@ -1400,33 +1141,15 @@
     overflow: hidden;
   }
 
-  .sq {
-    border: 0.6px solid #cbd5e1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
+  .sq { border: 0.6px solid #cbd5e1; display: flex; align-items: center; justify-content: center; position: relative; }
   .sq-red    { background: linear-gradient(145deg, #ff4d6d, #d90429); border-color: rgba(0,0,0,0.12); }
   .sq-green  { background: linear-gradient(145deg, #10b981, #047857); border-color: rgba(0,0,0,0.12); }
   .sq-yellow { background: linear-gradient(145deg, #fde047, #eab308); border-color: rgba(0,0,0,0.12); }
   .sq-blue   { background: linear-gradient(145deg, #38bdf8, #0284c7); border-color: rgba(0,0,0,0.12); }
   .sq-white  { background: linear-gradient(180deg, #ffffff, #f1f5f9); }
+  .sq-fx-flash { box-shadow: inset 0 0 0 2.5px #ffffff, 0 0 18px #ffea00; filter: brightness(1.18); }
 
-  .sq-fx-flash {
-    box-shadow: inset 0 0 0 2.5px #ffffff, 0 0 18px #ffea00;
-    filter: brightness(1.18);
-  }
-
-  .board-overlay-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-  }
+  .board-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 
   .yard-corner-title {
     position: absolute;
@@ -1444,12 +1167,7 @@
   .title-tr { top: 1.4%; right: 6.8%; }
   .title-bl { bottom: 1.4%; left: 11.5%; }
 
-  .tokens-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    pointer-events: none;
-  }
+  .tokens-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 
   /* ================= STRICTLY CONTAINED GLOSSY GOTI INSIDE KHAND ================= */
   .gem-goti {
@@ -1466,15 +1184,8 @@
     transition: left 0.12s linear, top 0.12s linear;
   }
 
-  .gem-goti.goti-fear {
-    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
-    z-index: 7;
-  }
-
-  .gem-goti.goti-killer {
-    filter: drop-shadow(0 0 6px rgba(255, 42, 85, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
-    z-index: 8;
-  }
+  .gem-goti.goti-fear { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); z-index: 7; }
+  .gem-goti.goti-killer { filter: drop-shadow(0 0 6px rgba(255, 42, 85, 0.85)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65)); z-index: 8; }
 
   .gem-goti.can-pick {
     animation: gotiPickPopUp 0.62s ease-in-out infinite alternate !important;
@@ -1493,14 +1204,7 @@
     border-radius: 50%;
     border: 1.8px solid #ffea00;
     background: radial-gradient(circle, rgba(255, 234, 0, 0.4), transparent 72%);
-    box-shadow: 0 0 6px rgba(255, 234, 0, 0.8);
-    animation: pickRingPulse 0.62s ease-in-out infinite alternate;
     pointer-events: none;
-  }
-
-  @keyframes pickRingPulse {
-    0%   { transform: translateX(-50%) scale(0.92); opacity: 0.72; }
-    100% { transform: translateX(-50%) scale(1.06); opacity: 1; }
   }
 
   @keyframes gotiPickPopUp {
@@ -1508,18 +1212,8 @@
     100% { transform: translate(-50%, -55%) scale(1.08); }
   }
 
-  .gem-goti.is-moving {
-    transform: translate(-50%, -54%) scale(1.1) !important;
-    animation: none !important;
-    z-index: 13 !important;
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
-  }
-
-  .gem-goti svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
+  .gem-goti.is-moving { transform: translate(-50%, -54%) scale(1.1) !important; animation: none !important; z-index: 13 !important; }
+  .gem-goti svg { width: 100%; height: 100%; overflow: visible; }
 
   .pin-emo-tag {
     position: absolute;
@@ -1539,17 +1233,8 @@
     z-index: 14;
   }
 
-  .pin-emo-tag.tag-killer {
-    background: linear-gradient(180deg, #ff4d6d, #b91c1c);
-    color: #ffffff;
-    border-color: #ffea00;
-  }
-
-  .pin-emo-tag.tag-fear {
-    background: linear-gradient(180deg, #e0f2fe, #bae6fd);
-    color: #0c4a6e;
-    border-color: #0284c7;
-  }
+  .pin-emo-tag.tag-killer { background: linear-gradient(180deg, #ff4d6d, #b91c1c); color: #ffffff; border-color: #ffea00; }
+  .pin-emo-tag.tag-fear { background: linear-gradient(180deg, #e0f2fe, #bae6fd); color: #0c4a6e; border-color: #0284c7; }
 
   .status-banner {
     text-align: center;
@@ -1560,6 +1245,58 @@
     font-size: 11.5px;
     font-weight: 900;
     color: #ffea00;
+  }
+
+  /* Quick Emoji & Chat Drawer in Game */
+  .quick-chat-popover {
+    position: absolute;
+    top: 48px;
+    right: 10px;
+    width: 245px;
+    background: linear-gradient(180deg, #1e3a8a, #0f172a);
+    border: 2px solid #ffea00;
+    border-radius: 16px;
+    padding: 10px;
+    z-index: 40;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+  }
+
+  .quick-chat-popover.show { display: flex; }
+
+  .qc-emojis {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .qc-emo-btn {
+    border: 1.2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    font-size: 17px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+
+  .qc-phrases {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .qc-phrase-btn {
+    border: 1px solid #38bdf8;
+    background: rgba(15, 23, 42, 0.85);
+    color: #ffea00;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 850;
+    text-align: left;
+    cursor: pointer;
   }
 
   /* ================= GRAND VICTORY CELEBRATION OVERLAY ================= */
@@ -1575,18 +1312,8 @@
     backdrop-filter: blur(5px);
   }
 
-  #victoryOverlay.show {
-    display: flex;
-  }
-
-  #victoryCanvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
+  #victoryOverlay.show { display: flex; }
+  #victoryCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
   .victory-card {
     position: relative;
@@ -1598,147 +1325,53 @@
     background: linear-gradient(180deg, #1e40af 0%, #0f172a 100%);
     padding: 20px 16px 18px;
     text-align: center;
-    box-shadow:
-      0 8px 0 #78350f,
-      0 0 42px rgba(255, 215, 0, 0.65),
-      0 24px 48px rgba(0, 0, 0, 0.85);
-    animation: victoryPopIn 0.55s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+    box-shadow: 0 8px 0 #78350f, 0 0 42px rgba(255, 215, 0, 0.65);
   }
 
-  @keyframes victoryPopIn {
-    0%   { transform: scale(0.45) translateY(30px); opacity: 0; }
-    100% { transform: scale(1) translateY(0); opacity: 1; }
-  }
-
-  .vic-sunburst {
-    position: relative;
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 6px;
-    display: grid;
-    place-items: center;
-  }
-
-  .vic-rays {
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    background: repeating-conic-gradient(
-      from 0deg,
-      rgba(255, 234, 0, 0.45) 0deg 12deg,
-      transparent 12deg 24deg
-    );
-    -webkit-mask-image: radial-gradient(circle, black 25%, transparent 72%);
-    mask-image: radial-gradient(circle, black 25%, transparent 72%);
-    animation: spinSlow 6s linear infinite;
-  }
-
-  .vic-trophy {
-    position: relative;
-    z-index: 2;
-    width: 86px;
-    height: 86px;
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
-    animation: badgeFloat 1.4s ease-in-out infinite;
-  }
-
+  .vic-sunburst { position: relative; width: 104px; height: 104px; margin: 0 auto 6px; display: grid; place-items: center; }
+  .vic-trophy { position: relative; z-index: 2; width: 82px; height: 82px; }
   .vic-title {
-    font-size: 23px;
-    font-weight: 950;
+    font-size: 22px; font-weight: 950;
     background: linear-gradient(180deg, #ffffff 0%, #ffea00 55%, #ff8f00 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 2px 0;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-
   .vic-winner-pill {
-    display: inline-block;
-    margin: 4px 0 10px;
-    padding: 5px 18px;
-    border-radius: 999px;
+    display: inline-block; margin: 4px 0 10px; padding: 5px 18px; border-radius: 999px;
     background: linear-gradient(180deg, #fff59d, #ffca28, #f57f17);
-    color: #240900;
-    border: 2px solid #ffffff;
-    font-size: 15px;
-    font-weight: 950;
-    box-shadow: 0 4px 0 #78350f;
+    color: #240900; border: 2px solid #ffffff; font-size: 15px; font-weight: 950;
   }
+  .vic-pawns-parade { display: flex; justify-content: center; gap: 10px; margin: 6px 0 12px; }
+  .vic-pawn-dance { width: 46px; height: 46px; }
+  .vic-reward-box { background: rgba(4, 13, 36, 0.85); border: 1.8px solid #ffca28; border-radius: 14px; padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px; font-weight: 950; color: #ffea00; }
+  .vic-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vic-btn { border: 2px solid #ffffff; border-radius: 14px; padding: 11px 10px; font-size: 13px; font-weight: 950; cursor: pointer; }
+  .vic-btn-replay { background: linear-gradient(180deg, #00e676, #00a152); color: #03210e; }
+  .vic-btn-home { background: linear-gradient(180deg, #ffea00, #ff8f00); color: #240900; }
 
-  .vic-pawns-parade {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 6px 0 12px;
-  }
-
-  .vic-pawn-dance {
-    width: 48px;
-    height: 48px;
-    animation: gotiPickPopUp 0.55s ease-in-out infinite alternate;
-  }
-
-  .vic-reward-box {
-    background: rgba(4, 13, 36, 0.85);
-    border: 1.8px solid #ffca28;
-    border-radius: 14px;
-    padding: 8px 12px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    font-weight: 950;
-    color: #ffea00;
-  }
-
-  .vic-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .vic-btn {
-    border: 2px solid #ffffff;
-    border-radius: 14px;
-    padding: 11px 10px;
-    font-size: 13px;
-    font-weight: 950;
-    cursor: pointer;
-  }
-
-  .vic-btn-replay {
-    background: linear-gradient(180deg, #00e676, #00a152);
-    color: #03210e;
-    box-shadow: 0 4px 0 #064e3b;
-  }
-
-  .vic-btn-home {
-    background: linear-gradient(180deg, #ffea00, #ff8f00);
-    color: #240900;
-    box-shadow: 0 4px 0 #78350f;
-  }
-
-  /* ================= MODALS ================= */
+  /* ================= MODALS & RICH HUBS ================= */
   .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(4, 14, 38, 0.84);
+    background: rgba(4, 14, 38, 0.86);
     backdrop-filter: blur(5px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
     z-index: 98;
   }
 
-  .modal-bg.show {
-    display: flex;
-  }
+  .modal-bg.show { display: flex; }
 
   .modal-card {
     width: 100%;
-    max-width: 360px;
+    max-width: 375px;
+    max-height: 86dvh;
+    overflow-y: auto;
     background: linear-gradient(180deg, #1e3a8a 0%, #3b0764 55%, #091536 100%);
     border: 2.2px solid #ffea00;
     border-radius: 18px;
-    padding: 16px;
+    padding: 15px;
     text-align: center;
     box-shadow: 0 0 28px rgba(255, 234, 0, 0.35), 0 20px 40px rgba(0, 0, 0, 0.75);
   }
@@ -1758,132 +1391,156 @@
     color: #ffffff;
     font-weight: 950;
     cursor: pointer;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5), 0 4px 0 #78350f;
-    animation: badgeFloat 1.8s ease-in-out infinite;
   }
 
-  .cnt-choice-num {
-    display: block;
-    font-size: 19px;
-    color: #ffea00;
-    line-height: 1.1;
-  }
+  .cnt-choice-num { display: block; font-size: 19px; color: #ffea00; }
+  .cnt-choice-sub { display: block; font-size: 9px; margin-top: 2px; color: #bae6fd; }
 
-  .cnt-choice-sub {
-    display: block;
-    font-size: 9px;
-    margin-top: 2px;
-    color: #bae6fd;
-  }
-
-  .spin-stage {
-    margin: 10px auto;
-    width: 148px;
-    height: 148px;
-    position: relative;
-    display: grid;
-    place-items: center;
-  }
-
-  .spin-pointer {
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 20px;
-    color: #ffea00;
-    z-index: 5;
-    filter: drop-shadow(0 2px 3px #000);
-  }
-
-  .spin-disc {
-    width: 136px;
-    height: 136px;
-    border-radius: 50%;
-    border: 4px solid #ffca28;
-    background: conic-gradient(
-      #ef233c 0deg 60deg,
-      #ffd166 60deg 120deg,
-      #06d6a0 120deg 180deg,
-      #118ab2 180deg 240deg,
-      #a855f7 240deg 300deg,
-      #ff6d00 300deg 360deg
-    );
-    transition: transform 2.2s cubic-bezier(0.15, 0.85, 0.2, 1);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-  }
-
-  .spin-hub {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #061539;
-    border: 2.2px solid #ffca28;
-    color: #ffea00;
-    font-size: 11px;
-    font-weight: 950;
-    display: grid;
-    place-items: center;
-  }
-
-  .lb-list {
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
+  .rich-panel {
+    margin-top: 10px;
+    text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    max-height: 230px;
-    overflow-y: auto;
-    text-align: left;
+    gap: 8px;
   }
 
-  .lb-item {
+  .stat-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .stat-tile {
+    background: rgba(6, 21, 57, 0.92);
+    border: 1.4px solid #38bdf8;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .stat-lbl { font-size: 10px; color: #bae6fd; font-weight: 800; }
+  .stat-val { font-size: 15px; color: #ffea00; font-weight: 950; margin-top: 2px; }
+
+  .setting-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #061539;
+    background: rgba(6, 21, 57, 0.92);
     border: 1.4px solid #3b82f6;
-    border-radius: 11px;
-    padding: 7px 10px;
-    font-size: 11px;
-    font-weight: 850;
-  }
-
-  .lb-city { color: #38bdf8; font-size: 9.5px; }
-  .lb-coins { color: #ffea00; }
-
-  .modal-btns {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 13px;
-    flex-wrap: wrap;
-  }
-
-  .m-btn {
-    border: 1.4px solid #ffffff;
-    border-radius: 11px;
-    padding: 8px 15px;
+    border-radius: 12px;
+    padding: 8px 11px;
     font-size: 12px;
+    font-weight: 900;
+  }
+
+  .toggle-pill {
+    border: 1.4px solid #ffffff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 10.5px;
+    font-weight: 950;
+    cursor: pointer;
+    background: linear-gradient(180deg, #10b981, #047857);
+    color: #ffffff;
+  }
+
+  .toggle-pill.off {
+    background: linear-gradient(180deg, #64748b, #334155);
+    color: #e2e8f0;
+  }
+
+  .streak-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .streak-day {
+    border-radius: 11px;
+    border: 1.5px solid #38bdf8;
+    background: rgba(6, 21, 57, 0.92);
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .streak-day.claimed {
+    border-color: #00e676;
+    background: rgba(6, 78, 59, 0.9);
+    color: #a7f3d0;
+  }
+
+  .streak-day.today {
+    border-color: #ffea00;
+    background: linear-gradient(180deg, #f59e0b, #b45309);
+    color: #ffffff;
+  }
+
+  .ref-box {
+    background: rgba(6, 21, 57, 0.94);
+    border: 1.6px dashed #ffea00;
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .tab-bar-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .sub-tab-btn {
+    border: 1.4px solid #38bdf8;
+    border-radius: 10px;
+    background: rgba(6, 21, 57, 0.9);
+    color: #e0f2fe;
+    padding: 6px 4px;
+    font-size: 10.5px;
     font-weight: 950;
     cursor: pointer;
   }
 
+  .sub-tab-btn.active {
+    background: linear-gradient(180deg, #ffea00, #ff9100);
+    color: #240900;
+    border-color: #ffffff;
+  }
+
+  .theme-card-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 21, 57, 0.94);
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .spin-stage { margin: 10px auto; width: 144px; height: 144px; position: relative; display: grid; place-items: center; }
+  .spin-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 20px; color: #ffea00; z-index: 5; }
+  .spin-disc {
+    width: 132px; height: 132px; border-radius: 50%; border: 4px solid #ffca28;
+    background: conic-gradient(#ef233c 0deg 60deg, #ffd166 60deg 120deg, #06d6a0 120deg 180deg, #118ab2 180deg 240deg, #a855f7 240deg 300deg, #ff6d00 300deg 360deg);
+    transition: transform 2.2s cubic-bezier(0.15, 0.85, 0.2, 1); display: grid; place-items: center;
+  }
+  .spin-hub { width: 42px; height: 42px; border-radius: 50%; background: #061539; border: 2px solid #ffca28; color: #ffea00; font-size: 10.5px; font-weight: 950; display: grid; place-items: center; }
+
+  .lb-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; text-align: left; }
+  .lb-item { display: flex; align-items: center; justify-content: space-between; background: #061539; border: 1.4px solid #3b82f6; border-radius: 11px; padding: 7px 10px; font-size: 11px; font-weight: 850; }
+  .lb-city { color: #38bdf8; font-size: 9.5px; }
+  .lb-coins { color: #ffea00; }
+
+  .modal-btns { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  .m-btn { border: 1.4px solid #ffffff; border-radius: 11px; padding: 8px 14px; font-size: 11.5px; font-weight: 950; cursor: pointer; }
   .m-gold { background: linear-gradient(180deg, #ffea00, #ff9100); color: #240900; }
+  .m-green { background: linear-gradient(180deg, #10b981, #047857); color: #fff; }
   .m-danger { background: linear-gradient(180deg, #ef233c, #991b1b); color: #fff; }
   .m-dark { background: rgba(255, 255, 255, 0.16); color: #fff; }
-
-  @media (max-width: 375px) {
-    .card-artwork { height: 52px; }
-    .card-ribbon { font-size: 10px; }
-    .star-stage { width: 156px; height: 156px; }
-    .green-star-hero { width: 126px; height: 126px; }
-    .splash-board-stage { width: 108px; height: 108px; }
-    .brand-ludo-big { font-size: 28px; }
-  }
 </style>
 </head>
 <body>
@@ -1896,12 +1553,6 @@
     <div class="star-stage">
       <div class="star-rays"></div>
       <div class="star-halo-glow"></div>
-
-      <svg class="cute-sparkle sp-1" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#ffffff"/></svg>
-      <svg class="cute-sparkle sp-2" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#ffea00"/></svg>
-      <svg class="cute-sparkle sp-3" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#a7f3d0"/></svg>
-      <svg class="cute-sparkle sp-4" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="#ffffff"/></svg>
-
       <svg class="green-star-hero" viewBox="0 0 160 160">
         <defs>
           <radialGradient id="gStarCore" cx="35%" cy="28%" r="76%">
@@ -1910,47 +1561,10 @@
             <stop offset="68%" stop-color="#059669"/>
             <stop offset="100%" stop-color="#022c22"/>
           </radialGradient>
-          <linearGradient id="gStarGlossTop" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.95)"/>
-            <stop offset="65%" stop-color="rgba(255,255,255,0.24)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-          </linearGradient>
-          <linearGradient id="gStarSweepBeam" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-            <stop offset="45%" stop-color="rgba(255,255,255,0.9)"/>
-            <stop offset="55%" stop-color="rgba(255,255,255,0.9)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-          </linearGradient>
-          <clipPath id="starPolyClip">
-            <polygon points="80,10 100,55 150,60 112,94 123,144 80,118 37,144 48,94 10,60 60,55"/>
-          </clipPath>
         </defs>
-
-        <polygon
-          points="80,10 100,55 150,60 112,94 123,144 80,118 37,144 48,94 10,60 60,55"
-          fill="url(#gStarCore)"
-          stroke="#ffca28"
-          stroke-width="4.5"
-          stroke-linejoin="round"
-        />
-
-        <g clip-path="url(#starPolyClip)">
-          <polygon points="80,80 80,10 100,55" fill="rgba(255,255,255,0.3)"/>
-          <polygon points="80,80 150,60 112,94" fill="rgba(6,78,59,0.26)"/>
-          <polygon points="80,80 123,144 80,118" fill="rgba(2,44,34,0.34)"/>
-          <polygon points="80,80 37,144 48,94" fill="rgba(255,255,255,0.16)"/>
-          <polygon points="80,80 10,60 60,55" fill="rgba(255,255,255,0.36)"/>
-
-          <ellipse cx="76" cy="44" rx="58" ry="34" fill="url(#gStarGlossTop)"/>
-          <ellipse cx="64" cy="34" rx="15" ry="7" transform="rotate(-24 64 34)" fill="rgba(255,255,255,0.95)"/>
-
-          <rect x="-140" y="0" width="90" height="160" fill="url(#gStarSweepBeam)" transform="skewX(-22)">
-            <animate attributeName="x" from="-140" to="220" dur="1.55s" repeatCount="indefinite"/>
-          </rect>
-        </g>
+        <polygon points="80,10 100,55 150,60 112,94 123,144 80,118 37,144 48,94 10,60 60,55" fill="url(#gStarCore)" stroke="#ffca28" stroke-width="4.5" stroke-linejoin="round"/>
       </svg>
     </div>
-
     <div class="splash-title">GREEN STAR</div>
     <div class="splash-sub">
       <span id="splashGreenSmall" class="splash-green-sm">GREEN</span>
@@ -1963,54 +1577,19 @@
       <div id="splashPawnLeft" class="splash-pawn-badge spb-left"></div>
       <div id="splashPawnRight" class="splash-pawn-badge spb-right"></div>
       <div id="splashMiniDie" class="splash-mini-die"></div>
-
       <svg class="splash-mini-board" viewBox="0 0 150 150">
         <rect x="0" y="0" width="150" height="150" fill="#f8fafc"/>
-        <rect x="10" y="70" width="50" height="10" fill="#ef233c"/>
-        <rect x="10" y="60" width="10" height="10" fill="#ef233c"/>
-        <rect x="70" y="10" width="10" height="50" fill="#10b981"/>
-        <rect x="80" y="10" width="10" height="10" fill="#10b981"/>
-        <rect x="90" y="70" width="50" height="10" fill="#eab308"/>
-        <rect x="130" y="80" width="10" height="10" fill="#eab308"/>
-        <rect x="70" y="90" width="10" height="50" fill="#0284c7"/>
-        <rect x="60" y="130" width="10" height="10" fill="#0284c7"/>
-
         <rect x="0" y="0" width="60" height="60" fill="#ef233c"/>
-        <rect x="8" y="8" width="44" height="44" rx="6" fill="#ffffff"/>
-        <circle cx="21" cy="21" r="5.5" fill="#ffe4e6" stroke="#ef233c" stroke-width="1.5"/>
-        <circle cx="39" cy="21" r="5.5" fill="#ffe4e6" stroke="#ef233c" stroke-width="1.5"/>
-        <circle cx="21" cy="39" r="5.5" fill="#ffe4e6" stroke="#ef233c" stroke-width="1.5"/>
-        <circle cx="39" cy="39" r="5.5" fill="#ffe4e6" stroke="#ef233c" stroke-width="1.5"/>
-
         <rect x="90" y="0" width="60" height="60" fill="#10b981"/>
-        <rect x="98" y="8" width="44" height="44" rx="6" fill="#ffffff"/>
-        <circle cx="111" cy="21" r="5.5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
-        <circle cx="129" cy="21" r="5.5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
-        <circle cx="111" cy="39" r="5.5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
-        <circle cx="129" cy="39" r="5.5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
-
         <rect x="0" y="90" width="60" height="60" fill="#0284c7"/>
-        <rect x="8" y="98" width="44" height="44" rx="6" fill="#ffffff"/>
-        <circle cx="21" cy="111" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-        <circle cx="39" cy="111" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-        <circle cx="21" cy="129" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-        <circle cx="39" cy="129" r="5.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-
         <rect x="90" y="90" width="60" height="60" fill="#eab308"/>
-        <rect x="98" y="98" width="44" height="44" rx="6" fill="#ffffff"/>
-        <circle cx="111" cy="111" r="5.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-        <circle cx="129" cy="111" r="5.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-        <circle cx="111" cy="129" r="5.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-        <circle cx="129" cy="129" r="5.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
-
         <polygon points="60,60 90,60 75,75" fill="#10b981"/>
         <polygon points="90,60 90,90 75,75" fill="#eab308"/>
         <polygon points="90,90 60,90 75,75" fill="#0284c7"/>
         <polygon points="60,90 60,60 75,75" fill="#ef233c"/>
-        <circle cx="75" cy="75" r="6" fill="#ffffff" stroke="#ffca28" stroke-width="1.8"/>
       </svg>
     </div>
-    <div class="splash-dock-caption">👑 रॉयल 3D लूडो अखाड़ा तैयार है</div>
+    <div class="splash-dock-caption">👑 100% फ्री कॉइन लूडो अखाड़ा</div>
   </div>
 
   <button class="splash-skip-btn shine-box" onclick="event.stopPropagation(); dismissSplash();">खेल शुरू करें ▶</button>
@@ -2021,23 +1600,18 @@
   <section id="startScreen">
     <header class="top-hud">
       <div class="hud-left">
-        <div class="dp-frame" onclick="openDpDialog()">
+        <div class="dp-frame" onclick="openProfileModal()" title="Profile & Stats">
           <div id="userAvatar" style="width:100%;height:100%;display:grid;place-items:center;">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
               <path d="M3 18L2 8L8 12L12 5L16 12L22 8L21 18H3Z" fill="#ffca28" stroke="#fff" stroke-width="1.5"/>
             </svg>
           </div>
-          <span class="lvl-badge">★1</span>
+          <span id="lvlBadgeText" class="lvl-badge">★1</span>
         </div>
 
-        <button id="startMusicBtn" class="hud-icon-pill" onclick="toggleMusic()" title="Lobby Music">🎵</button>
-        <button id="startSoundBtn" class="hud-icon-pill" onclick="switchSound()" title="Sound FX">🔊</button>
-
-        <button class="hud-icon-pill" onclick="inviteWhatsApp()" title="Invite Friends">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .17 1L8.91 8.7a3 3 0 0 0-1.91-.7 3 3 0 1 0 1.91 5.3l6.26 3.7a3 3 0 1 0 .83-1.4l-6.26-3.7a3.1 3.1 0 0 0 0-1.8l6.26-3.7A3 3 0 0 0 18 8Z" fill="#ffca28"/>
-          </svg>
-        </button>
+        <button class="hud-icon-pill" onclick="openSettingsModal()" title="Settings">⚙️</button>
+        <button class="hud-icon-pill" onclick="openDailyReferralModal()" title="Daily Streak & Referral">🎁</button>
+        <button class="hud-icon-pill" onclick="inviteWhatsApp()" title="Invite Friends">📤</button>
       </div>
 
       <div class="hud-right">
@@ -2050,7 +1624,7 @@
         <div class="wallet-pill">
           <svg width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffca28"/><circle cx="12" cy="12" r="6.5" fill="#f59e0b"/></svg>
           <span id="coinsText">2,250</span>
-          <button class="plus-chip" onclick="addCoins(250)">+</button>
+          <button class="plus-chip" onclick="openOptionalAdModal()">+</button>
         </div>
 
         <select id="langSelect" class="lang-select" onchange="onLangChange(this.value)">
@@ -2070,42 +1644,43 @@
     <div class="lobby-center-stack">
       <div class="hero-showcase">
         <div class="side-rail-left">
-          <div class="rail-btn rail-gold shine-box pop-pill-1" onclick="addCoins(500)">
-            <svg width="21" height="21" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" fill="#ffca28" stroke="#fff" stroke-width="1.5"/>
-              <text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#451a03">₹</text>
+          <div class="rail-btn rail-gold shine-box pop-pill-1" onclick="openDailyReferralModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <rect x="3" y="9" width="18" height="12" rx="2.5" fill="#ffca28" stroke="#fff" stroke-width="1.4"/>
+              <path d="M3 13H21" stroke="#fff" stroke-width="2.5"/>
             </svg>
-            <span class="rail-lbl">+500</span>
+            <span class="rail-lbl">7-DAY</span>
           </div>
 
-          <div class="rail-btn rail-purple shine-box pop-pill-2" onclick="openCoinTableDialog()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
+          <div class="rail-btn rail-purple shine-box pop-pill-2" onclick="openFreeTournamentModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24">
               <path d="M4 17L2 7L8 11L12 4L16 11L22 7L20 17H4Z" fill="#ffea00" stroke="#fff" stroke-width="1.3"/>
             </svg>
-            <span class="rail-lbl">VIP</span>
+            <span class="rail-lbl">FREE CUP</span>
           </div>
 
-          <div class="rail-btn rail-cyan shine-box pop-pill-3" onclick="openLeaderboard()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
+          <div class="rail-btn rail-cyan shine-box pop-pill-3" onclick="openLeaderboard('daily')">
+            <svg width="20" height="20" viewBox="0 0 24 24">
               <path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" fill="#ffca28"/>
               <rect x="9" y="16" width="6" height="4" rx="1" fill="#fff"/>
             </svg>
-            <span class="rail-lbl">TOP 10</span>
+            <span class="rail-lbl">RANK</span>
           </div>
         </div>
 
         <div class="side-rail-right">
-          <div class="rail-btn rail-green shine-box pop-pill-1" onclick="claimDailyBonus()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
-              <rect x="3" y="9" width="18" height="12" rx="2.5" fill="#ffca28" stroke="#fff" stroke-width="1.4"/>
-              <path d="M3 13H21" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="12" cy="13" r="2.2" fill="#ef233c"/>
+          <div class="rail-btn rail-green shine-box pop-pill-1" onclick="openThemesModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.5" fill="#ffea00" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="9" cy="10" r="2" fill="#ef233c"/>
+              <circle cx="15" cy="10" r="2" fill="#0284c7"/>
+              <circle cx="12" cy="15" r="2" fill="#10b981"/>
             </svg>
-            <span class="rail-lbl">FREE</span>
+            <span class="rail-lbl">THEMES</span>
           </div>
 
           <div class="rail-btn rail-pink shine-box pop-pill-2" onclick="openSpinModal()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
+            <svg width="20" height="20" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9.5" fill="#ffea00" stroke="#fff" stroke-width="1.5"/>
               <circle cx="12" cy="12" r="5.5" fill="#ffffff"/>
               <circle cx="12" cy="12" r="2.5" fill="#ef233c"/>
@@ -2113,19 +1688,20 @@
             <span class="rail-lbl">SPIN</span>
           </div>
 
-          <div class="rail-btn rail-teal shine-box pop-pill-3" onclick="replayGreenStarSplash()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
-              <polygon points="12,2 15,9 22,9.5 16.5,14.5 18,21.5 12,17.5 6,21.5 7.5,14.5 2,9.5 9,9" fill="#ffea00" stroke="#fff" stroke-width="1.4"/>
+          <div class="rail-btn rail-teal shine-box pop-pill-3" onclick="openProfileModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" fill="#ffea00"/>
+              <path d="M5 20C5 15.5 8 13.5 12 13.5C16 13.5 19 15.5 19 20" fill="#fff"/>
             </svg>
-            <span class="rail-lbl">INTRO</span>
+            <span class="rail-lbl">PROFILE</span>
           </div>
 
-          <div class="rail-btn rail-royal shine-box pop-pill-1" onclick="openRulesModal()">
-            <svg width="21" height="21" viewBox="0 0 24 24">
+          <div class="rail-btn rail-royal shine-box pop-pill-1" onclick="openSettingsModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9.5" fill="#ffca28" stroke="#fff" stroke-width="1.6"/>
-              <text x="12" y="16" text-anchor="middle" font-size="13" font-weight="900" fill="#240900">?</text>
+              <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#240900">⚙</text>
             </svg>
-            <span class="rail-lbl">नियम</span>
+            <span class="rail-lbl">SET</span>
           </div>
         </div>
 
@@ -2144,7 +1720,7 @@
 
           <div id="brandGreenSmall" class="brand-green-sm">GREEN</div>
           <div id="brandLudoBig" class="brand-ludo-big">LUDO</div>
-          <div id="brandStarTag" class="brand-star-pill">GREEN STAR • STUDIO</div>
+          <div id="brandStarTag" class="brand-star-pill">FREE COINS • ZERO REAL CASH</div>
         </div>
 
         <div class="studio-diorama">
@@ -2154,7 +1730,6 @@
             <div class="db-b"></div>
             <div class="db-y"></div>
           </div>
-
           <div id="dioPawnR" class="dio-pawn dp-r pop-pill-2"></div>
           <div id="dioPawnG" class="dio-pawn dp-g pop-pill-3"></div>
           <div id="dioPawnB" class="dio-pawn dp-b pop-pill-1"></div>
@@ -2167,16 +1742,13 @@
         <div class="modes-3">
           <div class="mode-unit">
             <div class="studio-card card-online shine-box pop-float-1" onclick="openPlayerCountSelector('online', 'ONLINE')">
+              <span class="card-badge-chip">LIVE</span>
               <div class="card-artwork">
                 <svg width="78" height="52" viewBox="0 0 84 56">
-                  <ellipse cx="42" cy="28" rx="34" ry="12" fill="none" stroke="#ffea00" stroke-width="1.5" stroke-dasharray="3 3" transform="rotate(-14 42 28)"/>
-                  <circle cx="42" cy="28" r="18" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+                  <ellipse cx="42" cy="28" rx="34" ry="12" fill="none" stroke="#ffea00" stroke-width="1.6" stroke-dasharray="3 3" transform="rotate(-14 42 28)"/>
+                  <circle cx="42" cy="28" r="18" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.2"/>
                   <path d="M31 20C35 17 41 19 43 24C45 29 38 34 33 31Z" fill="#10b981"/>
                   <path d="M46 26C51 24 56 29 53 35C50 38 45 35 46 26Z" fill="#10b981"/>
-                  <rect x="7" y="13" width="16" height="28" rx="3.5" fill="#ffca28" stroke="#ffffff" stroke-width="1.6"/>
-                  <rect x="10" y="17" width="10" height="19" rx="1.5" fill="#1e3a8a"/>
-                  <rect x="61" y="13" width="16" height="28" rx="3.5" fill="#ffca28" stroke="#ffffff" stroke-width="1.6"/>
-                  <rect x="64" y="17" width="10" height="19" rx="1.5" fill="#1e3a8a"/>
                 </svg>
               </div>
               <div id="mOnline" class="card-ribbon">ONLINE</div>
@@ -2186,12 +1758,12 @@
 
           <div class="mode-unit">
             <div class="studio-card card-team shine-box pop-float-2" onclick="openPlayerCountSelector('team', 'TEAM UP')">
+              <span class="card-badge-chip">2v2</span>
               <div class="card-artwork">
                 <svg width="78" height="52" viewBox="0 0 84 56">
                   <path d="M22 10L62 46M62 10L22 46" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M42 7L60 15V29C60 40 51 47 42 51C33 47 24 40 24 29V15L42 7Z" fill="#ffca28" stroke="#ffffff" stroke-width="2"/>
-                  <path d="M42 12L55 18V28.5C55 37 48.5 42.5 42 45.5C35.5 42.5 29 37 29 28.5V18L42 12Z" fill="#0284c7"/>
-                  <polygon points="42,18 45,25 52.5,25.5 46.8,30.5 48.5,38 42,34 35.5,38 37.2,30.5 31.5,25.5 39,25" fill="#ffea00"/>
+                  <path d="M42 7L60 15V29C60 40 51 47 42 51C33 47 24 40 24 29V15L42 7Z" fill="#ffca28" stroke="#ffffff" stroke-width="2.2"/>
+                  <polygon points="42,18 45,25 52.5,25.5 46.8,30.5 48.5,38 42,34 35.5,38 37.2,30.5 31.5,25.5 39,25" fill="#0284c7"/>
                 </svg>
               </div>
               <div id="mTeam" class="card-ribbon">TEAM UP</div>
@@ -2201,14 +1773,11 @@
 
           <div class="mode-unit">
             <div class="studio-card card-friends shine-box pop-float-3" onclick="openPlayerCountSelector('friends', 'FRIENDS')">
+              <span class="card-badge-chip">ROOM</span>
               <div class="card-artwork">
                 <svg width="78" height="52" viewBox="0 0 84 56">
-                  <rect x="8" y="14" width="16" height="27" rx="3.5" fill="#ffca28" stroke="#ffffff" stroke-width="1.6"/>
-                  <rect x="11" y="18" width="10" height="18" rx="1.5" fill="#1e3a8a"/>
-                  <rect x="60" y="14" width="16" height="27" rx="3.5" fill="#ffca28" stroke="#ffffff" stroke-width="1.6"/>
-                  <rect x="63" y="18" width="10" height="18" rx="1.5" fill="#1e3a8a"/>
-                  <path d="M42 44C42 44 25 32.5 25 22C25 16.8 29.2 13 34 13C37.4 13 40.3 14.8 42 17.5C43.7 14.8 46.6 13 50 13C54.8 13 59 16.8 59 22C59 32.5 42 44 42 44Z" fill="#ffea00" stroke="#ffffff" stroke-width="2"/>
-                  <ellipse cx="35" cy="19" rx="3" ry="1.8" transform="rotate(-25 35 19)" fill="rgba(255,255,255,0.85)"/>
+                  <path d="M42 45C42 45 23 32.5 23 21C23 15.8 27.5 12 32.8 12C36.5 12 39.8 14 42 17C44.2 14 47.5 12 51.2 12C56.5 12 61 15.8 61 21C61 32.5 42 45 42 45Z" fill="#ffea00" stroke="#ffffff" stroke-width="2.2"/>
+                  <ellipse cx="34" cy="18" rx="3.2" ry="1.8" transform="rotate(-25 34 18)" fill="rgba(255,255,255,0.9)"/>
                 </svg>
               </div>
               <div id="mFriends" class="card-ribbon">FRIENDS</div>
@@ -2219,14 +1788,12 @@
 
         <div class="modes-2">
           <div class="studio-card card-bot shine-box pop-float-4" onclick="openPlayerCountSelector('bot', 'COMPUTER')">
+            <span class="card-badge-chip">SMART AI</span>
             <div class="card-artwork">
               <svg width="114" height="48" viewBox="0 0 120 50">
                 <rect x="14" y="8" width="34" height="34" rx="8" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
-                <rect x="25" y="3" width="12" height="5" rx="2" fill="#ffca28"/>
                 <circle cx="25" cy="22" r="4" fill="#0f172a"/>
                 <circle cx="37" cy="22" r="4" fill="#0f172a"/>
-                <circle cx="26" cy="21" r="1.4" fill="#ffea00"/>
-                <circle cx="38" cy="21" r="1.4" fill="#ffea00"/>
                 <rect x="23" y="31" width="16" height="4" rx="2" fill="#ffea00"/>
                 <rect x="64" y="11" width="38" height="28" rx="8" fill="#ffca28" stroke="#ffffff" stroke-width="2"/>
                 <text x="83" y="30" text-anchor="middle" font-size="16" font-weight="950" fill="#240900">VS</text>
@@ -2236,14 +1803,13 @@
           </div>
 
           <div class="studio-card card-pass shine-box pop-float-5" onclick="openPlayerCountSelector('pass', 'PASS N PLAY')">
+            <span class="card-badge-chip">LOCAL</span>
             <div class="card-artwork">
               <svg width="114" height="48" viewBox="0 0 120 50">
                 <circle cx="28" cy="15" r="7.5" fill="#ffea00" stroke="#fff" stroke-width="1.4"/>
                 <path d="M15 40C15 31 20 26 28 26C36 26 41 31 41 40" fill="#ffca28" stroke="#fff" stroke-width="1.4"/>
                 <rect x="49" y="13" width="22" height="22" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-                <circle cx="55" cy="19" r="2.2" fill="#ef233c"/>
-                <circle cx="65" cy="29" r="2.2" fill="#ef233c"/>
-                <circle cx="60" cy="24" r="2.2" fill="#0f172a"/>
+                <circle cx="60" cy="24" r="2.4" fill="#ef233c"/>
                 <circle cx="92" cy="15" r="7.5" fill="#06d6a0" stroke="#fff" stroke-width="1.4"/>
                 <path d="M79 40C79 31 84 26 92 26C100 26 105 31 105 40" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
               </svg>
@@ -2254,37 +1820,30 @@
       </main>
 
       <div class="tourney-row">
-        <div class="circle-medallion shine-box pop-pill-1" onclick="openCoinTableDialog()" title="Coin Tables">
-          <span style="font-size:17px;font-weight:950;color:#ffea00;">7</span>
+        <div class="circle-medallion shine-box pop-pill-1" onclick="openDailyReferralModal()" title="7-Day Streak">
+          <span style="font-size:15px;font-weight:950;color:#ffea00;">7D</span>
         </div>
 
-        <div class="tourney-banner shine-box pop-pill-2" onclick="openCoinTableDialog()">
+        <div class="tourney-banner shine-box pop-pill-2" onclick="openFreeTournamentModal()">
           <svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" fill="#ffea00"/><rect x="9" y="16" width="6" height="4" rx="1" fill="#ffca28"/></svg>
-          <span class="tourney-txt">TOURNAMENT</span>
+          <span class="tourney-txt">FREE TOURNAMENT</span>
         </div>
 
         <div class="circle-medallion shine-box pop-pill-3" onclick="openPlayerCountSelector('pass', '4-PLAYER ROYAL')" title="Quick 4P">
-          <svg width="22" height="22" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="4" fill="#ffffff"/>
-            <circle cx="8" cy="8" r="2" fill="#ef233c"/>
-            <circle cx="16" cy="8" r="2" fill="#0f172a"/>
-            <circle cx="12" cy="12" r="2" fill="#0f172a"/>
-            <circle cx="8" cy="16" r="2" fill="#0f172a"/>
-            <circle cx="16" cy="16" r="2" fill="#ef233c"/>
-          </svg>
+          <span style="font-size:14px;font-weight:950;color:#ffea00;">4P</span>
         </div>
       </div>
 
       <div class="rewards-row">
-        <div class="reward-card-mini shine-box pop-pill-1" onclick="watchVideoReward()">
-          <div style="font-size:8.5px;font-weight:950;color:#ffea00;">FREE</div>
-          <div style="font-size:11px;font-weight:950;color:#fff;">+1,000</div>
-          <div style="font-size:8px;font-weight:950;background:#ffca28;color:#240900;border-radius:4px;padding:0 5px;">CLAIM</div>
+        <div class="reward-card-mini shine-box pop-pill-1" onclick="openOptionalAdModal()">
+          <div style="font-size:8px;font-weight:950;color:#ffea00;">OPTIONAL AD</div>
+          <div style="font-size:11px;font-weight:950;color:#fff;">🎬 +500</div>
+          <div style="font-size:8px;font-weight:950;background:#ffca28;color:#240900;border-radius:4px;padding:0 5px;">WATCH</div>
         </div>
 
-        <div class="claim-pill-main shine-box pop-pill-2" onclick="addCoins(300)">
-          <div class="season-tag">SEASON<br><span style="font-size:11.5px;">28</span></div>
-          <div class="claim-label">CLAIM</div>
+        <div class="claim-pill-main shine-box pop-pill-2" onclick="openDailyReferralModal()">
+          <div class="season-tag">DAILY<br><span id="streakPillNum" style="font-size:11px;">DAY 1</span></div>
+          <div class="claim-label">STREAK & REF</div>
         </div>
 
         <div class="spin-wheel-btn pop-pill-3" onclick="openSpinModal()" title="Lucky Spin">
@@ -2295,29 +1854,29 @@
 
     <nav class="bottom-nav">
       <button class="nav-tab tab-active" onclick="setActiveTab(this, 'home')">
-        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V20H15V14H9V20H3V11Z" fill="currentColor"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V20H15V14H9V20H3V11Z" fill="currentColor"/></svg>
         <span>HOME</span>
       </button>
 
       <button class="nav-tab" onclick="setActiveTab(this, 'event')">
-        <svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor"/><path d="M3 10H21" stroke="#061539" stroke-width="2"/></svg>
-        <span>EVENT</span>
+        <svg width="17" height="17" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor"/><path d="M3 10H21" stroke="#061539" stroke-width="2"/></svg>
+        <span>TOURNEY</span>
       </button>
 
       <button class="nav-tab" onclick="setActiveTab(this, 'adda')">
         <span id="addaNewTag" class="new-pill">3s</span>
-        <svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 18V22" stroke="currentColor" stroke-width="2"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 18V22" stroke="currentColor" stroke-width="2"/></svg>
         <span>ADDA</span>
       </button>
 
       <button class="nav-tab" onclick="setActiveTab(this, 'inventory')">
-        <svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="#061539"/><circle cx="15" cy="15" r="1.8" fill="#061539"/></svg>
-        <span>INVENTORY</span>
+        <svg width="17" height="17" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="#061539"/><circle cx="15" cy="15" r="1.8" fill="#061539"/></svg>
+        <span>THEMES</span>
       </button>
 
       <button class="nav-tab" onclick="setActiveTab(this, 'social')">
-        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" fill="currentColor"/><rect x="9" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg>
-        <span>SOCIAL</span>
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" fill="currentColor"/><rect x="9" y="16" width="6" height="4" rx="1" fill="currentColor"/></svg>
+        <span>RANKING</span>
       </button>
     </nav>
   </section>
@@ -2327,13 +1886,31 @@
     <header class="game-header">
       <span class="game-logo">👑 <span class="hdr-green-sm">GREEN</span> <span class="hdr-ludo-lg">LUDO</span></span>
       <div class="header-actions">
-        <button class="mini-btn" onclick="openLeaderboard()">🏆</button>
+        <button class="mini-btn" onclick="toggleQuickChat()" title="Emoji & Chat">💬</button>
+        <button class="mini-btn" onclick="openLeaderboard('daily')">🏆</button>
         <button id="gameRecBtn" class="mini-btn" onclick="startVoice3s()">🎙️ 3s</button>
         <button id="gamePlayVoiceBtn" class="mini-btn" onclick="playVoiceClip()" style="display:none;">▶️</button>
         <button id="boardSoundBtn" class="mini-btn" onclick="switchSound()" title="SFX">🔊</button>
         <button class="mini-btn mini-exit" onclick="requestExitWarning()">बाहर</button>
       </div>
     </header>
+
+    <!-- In-Game Quick Chat & Emoji Popover -->
+    <div id="quickChatPopover" class="quick-chat-popover">
+      <div style="font-size:11px;font-weight:950;color:#ffea00;">⚡ क्विक इमोजी और चैट</div>
+      <div class="qc-emojis">
+        <button class="qc-emo-btn" onclick="sendQuickReaction('😂', 'हाहा! क्या चाल है!')">😂</button>
+        <button class="qc-emo-btn" onclick="sendQuickReaction('🔥', 'फायर मोड ऑन!')">🔥</button>
+        <button class="qc-emo-btn" onclick="sendQuickReaction('😎', 'अब मेरा नंबर है!')">😎</button>
+        <button class="qc-emo-btn" onclick="sendQuickReaction('😭', 'अरे यार, बच गया!')">😭</button>
+        <button class="qc-emo-btn" onclick="sendQuickReaction('🙏', 'बढ़िया खेले दोस्त!')">🙏</button>
+      </div>
+      <div class="qc-phrases">
+        <button class="qc-phrase-btn" onclick="sendQuickReaction('😈', 'अब कटोगे, बच के रहना!')">😈 अब कटोगे, बच के रहना!</button>
+        <button class="qc-phrase-btn" onclick="sendQuickReaction('🎲', '6 आ जाए बस!')">🎲 6 आ जाए बस!</button>
+        <button class="qc-phrase-btn" onclick="sendQuickReaction('👏', 'शाबाश! कमाल की चाल')">👏 शाबाश! कमाल की चाल</button>
+      </div>
+    </div>
 
     <div class="reaction-ribbon">
       <span id="reactionEmoji" class="reaction-badge">😊</span>
@@ -2409,7 +1986,6 @@
   <canvas id="victoryCanvas"></canvas>
   <div class="victory-card shine-box">
     <div class="vic-sunburst">
-      <div class="vic-rays"></div>
       <svg class="vic-trophy" viewBox="0 0 100 100">
         <defs>
           <linearGradient id="vicCupGold" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -2419,18 +1995,15 @@
           </linearGradient>
         </defs>
         <path d="M22 22 H78 V46 C78 63 65 73 50 73 C35 73 22 63 22 46 Z" fill="url(#vicCupGold)" stroke="#fff" stroke-width="3"/>
-        <path d="M22 28 H10 C10 43 16 50 24 51" fill="none" stroke="#ffca28" stroke-width="5" stroke-linecap="round"/>
-        <path d="M78 28 H90 C90 43 84 50 76 51" fill="none" stroke="#ffca28" stroke-width="5" stroke-linecap="round"/>
         <rect x="42" y="72" width="16" height="14" rx="2" fill="#ff9100"/>
         <rect x="30" y="84" width="40" height="9" rx="4" fill="#ffca28" stroke="#fff" stroke-width="2"/>
-        <polygon points="50,31 54,41 65,42 57,49 59,60 50,54 41,60 43,49 35,42 46,41" fill="#ffffff"/>
       </svg>
     </div>
 
     <div class="vic-title">🎉 महा-विजय जश्न! 🎉</div>
     <div id="vicWinnerName" class="vic-winner-pill">👑 राजा खिलाड़ी जीते!</div>
     <div id="vicPawnsParade" class="vic-pawns-parade"></div>
-    <div id="vicRewardText" class="vic-reward-box">🪙 +500 जीत के कॉइन &nbsp;|&nbsp; 💎 +25 हीरे मिले!</div>
+    <div id="vicRewardText" class="vic-reward-box">🪙 +500 फ्री कॉइन &nbsp;|&nbsp; 💎 +25 हीरे मिले!</div>
 
     <div class="vic-actions">
       <button class="vic-btn vic-btn-replay shine-box" onclick="replaySameMatch()">🔄 फिर से खेलें</button>
@@ -2445,7 +2018,9 @@
   <div class="modal-card">
     <h3 id="dialogTitle" style="margin:0 0 6px; color:#ffea00; font-size:15px;">सूचना</h3>
     <p id="dialogText" style="margin:0; font-size:12px; color:#e0f2fe; line-height:1.45;"></p>
+
     <div id="playerCountGrid" class="count-picker-grid" style="display:none;"></div>
+    <div id="richModalBody" class="rich-panel" style="display:none;"></div>
 
     <div id="spinWheelStage" class="spin-stage" style="display:none;">
       <div class="spin-pointer">▼</div>
@@ -2463,7 +2038,9 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "dlr_pro_studio_v31";
+  const STORAGE_KEY = "green_ludo_pro_v35";
+  const todayStr = new Date().toISOString().slice(0, 10);
+
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
     name: "राजा खिलाड़ी",
     gems: 150,
@@ -2471,135 +2048,80 @@
     dp: "",
     lang: "hi",
     sound: true,
-    music: true
+    music: true,
+    vibration: true,
+    matches: 12,
+    wins: 7,
+    streakDay: 1,
+    lastClaimDate: "",
+    referralCode: "GREEN-" + Math.floor(1000 + Math.random() * 9000),
+    referralCount: 0,
+    activeTheme: "classic",
+    unlockedThemes: ["classic"]
   };
-  if (typeof profile.music === "undefined") profile.music = true;
+
+  if (typeof profile.vibration === "undefined") profile.vibration = true;
+  if (typeof profile.matches === "undefined") profile.matches = 12;
+  if (typeof profile.wins === "undefined") profile.wins = 7;
+  if (!profile.referralCode) profile.referralCode = "GREEN-4821";
+  if (!Array.isArray(profile.unlockedThemes)) profile.unlockedThemes = ["classic"];
+
+  const THEMES_CATALOG = [
+    { id: "classic", name: "Royal Classic Gold", cost: 0, desc: "क्लासिक गोल्डन रॉयल बोर्ड" },
+    { id: "emerald", name: "Emerald Green Star", cost: 500, desc: "ग्रीन स्टार एमराल्ड अखाड़ा" },
+    { id: "cyber", name: "Neon Cyber Arena", cost: 800, desc: "चमकता नियोन पर्पल-सियान थीम" },
+    { id: "palace", name: "Maharaja Ruby Palace", cost: 1200, desc: "शाही रूबी और गोल्ड थीम" }
+  ];
 
   const I18N = {
     hi: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
+      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "FREE COINS • ZERO REAL CASH",
       online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
       bot: "COMPUTER", pass: "PASS N PLAY",
       exitTitle: "⚠️ मैच छोड़ने की चेतावनी",
-      exitMsg: "क्या आप सच में चल रहे मैच से बाहर निकलना चाहते हैं? आपकी चाल बंद हो जाएगी।",
-      appExitTitle: "⚠️ ऐप बंद करने की चेतावनी",
-      appExitMsg: "क्या आप सच में Green Ludo ऐप से बाहर निकलना चाहते हैं?",
-      stay: "खेलते रहें", exitYes: "हाँ, बाहर जाएं", appExitYes: "हाँ, ऐप बंद करें"
+      exitMsg: "क्या आप सच में चल रहे मैच से बाहर निकलना चाहते हैं?",
+      stay: "खेलते रहें", exitYes: "हाँ, बाहर जाएं"
     },
     en: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
+      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "FREE COINS • ZERO REAL CASH",
       online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
       bot: "COMPUTER", pass: "PASS N PLAY",
       exitTitle: "⚠️ Leave Match Warning",
-      exitMsg: "Current match progress will stop! Sure you want to leave the match?",
-      appExitTitle: "⚠️ Exit App Warning",
-      appExitMsg: "Are you sure you want to close Green Ludo?",
-      stay: "Stay & Play", exitYes: "Yes, Leave", appExitYes: "Yes, Exit App"
-    },
-    mr: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ मॅच सोडण्याचा इशारा",
-      exitMsg: "तुम्हाला खरोखर चालू मॅचमधून बाहेर पडायचे आहे का?",
-      appExitTitle: "⚠️ अ‍ॅप बंद करण्याचा इशारा",
-      appExitMsg: "तुम्हाला खरोखर Green Ludo अ‍ॅप बंद करायचे आहे का?",
-      stay: "खेळत राहा", exitYes: "हो, बाहेर जा", appExitYes: "हो, अ‍ॅप बंद करा"
-    },
-    ta: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ வெளியேறும் எச்சரிக்கை",
-      exitMsg: "நடக்கும் ஆட்டத்திலிருந்து வெளியேற விரும்புகிறீர்களா?",
-      appExitTitle: "⚠️ செயலியை மூடும் எச்சரிக்கை",
-      appExitMsg: "Green Ludo செயலியை மூட விரும்புகிறீர்களா?",
-      stay: "தொடரவும்", exitYes: "ஆம், வெளியேறு", appExitYes: "ஆம், மூடு"
-    },
-    te: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ మ్యాచ్ నిష్క్రమణ హెచ్చరిక",
-      exitMsg: "మీరు నిజంగా ఆట నుండి బయటకు రావాలనుకుంటున్నారా?",
-      appExitTitle: "⚠️ యాప్ మూసివేత హెచ్చరిక",
-      appExitMsg: "మీరు నిజంగా Green Ludo యాప్ నుండి నిష్క్రమించాలనుకుంటున్నారా?",
-      stay: "ఆడుతూ ఉండండి", exitYes: "అవును, బయటకు", appExitYes: "అవును, మూసివేయి"
-    },
-    bn: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ ম্যাচ ছাড়ার সতর্কতা",
-      exitMsg: "আপনি কি সত্যিই চলমান ম্যাচ থেকে বের হতে চান?",
-      appExitTitle: "⚠️ অ্যাপ বন্ধের সতর্কতা",
-      appExitMsg: "আপনি কি সত্যিই Green Ludo অ্যাপ বন্ধ করতে চান?",
-      stay: "খেলে যান", exitYes: "হ্যাঁ, বের হন", appExitYes: "হ্যাঁ, বন্ধ করুন"
-    },
-    gu: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ મેચ છોડવાની ચેતવણી",
-      exitMsg: "શું તમે ખરેખર ચાલુ મેચમાંથી બહાર નીકળવા માંગો છો?",
-      appExitTitle: "⚠️ એપ બંધ કરવાની ચેતવણી",
-      appExitMsg: "શું તમે ખરેખર Green Ludo એપ બંધ કરવા માંગો છો?",
-      stay: "રમતા રહો", exitYes: "હા, બહાર જાઓ", appExitYes: "હા, બંધ કરો"
-    },
-    pa: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ ਮੈਚ ਛੱਡਣ ਦੀ ਚੇਤਾਵਨੀ",
-      exitMsg: "ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਚੱਲ ਰਹੇ ਮੈਚ ਵਿੱਚੋਂ ਬਾਹਰ ਜਾਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
-      appExitTitle: "⚠️ ਐਪ ਬੰਦ ਕਰਨ ਦੀ ਚੇਤਾਵਨੀ",
-      appExitMsg: "ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ Green Ludo ਐਪ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
-      stay: "ਖੇਡਦੇ ਰਹੋ", exitYes: "ਹਾਂ, ਬਾਹਰ ਜਾਓ", appExitYes: "ਹਾਂ, ਬੰਦ ਕਰੋ"
-    },
-    kn: {
-      greenSmall: "GREEN", ludoBig: "LUDO", starTag: "GREEN STAR • STUDIO",
-      online: "ONLINE", team: "TEAM UP", friends: "FRIENDS",
-      bot: "COMPUTER", pass: "PASS N PLAY",
-      exitTitle: "⚠️ ಪಂದ್ಯ ಬಿಡುವ ಎಚ್ಚರಿಕೆ",
-      exitMsg: "ನೀವು ನಿಜವಾಗಿಯೂ ನಡೆಯುತ್ತಿರುವ ಪಂದ್ಯದಿಂದ ಹೊರಬರಲು ಬಯಸುವಿರಾ?",
-      appExitTitle: "⚠️ ಆಪ್ ಮುಚ್ಚುವ ಎಚ್ಚರಿಕೆ",
-      appExitMsg: "ನೀವು ನಿಜವಾಗಿಯೂ Green Ludo ಆಪ್ ಮುಚ್ಚಲು ಬಯಸುವಿರಾ?",
-      stay: "ಆಡುತ್ತಿರಿ", exitYes: "ಹೌದು, ಹೊರಬನ್ನಿ", appExitYes: "ಹೌದು, ಮುಚ್ಚಿ"
+      exitMsg: "Are you sure you want to leave the current match?",
+      stay: "Stay & Play", exitYes: "Yes, Leave"
     }
   };
 
-  const INDIA_CITIES_LB = [
-    { name: "विक्रम सिंह", city: "इंदौर, MP", coins: 18500 },
-    { name: "आदित्य शर्मा", city: "जबलपुर, MP", coins: 16200 },
-    { name: "रोहन देशमुख", city: "मुंबई, MH", coins: 14850 },
-    { name: "अमन वर्मा", city: "दिल्ली, DL", coins: 13400 },
-    { name: "कार्तिक राव", city: "बेंगलुरु, KA", coins: 12100 },
-    { name: "सुंदरम अय्यर", city: "चेन्नई, TN", coins: 11050 },
-    { name: "साई रेड्डी", city: "हैदराबाद, TS", coins: 9800 },
-    { name: "सौरभ चटर्जी", city: "कोलकाता, WB", coins: 8650 },
-    { name: "हर्ष पटेल", city: "अहमदाबाद, GJ", coins: 7400 }
+  const LB_DATA = {
+    daily: [
+      { name: "विक्रम सिंह", city: "इंदौर", coins: 4200 },
+      { name: "आदित्य शर्मा", city: "जबलपुर", coins: 3650 },
+      { name: "रोहन देशमुख", city: "मुंबई", coins: 3100 },
+      { name: "अमन वर्मा", city: "दिल्ली", coins: 2550 }
+    ],
+    weekly: [
+      { name: "कार्तिक राव", city: "बेंगलुरु", coins: 18900 },
+      { name: "सुंदरम अय्यर", city: "चेन्नई", coins: 16400 },
+      { name: "साई रेड्डी", city: "हैदराबाद", coins: 14200 },
+      { name: "हर्ष पटेल", city: "अहमदाबाद", coins: 11800 }
+    ],
+    global: [
+      { name: "सम्राट आर्यन", city: "भारत", coins: 98500 },
+      { name: "रॉयल कबीर", city: "भारत", coins: 84200 },
+      { name: "वीर प्रताप", city: "भारत", coins: 76900 },
+      { name: "सौरभ चटर्जी", city: "कोलकाता", coins: 65400 }
+    ]
+  };
+
+  const FREE_TOURNAMENTS = [
+    { title: "🎁 डेली फ्री कॉइन कप (Entry: FREE)", prize: "500 फ्री कॉइन + थीम XP", seats: 2 },
+    { title: "🏆 वीकली चैंपियन चैलेंज (Entry: FREE)", prize: "1,200 फ्री कॉइन", seats: 4 },
+    { title: "⚡ फास्ट 1v1 प्रैक्टिस कप (Entry: FREE)", prize: "350 फ्री कॉइन", seats: 1 }
   ];
 
-  const COIN_TABLES = [
-    { title: "इंदौर टेबल (Table #1)", entry: 100, win: 180 },
-    { title: "जबलपुर रॉयल टेबल (Table #2)", entry: 250, win: 450 },
-    { title: "मुंबई मेट्रो टेबल (Table #3)", entry: 500, win: 900 },
-    { title: "भारत चैंपियन टेबल (Table #4)", entry: 1000, win: 1850 }
-  ];
-
-  let recorder = null;
-  let chunks = [];
-  let clipUrl = null;
-  let stopTimer = null;
-  let splashTimer = null;
-  let currentSpinDeg = 0;
-
-  let audioCtx = null;
-  let diceNoiseBuffer = null;
-  let bgmTimer = null;
-  let appInBackground = false;
-  let allowRealExit = false;
-  let victoryAnimId = null;
+  let recorder = null, chunks = [], clipUrl = null, stopTimer = null, splashTimer = null;
+  let currentSpinDeg = 0, audioCtx = null, diceNoiseBuffer = null, bgmTimer = null;
+  let appInBackground = false, victoryAnimId = null;
 
   const TRACK_52 = [
     [6,1],[6,2],[6,3],[6,4],[6,5],
@@ -2654,72 +2176,26 @@
     return I18N[profile.lang] || I18N.hi;
   }
 
+  function doVibrate(ms = 25) {
+    if (profile.vibration && navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch (_) {}
+    }
+  }
+
+  function applyThemeClass() {
+    document.body.classList.remove("theme-emerald", "theme-cyber", "theme-palace");
+    if (profile.activeTheme && profile.activeTheme !== "classic") {
+      document.body.classList.add(`theme-${profile.activeTheme}`);
+    }
+  }
+
   function isGameActive() {
     const gs = document.getElementById("gameScreen");
     return Boolean(gs && gs.style.display === "flex");
   }
 
-  function armBackTrap() {
-    if (allowRealExit) return;
-    try {
-      if (!history.state || history.state.dlrGuard !== "active") {
-        history.replaceState({ dlrGuard: "base" }, "", location.href);
-        history.pushState({ dlrGuard: "active" }, "", location.href);
-      }
-    } catch (_) {}
-  }
-
-  armBackTrap();
-
-  window.addEventListener("popstate", () => {
-    if (allowRealExit) return;
-    try {
-      history.pushState({ dlrGuard: "active" }, "", location.href);
-    } catch (_) {}
-
-    const dialog = document.getElementById("dialogBox");
-    const victory = document.getElementById("victoryOverlay");
-
-    if (dialog.classList.contains("show")) {
-      closeDialog();
-    } else if (victory.classList.contains("show")) {
-      exitVictoryToHome();
-    } else if (isGameActive()) {
-      requestExitWarning();
-    } else {
-      requestAppExitWarning();
-    }
-  });
-
-  window.addEventListener("beforeunload", (e) => {
-    if (!allowRealExit && isGameActive()) {
-      e.preventDefault();
-      e.returnValue = "";
-    }
-  });
-
-  function requestAppExitWarning() {
-    resetModalParts();
-    const txt = t();
-    document.getElementById("dialogTitle").textContent = txt.appExitTitle;
-    document.getElementById("dialogText").textContent = txt.appExitMsg;
-    document.getElementById("dialogCancelBtn").textContent = txt.stay;
-
-    const ok = document.getElementById("dialogOkBtn");
-    ok.className = "m-btn m-danger";
-    ok.textContent = txt.appExitYes;
-    ok.onclick = () => {
-      allowRealExit = true;
-      stopBgMusic();
-      closeDialog();
-      window.close();
-      history.go(-2);
-    };
-    document.getElementById("dialogBox").classList.add("show");
-  }
-
-  const fxParticles = [];
-  const fxRings = [];
+  /* FX Particles */
+  const fxParticles = [], fxRings = [];
   let fxLoopRunning = false;
 
   function resizeFxCanvas() {
@@ -2733,9 +2209,7 @@
 
   function boardCoordToScreen(xy) {
     const wrap = document.getElementById("boardCanvasWrap");
-    if (!wrap || !xy) {
-      return { x: window.innerWidth * 0.5, y: window.innerHeight * 0.48 };
-    }
+    if (!wrap || !xy) return { x: window.innerWidth * 0.5, y: window.innerHeight * 0.48 };
     const rect = wrap.getBoundingClientRect();
     const [r, c] = xy;
     return {
@@ -2760,21 +2234,15 @@
     setTimeout(() => shell.classList.remove("fx-shake"), 380);
   }
 
-  function spawnSpecialEffect(x, y, palette = ["#ffea00", "#ff9100", "#ffffff"], count = 26, withRing = true) {
+  function spawnSpecialEffect(x, y, palette = ["#ffea00", "#ff9100", "#ffffff"], count = 24, withRing = true) {
     resizeFxCanvas();
-    if (withRing) {
-      fxRings.push({ x, y, r: 8, maxR: 68, alpha: 0.95, color: palette[0] });
-    }
+    if (withRing) fxRings.push({ x, y, r: 8, alpha: 0.95, color: palette[0] });
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
-      const spd = 2.0 + Math.random() * 4.8;
+      const spd = 2.0 + Math.random() * 4.5;
       fxParticles.push({
-        x, y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.6,
-        size: 3 + Math.random() * 4,
-        alpha: 1,
-        color: palette[i % palette.length]
+        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.5,
+        size: 3 + Math.random() * 3.8, alpha: 1, color: palette[i % palette.length]
       });
     }
     if (!fxLoopRunning) {
@@ -2790,107 +2258,48 @@
 
     for (let i = fxRings.length - 1; i >= 0; i--) {
       const rg = fxRings[i];
-      rg.r += 3.6;
-      rg.alpha -= 0.04;
-      if (rg.alpha <= 0) {
-        fxRings.splice(i, 1);
-        continue;
-      }
-      ctx.save();
-      ctx.globalAlpha = rg.alpha;
-      ctx.strokeStyle = rg.color;
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      rg.r += 3.6; rg.alpha -= 0.04;
+      if (rg.alpha <= 0) { fxRings.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = rg.alpha; ctx.strokeStyle = rg.color; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
 
     for (let i = fxParticles.length - 1; i >= 0; i--) {
       const p = fxParticles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.11;
-      p.alpha -= 0.026;
-      if (p.alpha <= 0) {
-        fxParticles.splice(i, 1);
-        continue;
-      }
-      ctx.save();
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.vy += 0.11; p.alpha -= 0.026;
+      if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
 
-    if (fxParticles.length > 0 || fxRings.length > 0) {
-      requestAnimationFrame(stepFxLoop);
-    } else {
-      fxLoopRunning = false;
-    }
+    if (fxParticles.length > 0 || fxRings.length > 0) requestAnimationFrame(stepFxLoop);
+    else fxLoopRunning = false;
   }
 
+  /* Audio Engine */
   function ensureAudio() {
     if (appInBackground || document.hidden) return null;
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
     }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     if (audioCtx && !diceNoiseBuffer) {
       const len = Math.floor(audioCtx.sampleRate * 0.055);
       diceNoiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = diceNoiseBuffer.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
-      }
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
     }
     return audioCtx;
   }
 
   function unlockAudioAndMusic() {
-    armBackTrap();
     const ctx = ensureAudio();
-    if (ctx && profile.music && !bgmTimer && !appInBackground && !isGameActive()) {
-      startBgMusic();
-    }
+    if (ctx && profile.music && !bgmTimer && !appInBackground && !isGameActive()) startBgMusic();
   }
 
   ["pointerdown", "touchstart", "click"].forEach(evt => {
     document.addEventListener(evt, unlockAudioAndMusic, { passive: true });
-  });
-
-  function pauseGameAudioForCallOrBg() {
-    appInBackground = true;
-    stopBgMusic();
-    if (audioCtx && audioCtx.state === "running") {
-      audioCtx.suspend().catch(() => {});
-    }
-  }
-
-  function resumeGameAudioFromBg() {
-    appInBackground = false;
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-    if (profile.music && !isGameActive() && !document.getElementById("victoryOverlay").classList.contains("show")) {
-      startBgMusic();
-    }
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) pauseGameAudioForCallOrBg();
-    else resumeGameAudioFromBg();
-  });
-
-  window.addEventListener("pagehide", pauseGameAudioForCallOrBg);
-  window.addEventListener("blur", pauseGameAudioForCallOrBg);
-  window.addEventListener("focus", () => {
-    if (!document.hidden) resumeGameAudioFromBg();
   });
 
   function playNote(freq, dur = 0.11, type = "triangle", vol = 0.12, delay = 0, isMusic = false) {
@@ -2898,156 +2307,43 @@
     if (!isMusic && !profile.sound) return;
     const ctx = ensureAudio();
     if (!ctx || ctx.state !== "running") return;
-
     const startAt = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, startAt);
     gain.gain.setValueAtTime(0.001, startAt);
     gain.gain.linearRampToValueAtTime(vol, startAt + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(startAt);
-    osc.stop(startAt + dur + 0.02);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(startAt); osc.stop(startAt + dur + 0.02);
   }
 
-  function playTablaBeat(isDha = true) {
-    if (!profile.music || isGameActive()) return;
-    const ctx = ensureAudio();
-    if (!ctx || ctx.state !== "running") return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(isDha ? 145 : 230, now);
-    osc.frequency.exponentialRampToValueAtTime(isDha ? 68 : 135, now + 0.11);
-    gain.gain.setValueAtTime(0.11, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.13);
-  }
-
-  const DESI_ROYAL_MELODY = [
-    523.25, 587.33, 659.25, 783.99,
-    880.00, 783.99, 659.25, 587.33,
-    659.25, 783.99, 1046.50, 880.00,
-    783.99, 659.25, 587.33, 523.25
-  ];
+  const DESI_ROYAL_MELODY = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
 
   function startBgMusic() {
     stopBgMusic();
     if (!profile.music || appInBackground || document.hidden || isGameActive()) return;
     let beatIdx = 0;
     bgmTimer = setInterval(() => {
-      if (!profile.music || appInBackground || document.hidden || isGameActive()) {
-        stopBgMusic();
-        return;
-      }
-      if (document.getElementById("victoryOverlay").classList.contains("show")) return;
-
-      const note = DESI_ROYAL_MELODY[beatIdx % DESI_ROYAL_MELODY.length];
-      playNote(note, 0.22, "triangle", 0.075, 0, true);
-      if (beatIdx % 2 === 0) {
-        playTablaBeat(beatIdx % 4 === 0);
-      }
+      if (!profile.music || appInBackground || document.hidden || isGameActive()) { stopBgMusic(); return; }
+      playNote(DESI_ROYAL_MELODY[beatIdx % DESI_ROYAL_MELODY.length], 0.2, "triangle", 0.065, 0, true);
       beatIdx++;
-    }, 340);
+    }, 360);
   }
 
   function stopBgMusic() {
-    if (bgmTimer) {
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-    }
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
   }
 
   function sfxDice() {
+    doVibrate(22);
     if (!profile.sound) return;
-    const ctx = ensureAudio();
-    if (!ctx || ctx.state !== "running") return;
-
-    function triggerDieImpact(delaySec, strength, freqMult, withBoardThud = false) {
-      const startAt = ctx.currentTime + delaySec;
-
-      if (diceNoiseBuffer) {
-        const src = ctx.createBufferSource();
-        src.buffer = diceNoiseBuffer;
-
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.setValueAtTime(2650 * freqMult, startAt);
-        bp.Q.setValueAtTime(2.2, startAt);
-
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(0.001, startAt);
-        nGain.gain.linearRampToValueAtTime(0.30 * strength, startAt + 0.002);
-        nGain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.032);
-
-        src.connect(bp);
-        bp.connect(nGain);
-        nGain.connect(ctx.destination);
-        src.start(startAt);
-      }
-
-      [2150 * freqMult, 4350 * freqMult].forEach((f, idx) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = idx === 0 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(f, startAt);
-        osc.frequency.exponentialRampToValueAtTime(f * 0.42, startAt + 0.022);
-
-        g.gain.setValueAtTime(0.001, startAt);
-        g.gain.linearRampToValueAtTime((idx === 0 ? 0.16 : 0.09) * strength, startAt + 0.0015);
-        g.gain.exponentialRampToValueAtTime(0.001, startAt + 0.024);
-
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(startAt);
-        osc.stop(startAt + 0.028);
-      });
-
-      if (withBoardThud) {
-        const thudOsc = ctx.createOscillator();
-        const thudFilter = ctx.createBiquadFilter();
-        const thudGain = ctx.createGain();
-
-        thudOsc.type = "sine";
-        thudOsc.frequency.setValueAtTime(190, startAt);
-        thudOsc.frequency.exponentialRampToValueAtTime(64, startAt + 0.065);
-
-        thudFilter.type = "lowpass";
-        thudFilter.frequency.setValueAtTime(420, startAt);
-
-        thudGain.gain.setValueAtTime(0.001, startAt);
-        thudGain.gain.linearRampToValueAtTime(0.32 * strength, startAt + 0.004);
-        thudGain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.072);
-
-        thudOsc.connect(thudFilter);
-        thudFilter.connect(thudGain);
-        thudGain.connect(ctx.destination);
-        thudOsc.start(startAt);
-        thudOsc.stop(startAt + 0.078);
-      }
-    }
-
-    triggerDieImpact(0.000, 0.50, 1.18, false);
-    triggerDieImpact(0.044, 0.68, 1.28, false);
-    triggerDieImpact(0.088, 0.82, 1.12, false);
-    triggerDieImpact(0.138, 0.72, 1.24, false);
-    triggerDieImpact(0.215, 1.00, 0.94, true);
-    triggerDieImpact(0.285, 0.58, 1.04, true);
-    triggerDieImpact(0.338, 0.30, 1.12, false);
-    triggerDieImpact(0.378, 0.14, 1.20, false);
+    [2200, 1800, 2600, 1500].forEach((f, i) => playNote(f, 0.04, "triangle", 0.14, i * 0.065));
   }
 
   function sfxSuperSix() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
-      playNote(f, 0.13, "triangle", 0.14, i * 0.06)
-    );
+    doVibrate([35, 30, 50]);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, 0.13, "triangle", 0.14, i * 0.06));
   }
 
   function sfxSafeStar() {
@@ -3056,68 +2352,11 @@
   }
 
   const STEP_SARGAM = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-
   function sfxStep(backwards = false, stepNum = 1) {
+    doVibrate(10);
     if (!profile.sound) return;
-    const ctx = ensureAudio();
-    if (!ctx || ctx.state !== "running") return;
-    const now = ctx.currentTime;
-
-    if (backwards) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(460, now);
-      osc.frequency.exponentialRampToValueAtTime(240, now + 0.085);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.11, now + 0.006);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.095);
-      return;
-    }
-
-    const woodOsc = ctx.createOscillator();
-    const woodGain = ctx.createGain();
-    woodOsc.type = "sine";
-    woodOsc.frequency.setValueAtTime(310, now);
-    woodOsc.frequency.exponentialRampToValueAtTime(125, now + 0.036);
-    woodGain.gain.setValueAtTime(0.001, now);
-    woodGain.gain.linearRampToValueAtTime(0.18, now + 0.003);
-    woodGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-    woodOsc.connect(woodGain);
-    woodGain.connect(ctx.destination);
-    woodOsc.start(now);
-    woodOsc.stop(now + 0.045);
-
-    const idx = (Math.max(1, stepNum) - 1) % STEP_SARGAM.length;
-    const baseFreq = STEP_SARGAM[idx];
-
-    const chimeOsc = ctx.createOscillator();
-    const chimeGain = ctx.createGain();
-    chimeOsc.type = "sine";
-    chimeOsc.frequency.setValueAtTime(baseFreq, now);
-    chimeGain.gain.setValueAtTime(0.001, now);
-    chimeGain.gain.linearRampToValueAtTime(0.16, now + 0.008);
-    chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-    chimeOsc.connect(chimeGain);
-    chimeGain.connect(ctx.destination);
-    chimeOsc.start(now);
-    chimeOsc.stop(now + 0.18);
-
-    const overOsc = ctx.createOscillator();
-    const overGain = ctx.createGain();
-    overOsc.type = "triangle";
-    overOsc.frequency.setValueAtTime(baseFreq * 2, now);
-    overGain.gain.setValueAtTime(0.001, now);
-    overGain.gain.linearRampToValueAtTime(0.055, now + 0.006);
-    overGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-    overOsc.connect(overGain);
-    overGain.connect(ctx.destination);
-    overOsc.start(now);
-    overOsc.stop(now + 0.12);
+    const freq = backwards ? 340 : STEP_SARGAM[(Math.max(1, stepNum) - 1) % STEP_SARGAM.length];
+    playNote(freq, 0.09, "sine", 0.14, 0);
   }
 
   function sfxOutKhushi() {
@@ -3127,82 +2366,46 @@
   }
 
   function sfxHomeEntryKhushi() {
-    const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-    chord.forEach((f, i) => playNote(f, 0.15, "triangle", 0.14, i * 0.07));
+    doVibrate([30, 40, 60]);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playNote(f, 0.15, "triangle", 0.14, i * 0.07));
   }
 
   function sfxCaptureKiller() {
+    doVibrate([60, 40, 80]);
     playNote(210, 0.16, "sawtooth", 0.15, 0);
     playNote(140, 0.20, "sawtooth", 0.15, 0.10);
-    playNote(920, 0.14, "square", 0.11, 0.18);
   }
 
   function sfxCrySad() {
     playNote(490, 0.14, "sine", 0.11, 0);
-    playNote(410, 0.18, "sine", 0.11, 0.14);
-    playNote(320, 0.24, "sine", 0.11, 0.30);
+    playNote(360, 0.22, "sine", 0.11, 0.15);
   }
 
   function sfxWinGrand() {
-    const fanfare = [
-      [523.25, 0.15, 0.00],
-      [659.25, 0.15, 0.12],
-      [783.99, 0.15, 0.24],
-      [1046.5, 0.30, 0.36],
-      [783.99, 0.15, 0.66],
-      [1046.5, 0.36, 0.80],
-      [1318.5, 0.48, 1.05]
-    ];
-    fanfare.forEach(([f, d, dl]) => playNote(f, d, "triangle", 0.16, dl));
+    doVibrate([60, 50, 90, 50, 120]);
+    [[523.25, 0.15, 0], [659.25, 0.15, 0.12], [783.99, 0.15, 0.24], [1046.5, 0.35, 0.36]].forEach(([f, d, dl]) => playNote(f, d, "triangle", 0.16, dl));
   }
 
   function dismissSplash() {
     clearTimeout(splashTimer);
     unlockAudioAndMusic();
     sfxOutKhushi();
-    spawnSpecialEffect(window.innerWidth * 0.5, window.innerHeight * 0.28, ["#06d6a0", "#ffea00", "#ffffff"], 32, true);
     const el = document.getElementById("greenStarSplash");
     el.classList.add("hide-splash");
-    setTimeout(() => {
-      el.style.display = "none";
-    }, 320);
+    setTimeout(() => { el.style.display = "none"; }, 320);
   }
 
-  function replayGreenStarSplash() {
-    const el = document.getElementById("greenStarSplash");
-    el.style.display = "flex";
-    void el.offsetWidth;
-    el.classList.remove("hide-splash");
-    sfxOutKhushi();
-    clearTimeout(splashTimer);
-    splashTimer = setTimeout(dismissSplash, 3200);
-  }
+  splashTimer = setTimeout(dismissSplash, 2800);
 
-  splashTimer = setTimeout(dismissSplash, 3200);
-
-  const PIP_MAP = {
-    1: [4],
-    2: [2, 6],
-    3: [2, 4, 6],
-    4: [0, 2, 6, 8],
-    5: [0, 2, 4, 6, 8],
-    6: [0, 2, 3, 5, 6, 8]
-  };
+  const PIP_MAP = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 
   function buildPippedDiceHtml(numVal) {
     const n = Number(numVal);
-    if (!PIP_MAP[n]) {
-      return `<span style="font-size:18px;font-weight:950;color:#0f172a;">${numVal}</span>`;
-    }
+    if (!PIP_MAP[n]) return `<span style="font-size:18px;font-weight:950;color:#0f172a;">${numVal}</span>`;
     const active = new Set(PIP_MAP[n]);
     let dots = "";
     for (let i = 0; i < 9; i++) {
-      if (active.has(i)) {
-        const cls = n === 1 || n === 6 ? "pip-dot pip-red" : "pip-dot";
-        dots += `<span class="${cls}"></span>`;
-      } else {
-        dots += `<span></span>`;
-      }
+      dots += active.has(i) ? `<span class="${n === 1 || n === 6 ? "pip-dot pip-red" : "pip-dot"}"></span>` : `<span></span>`;
     }
     return `<div class="pip-grid">${dots}</div>`;
   }
@@ -3217,34 +2420,19 @@
   function buildCuteGotiSvg(color, uid, mood = "smile") {
     const p = STUDIO_GOTI_PALETTE[color];
     const gBody = `gSoftBody_${color}_${uid}`;
-    const gGloss = `gSoftGloss_${color}_${uid}`;
-
     let face = `
-      <ellipse cx="22.8" cy="31.5" rx="5.8" ry="6.8" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
-      <circle cx="23.4" cy="32.0" r="3.4" fill="#1e120e"/>
-      <circle cx="21.8" cy="29.4" r="1.8" fill="#ffffff"/>
-
-      <ellipse cx="41.2" cy="31.5" rx="5.8" ry="6.8" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
-      <circle cx="40.6" cy="32.0" r="3.4" fill="#1e120e"/>
-      <circle cx="39.0" cy="29.4" r="1.8" fill="#ffffff"/>
-
-      <ellipse cx="16.2" cy="37.2" rx="3.6" ry="2.0" fill="#ff85a1" opacity="0.65"/>
-      <ellipse cx="47.8" cy="37.2" rx="3.6" ry="2.0" fill="#ff85a1" opacity="0.65"/>
-
-      <path d="M26.5 36.2 L37.5 36.2 L32.0 40.4 Z" fill="${p.beak}" stroke="#261712" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M26.5 41.2 Q32.0 48.2 37.5 41.2 Z" fill="#c92a2a" stroke="#261712" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M29.2 44.2 Q32.0 47.0 34.8 44.2 Q32.0 42.8 29.2 44.2 Z" fill="#ff8787"/>
+      <ellipse cx="22.8" cy="31.5" rx="5.6" ry="6.6" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
+      <circle cx="23.4" cy="32.0" r="3.3" fill="#1e120e"/>
+      <ellipse cx="41.2" cy="31.5" rx="5.6" ry="6.6" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
+      <circle cx="40.6" cy="32.0" r="3.3" fill="#1e120e"/>
+      <path d="M26.5 36.2 L37.5 36.2 L32.0 40.4 Z" fill="${p.beak}" stroke="#261712" stroke-width="1.3"/>
+      <path d="M26.5 41.2 Q32.0 48.2 37.5 41.2 Z" fill="#c92a2a" stroke="#261712" stroke-width="1.3"/>
     `;
-
     if (mood === "happy") {
       face = `
         <path d="M18.2 32.0 Q22.8 26.5 27.4 32.0" stroke="#1e120e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
         <path d="M36.6 32.0 Q41.2 26.5 45.8 32.0" stroke="#1e120e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-        <ellipse cx="16.2" cy="36.8" rx="3.8" ry="2.1" fill="#ff85a1" opacity="0.8"/>
-        <ellipse cx="47.8" cy="36.8" rx="3.8" ry="2.1" fill="#ff85a1" opacity="0.8"/>
-        <path d="M26.5 35.8 L37.5 35.8 L32.0 39.8 Z" fill="${p.beak}" stroke="#261712" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M26.0 40.6 Q32.0 48.8 38.0 40.6 Z" fill="#c92a2a" stroke="#261712" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M28.8 44.2 Q32.0 47.2 35.2 44.2 Q32.0 42.8 28.8 44.2 Z" fill="#ff8787"/>
+        <path d="M26.0 40.6 Q32.0 48.8 38.0 40.6 Z" fill="#c92a2a" stroke="#261712" stroke-width="1.3"/>
       `;
     } else if (mood === "killer") {
       face = `
@@ -3252,357 +2440,352 @@
         <ellipse cx="41.2" cy="32.2" rx="5.4" ry="6.0" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
         <circle cx="23.5" cy="32.6" r="3.0" fill="#1e120e"/>
         <circle cx="40.5" cy="32.6" r="3.0" fill="#1e120e"/>
-        <circle cx="22.0" cy="30.4" r="1.6" fill="#ffffff"/>
-        <circle cx="39.0" cy="30.4" r="1.6" fill="#ffffff"/>
         <path d="M17.2 25.8 L28.2 29.0" stroke="#261712" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M46.8 25.8 L35.8 29.0" stroke="#261712" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M27.2 36.2 L36.8 36.2 L32.0 40.0 Z" fill="${p.beak}" stroke="#261712" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M28.0 42.8 Q32.0 40.0 36.0 42.8" stroke="#261712" stroke-width="2.1" stroke-linecap="round" fill="none"/>
       `;
     } else if (mood === "fear") {
       face = `
-        <circle cx="22.8" cy="31.5" r="5.8" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
-        <circle cx="41.2" cy="31.5" r="5.8" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
-        <circle cx="22.8" cy="31.5" r="2.4" fill="#1e120e"/>
-        <circle cx="41.2" cy="31.5" r="2.4" fill="#1e120e"/>
-        <circle cx="21.4" cy="29.4" r="1.5" fill="#ffffff"/>
-        <circle cx="39.8" cy="29.4" r="1.5" fill="#ffffff"/>
+        <circle cx="22.8" cy="31.5" r="5.6" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
+        <circle cx="41.2" cy="31.5" r="5.6" fill="#ffffff" stroke="#261712" stroke-width="1.35"/>
+        <circle cx="22.8" cy="31.5" r="2.3" fill="#1e120e"/>
+        <circle cx="41.2" cy="31.5" r="2.3" fill="#1e120e"/>
         <ellipse cx="32.0" cy="41.5" rx="2.8" ry="3.4" fill="#261712"/>
       `;
     }
-
     return `
       <svg viewBox="0 0 64 64">
         <defs>
           <radialGradient id="${gBody}" cx="32%" cy="22%" r="75%">
-            <stop offset="0%" stop-color="${p.hi}"/>
-            <stop offset="28%" stop-color="${p.top}"/>
-            <stop offset="70%" stop-color="${p.mid}"/>
-            <stop offset="100%" stop-color="${p.low}"/>
+            <stop offset="0%" stop-color="${p.hi}"/><stop offset="28%" stop-color="${p.top}"/>
+            <stop offset="70%" stop-color="${p.mid}"/><stop offset="100%" stop-color="${p.low}"/>
           </radialGradient>
-          <linearGradient id="${gGloss}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.92)"/>
-            <stop offset="70%" stop-color="rgba(255,255,255,0.20)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-          </linearGradient>
         </defs>
-
         <ellipse cx="32" cy="57.5" rx="18" ry="4.5" fill="rgba(2, 6, 23, 0.38)"/>
-
-        <rect x="8.5" y="9.5" width="47" height="46" rx="23"
-              fill="url(#${gBody})" stroke="#261712" stroke-width="1.5"/>
-
-        <path d="M14.5 24.5 C16.0 15.5, 23.0 11.5, 32.0 11.5 C41.0 11.5, 48.0 15.5, 49.5 24.5 C43.5 20.5, 20.5 20.5, 14.5 24.5 Z"
-              fill="url(#${gGloss})"/>
+        <rect x="8.5" y="9.5" width="47" height="46" rx="23" fill="url(#${gBody})" stroke="#261712" stroke-width="1.5"/>
         <ellipse cx="22.5" cy="16.5" rx="6.5" ry="2.8" transform="rotate(-18 22.5 16.5)" fill="rgba(255,255,255,0.85)"/>
-
         ${face}
       </svg>
     `;
   }
 
-  function computeThreatStates() {
-    const fearMap = {};
-    const killerMap = {};
-
-    const activeTrackTokens = [];
-    match.seats.forEach(col => {
-      match.pieces[col].forEach((step, idx) => {
-        if (step >= 0 && step <= 50) {
-          const spot = (COLOR_START[col] + step) % 52;
-          activeTrackTokens.push({ col, idx, step, spot });
-        }
-      });
-    });
-
-    for (let i = 0; i < activeTrackTokens.length; i++) {
-      const ahead = activeTrackTokens[i];
-      if (SAFE_SPOTS.has(ahead.spot)) continue;
-
-      for (let j = 0; j < activeTrackTokens.length; j++) {
-        if (i === j) continue;
-        const behind = activeTrackTokens[j];
-        if (ahead.col === behind.col) continue;
-
-        const dist = (ahead.spot - behind.spot + 52) % 52;
-        if (dist >= 1 && dist <= 6) {
-          const aKey = `${ahead.col}-${ahead.idx}`;
-          const bKey = `${behind.col}-${behind.idx}`;
-          if (!fearMap[aKey] || dist < fearMap[aKey]) {
-            fearMap[aKey] = dist;
-          }
-          killerMap[bKey] = true;
-        }
-      }
-    }
-
-    return { fearMap, killerMap };
-  }
-
-  function canPieceCaptureOnRoll(color, idx, diceVal) {
-    const step = match.pieces[color][idx];
-    if (step === -1 && diceVal === 6) {
-      const targetSpot = COLOR_START[color] % 52;
-      if (SAFE_SPOTS.has(targetSpot)) return false;
-      return match.seats.some(opp =>
-        opp !== color && match.pieces[opp].some(oStep => oStep >= 0 && oStep <= 50 && (COLOR_START[opp] + oStep) % 52 === targetSpot)
-      );
-    }
-    const nextStep = step + diceVal;
-    if (nextStep < 0 || nextStep > 50) return false;
-    const targetSpot = (COLOR_START[color] + nextStep) % 52;
-    if (SAFE_SPOTS.has(targetSpot)) return false;
-    return match.seats.some(opp =>
-      opp !== color && match.pieces[opp].some(oStep => oStep >= 0 && oStep <= 50 && (COLOR_START[opp] + oStep) % 52 === targetSpot)
-    );
-  }
-
-  function startFireworksCelebration(durationMs = 0) {
-    stopFireworksCelebration();
-    const overlay = document.getElementById("victoryOverlay");
-    const canvas = document.getElementById("victoryCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-
-    const colors = ["#ffea00", "#ef233c", "#06d6a0", "#38bdf8", "#f97316", "#e879f9", "#ffffff"];
-    const confetti = Array.from({ length: 90 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      w: 6 + Math.random() * 6,
-      h: 4 + Math.random() * 5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vy: 2.2 + Math.random() * 3.4,
-      vx: -1.5 + Math.random() * 3,
-      rot: Math.random() * Math.PI * 2,
-      vRot: -0.12 + Math.random() * 0.24
-    }));
-
-    const sparks = [];
-    function spawnFireworkBurst() {
-      const cx = canvas.width * (0.18 + Math.random() * 0.64);
-      const cy = canvas.height * (0.14 + Math.random() * 0.36);
-      const burstColor = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < 38; i++) {
-        const angle = (Math.PI * 2 * i) / 38 + (Math.random() * 0.15);
-        const speed = 2.2 + Math.random() * 4.6;
-        sparks.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          color: i % 3 === 0 ? "#ffffff" : burstColor,
-          radius: 2.2 + Math.random() * 2.2
-        });
-      }
-    }
-
-    spawnFireworkBurst();
-    setTimeout(spawnFireworkBurst, 300);
-    let burstTick = 0;
-    const startTime = performance.now();
-
-    function frame(now) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      burstTick++;
-      if (burstTick % 38 === 0) {
-        spawnFireworkBurst();
-      }
-
-      confetti.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        if (p.y > canvas.height + 16) {
-          p.y = -12;
-          p.x = Math.random() * canvas.width;
-        }
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      });
-
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.06;
-        s.alpha -= 0.018;
-        if (s.alpha <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = s.alpha;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.fill();
-        ctx.restore();
-      }
-
-      if (durationMs > 0 && now - startTime > durationMs && !overlay.classList.contains("show")) {
-        stopFireworksCelebration();
-        return;
-      }
-      victoryAnimId = requestAnimationFrame(frame);
-    }
-
-    victoryAnimId = requestAnimationFrame(frame);
-  }
-
-  function stopFireworksCelebration() {
-    if (victoryAnimId) {
-      cancelAnimationFrame(victoryAnimId);
-      victoryAnimId = null;
-    }
-    const canvas = document.getElementById("victoryCanvas");
-    if (canvas) {
-      const ctx = canvas.getContext("2d");
-      ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-
-  function showGrandVictoryCelebration(winnerColor) {
-    stopBgMusic();
-    sfxWinGrand();
-    addCoins(500);
-    addGems(25);
-
-    const winnerLabel = `${seatDot(winnerColor)} ${seatTitle(winnerColor)} जीते!`;
-    document.getElementById("vicWinnerName").textContent = winnerLabel;
-
-    const parade = document.getElementById("vicPawnsParade");
-    parade.innerHTML = "";
-    for (let i = 0; i < 4; i++) {
-      const div = document.createElement("div");
-      div.className = "vic-pawn-dance";
-      div.style.animationDelay = `${i * 0.14}s`;
-      div.innerHTML = buildCuteGotiSvg(winnerColor, `vic_${i}`, "happy");
-      parade.appendChild(div);
-    }
-
-    const overlay = document.getElementById("victoryOverlay");
-    overlay.classList.add("show");
-    startFireworksCelebration(0);
-  }
-
-  function replaySameMatch() {
-    stopFireworksCelebration();
-    document.getElementById("victoryOverlay").classList.remove("show");
-    launchGameWithCount(match.mode, match.countSelected || 1);
-  }
-
-  function exitVictoryToHome() {
-    stopFireworksCelebration();
-    document.getElementById("victoryOverlay").classList.remove("show");
-    document.getElementById("gameScreen").style.display = "none";
-    document.getElementById("startScreen").style.display = "flex";
-    if (profile.music) startBgMusic();
-  }
-
-  function triggerFx(label, coord = null) {
-    document.getElementById("fxBadge").textContent = label;
-    if (coord) {
-      match.fxCell = coord;
-      setTimeout(() => {
-        match.fxCell = null;
-        drawBoard();
-      }, 420);
-    }
-  }
-
-  function setReaction(emoji, text, color = null, idx = null, durationMs = 1800) {
-    document.getElementById("reactionEmoji").textContent = emoji;
-    document.getElementById("reactionText").textContent = text;
-    if (color !== null && idx !== null) {
-      const key = `${color}-${idx}`;
-      if (match.tokenReactions[key]?.timer) clearTimeout(match.tokenReactions[key].timer);
-      match.tokenReactions[key] = {
-        emoji,
-        timer: setTimeout(() => {
-          delete match.tokenReactions[key];
-          drawBoard();
-        }, durationMs)
-      };
-      drawBoard();
-    }
-  }
-
-  function syncStartView() {
-    const txt = t();
-    document.getElementById("gemsText").textContent = profile.gems.toLocaleString("en-IN");
-    document.getElementById("coinsText").textContent = profile.coins.toLocaleString("en-IN");
-    document.getElementById("langSelect").value = profile.lang;
-    document.getElementById("heroDiceFace").innerHTML = buildPippedDiceHtml(5);
-
-    document.getElementById("splashPawnLeft").innerHTML = buildCuteGotiSvg("blue", "sp_l", "happy");
-    document.getElementById("splashPawnRight").innerHTML = buildCuteGotiSvg("green", "sp_r", "happy");
-    document.getElementById("splashMiniDie").innerHTML = buildPippedDiceHtml(6);
-
-    document.getElementById("dioPawnR").innerHTML = buildCuteGotiSvg("red", "hero_r", "smile");
-    document.getElementById("dioPawnG").innerHTML = buildCuteGotiSvg("green", "hero_g", "happy");
-    document.getElementById("dioPawnB").innerHTML = buildCuteGotiSvg("blue", "hero_b", "smile");
-    document.getElementById("dioPawnY").innerHTML = buildCuteGotiSvg("yellow", "hero_y", "smile");
-
-    const sIco = profile.sound ? "🔊" : "🔇";
-    const sBtn1 = document.getElementById("startSoundBtn");
-    const sBtn2 = document.getElementById("boardSoundBtn");
-    sBtn1.textContent = sIco;
-    sBtn2.textContent = sIco;
-    sBtn1.classList.toggle("pill-off", !profile.sound);
-    sBtn2.classList.toggle("pill-off", !profile.sound);
-
-    const mBtn1 = document.getElementById("startMusicBtn");
-    if (mBtn1) mBtn1.classList.toggle("pill-off", !profile.music);
-
-    if (profile.dp) {
-      document.getElementById("userAvatar").innerHTML = `<img src="${profile.dp}" alt="DP" />`;
-    }
-
-    document.getElementById("splashGreenSmall").textContent = txt.greenSmall;
-    document.getElementById("splashLudoBig").textContent = txt.ludoBig;
-    document.getElementById("brandGreenSmall").textContent = txt.greenSmall;
-    document.getElementById("brandLudoBig").textContent = txt.ludoBig;
-    document.getElementById("brandStarTag").textContent = txt.starTag;
-    document.getElementById("mOnline").textContent = txt.online;
-    document.getElementById("mTeam").textContent = txt.team;
-    document.getElementById("mFriends").textContent = txt.friends;
-    document.getElementById("mBot").textContent = txt.bot;
-    document.getElementById("mPass").textContent = txt.pass;
-  }
-
-  function claimDailyBonus() {
-    addCoins(250);
-    spawnSpecialEffect(window.innerWidth * 0.5, window.innerHeight * 0.5, ["#ffea00", "#ff9100", "#ffffff"], 26, true);
-  }
-
-  function watchVideoReward() {
-    addCoins(1000);
-    spawnSpecialEffect(window.innerWidth * 0.25, window.innerHeight * 0.82, ["#ffea00", "#06d6a0", "#ffffff"], 28, true);
-  }
-
   function resetModalParts() {
     document.getElementById("playerCountGrid").style.display = "none";
+    document.getElementById("richModalBody").style.display = "none";
+    document.getElementById("richModalBody").innerHTML = "";
     document.getElementById("spinWheelStage").style.display = "none";
     document.getElementById("dialogList").style.display = "none";
     document.getElementById("dialogOkBtn").style.display = "inline-block";
     document.getElementById("dialogCancelBtn").style.display = "inline-block";
   }
 
+  function closeDialog() {
+    resetModalParts();
+    document.getElementById("dialogBox").classList.remove("show");
+  }
+
+  /* ================= 1. PROFILE SCREEN (AVATAR, STATS, WINS, COINS) ================= */
+  function openProfileModal() {
+    resetModalParts();
+    const winRate = profile.matches > 0 ? Math.round((profile.wins / profile.matches) * 100) : 0;
+    document.getElementById("dialogTitle").textContent = "👑 प्लेयर प्रोफ़ाइल और स्टैट्स";
+    document.getElementById("dialogText").textContent = "आपका अवतार, जीत रिकॉर्ड और गेम कॉइन वॉलेट:";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;background:rgba(6,21,57,0.94);border:1.5px solid #ffea00;border-radius:14px;padding:10px;">
+        <div style="width:52px;height:52px;border-radius:14px;border:2px solid #ffea00;overflow:hidden;display:grid;place-items:center;background:#1d4ed8;flex-shrink:0;">
+          ${profile.dp ? `<img src="${profile.dp}" style="width:100%;height:100%;object-fit:cover;"/>` : `<span style="font-size:24px;">👑</span>`}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:950;color:#ffea00;">${profile.name}</div>
+          <div style="font-size:10.5px;color:#bae6fd;">लेवल ${1 + Math.floor(profile.wins / 3)} • फ्री कॉइन प्लेयर</div>
+        </div>
+        <button class="m-btn m-gold" style="padding:5px 9px;font-size:10px;" onclick="document.getElementById('dpInput').click()">📷 DP बदलें</button>
+      </div>
+
+      <div class="stat-grid-4">
+        <div class="stat-tile"><div class="stat-lbl">🎮 कुल मैच</div><div class="stat-val">${profile.matches}</div></div>
+        <div class="stat-tile"><div class="stat-lbl">🏆 कुल जीत (Wins)</div><div class="stat-val">${profile.wins}</div></div>
+        <div class="stat-tile"><div class="stat-lbl">📈 विन रेट</div><div class="stat-val">${winRate}%</div></div>
+        <div class="stat-tile"><div class="stat-lbl">🪙 गेम कॉइन्स</div><div class="stat-val">${profile.coins.toLocaleString("en-IN")}</div></div>
+      </div>
+    `;
+
+    const ok = document.getElementById("dialogOkBtn");
+    ok.className = "m-btn m-gold";
+    ok.textContent = "✏️ नाम बदलें";
+    ok.onclick = () => {
+      const nextName = prompt("अपना नया प्लेयर नाम लिखें:", profile.name);
+      if (nextName && nextName.trim()) {
+        profile.name = nextName.trim().slice(0, 16);
+        persist();
+        syncStartView();
+        openProfileModal();
+      }
+    };
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  /* ================= 2. SETTINGS SCREEN (SOUND, MUSIC, VIBRATION, HELP/ABOUT) ================= */
+  function openSettingsModal() {
+    resetModalParts();
+    document.getElementById("dialogTitle").textContent = "⚙️ गेम सेटिंग्स और सहायता";
+    document.getElementById("dialogText").textContent = "साउंड, म्यूज़िक, वाइब्रेशन और नियम नियंत्रित करें:";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+    body.innerHTML = `
+      <div class="setting-row">
+        <span>🔊 गेम साउंड (Sound FX)</span>
+        <button class="toggle-pill ${profile.sound ? "" : "off"}" onclick="switchSound(); openSettingsModal();">${profile.sound ? "ON" : "OFF"}</button>
+      </div>
+      <div class="setting-row">
+        <span>🎵 लॉबी म्यूज़िक (Music)</span>
+        <button class="toggle-pill ${profile.music ? "" : "off"}" onclick="toggleMusic(); openSettingsModal();">${profile.music ? "ON" : "OFF"}</button>
+      </div>
+      <div class="setting-row">
+        <span>📳 वाइब्रेशन (Vibration)</span>
+        <button class="toggle-pill ${profile.vibration ? "" : "off"}" onclick="toggleVibration(); openSettingsModal();">${profile.vibration ? "ON" : "OFF"}</button>
+      </div>
+      <div style="background:rgba(6,21,57,0.92);border:1.4px solid #38bdf8;border-radius:12px;padding:9px 10px;font-size:11px;color:#e0f2fe;line-height:1.45;">
+        <b style="color:#ffea00;">❓ Help & About Green Ludo:</b><br>
+        • यह 100% फ्री मनोरंजन लूडो गेम है (कोई रियल पैसा या जुआ नहीं)।<br>
+        • 6 आने पर गोटी बाहर निकलती है और बोनस चाल मिलती है।<br>
+        • वर्जन: Green Ludo Studio v3.5
+      </div>
+    `;
+
+    document.getElementById("dialogOkBtn").style.display = "none";
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  function toggleVibration() {
+    profile.vibration = !profile.vibration;
+    persist();
+    if (profile.vibration) doVibrate(40);
+  }
+
+  /* ================= 3. DAILY 7-DAY STREAK & REFERRAL SYSTEM ================= */
+  function openDailyReferralModal() {
+    resetModalParts();
+    const alreadyClaimedToday = profile.lastClaimDate === todayStr;
+    const dayRewards = [150, 250, 400, 550, 750, 1000, 2000];
+
+    let daysHtml = "";
+    for (let d = 1; d <= 7; d++) {
+      const isDone = d < profile.streakDay || (d === profile.streakDay && alreadyClaimedToday);
+      const isNow = d === profile.streakDay && !alreadyClaimedToday;
+      daysHtml += `
+        <div class="streak-day ${isDone ? "claimed" : isNow ? "today" : ""}">
+          <div>दिन ${d}</div>
+          <div style="color:#ffea00;margin-top:2px;">🪙 ${dayRewards[d - 1]}</div>
+          <div style="font-size:8.5px;margin-top:2px;">${isDone ? "✅ मिला" : isNow ? "🎁 आज" : "🔒"}</div>
+        </div>
+      `;
+    }
+
+    document.getElementById("dialogTitle").textContent = "🎁 7-Day डेली स्ट्रीक और रेफ़रल";
+    document.getElementById("dialogText").textContent = "हर दिन लॉगिन करें और दोस्तों को जोड़कर फ्री कॉइन पाएं:";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+    body.innerHTML = `
+      <div class="streak-grid">${daysHtml}</div>
+      <button class="m-btn ${alreadyClaimedToday ? "m-dark" : "m-gold"}" style="width:100%;" onclick="claimDailyStreakReward()">
+        ${alreadyClaimedToday ? "✅ आज का रिवॉर्ड क्लेम हो चुका है" : `🎉 दिन ${profile.streakDay} का +${dayRewards[profile.streakDay - 1]} कॉइन क्लेम करें`}
+      </button>
+
+      <div class="ref-box">
+        <div>
+          <div style="font-size:10px;color:#bae6fd;">आपका रेफ़रल कोड (दोस्त के 1st मैच पर +500 कॉइन दोनों को)</div>
+          <div style="font-size:14px;font-weight:950;color:#ffea00;margin-top:2px;">${profile.referralCode} <span style="font-size:10px;color:#34d399;">(${profile.referralCount} जुड़े)</span></div>
+        </div>
+        <button class="m-btn m-green" style="padding:6px 10px;font-size:10.5px;" onclick="shareReferralInvite()">📤 शेयर</button>
+      </div>
+      <button class="m-btn m-dark" style="width:100%;font-size:10.5px;" onclick="simulateFriendFirstMatch()">🤝 दोस्त का 1st मैच पूरा हुआ (+500 बोनस टेस्ट करें)</button>
+    `;
+
+    document.getElementById("dialogOkBtn").style.display = "none";
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  function claimDailyStreakReward() {
+    if (profile.lastClaimDate === todayStr) return;
+    const dayRewards = [150, 250, 400, 550, 750, 1000, 2000];
+    const reward = dayRewards[(profile.streakDay - 1) % 7];
+    profile.lastClaimDate = todayStr;
+    profile.streakDay = profile.streakDay >= 7 ? 1 : profile.streakDay + 1;
+    addCoins(reward);
+    sfxHomeEntryKhushi();
+    spawnSpecialEffect(window.innerWidth * 0.5, window.innerHeight * 0.45, ["#ffea00", "#06d6a0", "#ffffff"], 32, true);
+    openDailyReferralModal();
+  }
+
+  function shareReferralInvite() {
+    const msg = encodeURIComponent(`👑 Green Ludo खेलो! मेरा रेफ़रल कोड ${profile.referralCode} डालो और पहला मैच खेलते ही 500 फ्री कॉइन पाओ: ${location.href}`);
+    window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+  }
+
+  function simulateFriendFirstMatch() {
+    profile.referralCount += 1;
+    addCoins(500);
+    sfxHomeEntryKhushi();
+    openDailyReferralModal();
+  }
+
+  /* ================= 4. DAILY / WEEKLY / GLOBAL LEADERBOARD ================= */
+  function openLeaderboard(tab = "daily") {
+    resetModalParts();
+    document.getElementById("dialogTitle").textContent = "🏆 लीडरबोर्ड रैंकिंग";
+    document.getElementById("dialogText").textContent = "डेली, वीकली और ग्लोबल रैंकिंग में अपनी जगह देखें:";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+
+    const listRows = [
+      { name: `${profile.name} (आप)`, city: "आपकी रैंक", coins: tab === "daily" ? Math.min(profile.coins, 3400) : profile.coins },
+      ...LB_DATA[tab]
+    ].sort((a, b) => b.coins - a.coins);
+
+    body.innerHTML = `
+      <div class="tab-bar-3">
+        <button class="sub-tab-btn ${tab === "daily" ? "active" : ""}" onclick="openLeaderboard('daily')">DAILY</button>
+        <button class="sub-tab-btn ${tab === "weekly" ? "active" : ""}" onclick="openLeaderboard('weekly')">WEEKLY</button>
+        <button class="sub-tab-btn ${tab === "global" ? "active" : ""}" onclick="openLeaderboard('global')">GLOBAL</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        ${listRows.map((r, i) => `
+          <div class="lb-item" style="${r.city === "आपकी रैंक" ? "border-color:#ffea00;background:#1e3a8a;" : ""}">
+            <span>#${i + 1} ${r.name} <span class="lb-city">(${r.city})</span></span>
+            <span class="lb-coins">🪙 ${Number(r.coins).toLocaleString("en-IN")}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    document.getElementById("dialogOkBtn").style.display = "none";
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  /* ================= 5. UNIQUE UNLOCKABLE THEMES ================= */
+  function openThemesModal() {
+    resetModalParts();
+    document.getElementById("dialogTitle").textContent = "🎨 यूनिक बोर्ड और बैकग्राउंड थीम";
+    document.getElementById("dialogText").textContent = "गेम कॉइन्स से नई थीम अनलॉक करें और लागू करें:";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+    body.innerHTML = THEMES_CATALOG.map(th => {
+      const unlocked = profile.unlockedThemes.includes(th.id);
+      const isCurrent = profile.activeTheme === th.id;
+      return `
+        <div class="theme-card-item" style="${isCurrent ? "border-color:#ffea00;" : ""}">
+          <div>
+            <div style="font-size:12px;font-weight:950;color:#ffea00;">${th.name}</div>
+            <div style="font-size:10px;color:#bae6fd;">${th.desc}</div>
+          </div>
+          <button class="m-btn ${isCurrent ? "m-green" : unlocked ? "m-gold" : "m-dark"}" style="padding:6px 10px;font-size:10px;" onclick="selectOrBuyTheme('${th.id}')">
+            ${isCurrent ? "✅ सक्रिय" : unlocked ? "लगाएं" : `🪙 ${th.cost}`}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("dialogOkBtn").style.display = "none";
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  function selectOrBuyTheme(themeId) {
+    const th = THEMES_CATALOG.find(x => x.id === themeId);
+    if (!th) return;
+    if (!profile.unlockedThemes.includes(themeId)) {
+      if (profile.coins < th.cost) {
+        alert("इस थीम के लिए पर्याप्त गेम कॉइन नहीं हैं!");
+        return;
+      }
+      profile.coins -= th.cost;
+      profile.unlockedThemes.push(themeId);
+    }
+    profile.activeTheme = themeId;
+    persist();
+    applyThemeClass();
+    syncStartView();
+    sfxHomeEntryKhushi();
+    openThemesModal();
+  }
+
+  /* ================= 6. FREE TOURNAMENT MODE (ZERO REAL MONEY) ================= */
+  function openFreeTournamentModal() {
+    resetModalParts();
+    document.getElementById("dialogTitle").textContent = "🏆 फ्री कॉइन टूर्नामेंट और चैलेंज";
+    document.getElementById("dialogText").textContent = "100% फ्री एंट्री — केवल गेम कॉइन इनाम (कोई रियल पैसा नहीं):";
+
+    const body = document.getElementById("richModalBody");
+    body.style.display = "flex";
+    body.innerHTML = FREE_TOURNAMENTS.map(ft => `
+      <div class="theme-card-item">
+        <div>
+          <div style="font-size:11.5px;font-weight:950;color:#ffea00;">${ft.title}</div>
+          <div style="font-size:10px;color:#6ee7b7;">इनाम: ${ft.prize}</div>
+        </div>
+        <button class="m-btn m-gold" style="padding:6px 10px;font-size:10.5px;" onclick="closeDialog(); launchGameWithCount('bot', ${ft.seats});">खेलें ▶</button>
+      </div>
+    `).join("");
+
+    document.getElementById("dialogOkBtn").style.display = "none";
+    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  /* ================= 7. OPTIONAL REWARDED AD (USER CHOICE ONLY) ================= */
+  function openOptionalAdModal() {
+    resetModalParts();
+    document.getElementById("dialogTitle").textContent = "🎬 ऑप्शनल बोनस रिवॉर्ड";
+    document.getElementById("dialogText").textContent = "यह पूरी तरह ऑप्शनल है। चाहें तो 3 सेकंड का स्पॉन्सर कार्ड देखकर +500 फ्री गेम कॉइन पाएं:";
+
+    const ok = document.getElementById("dialogOkBtn");
+    ok.className = "m-btn m-gold";
+    ok.textContent = "▶️ +500 कॉइन लें";
+    ok.onclick = () => {
+      ok.disabled = true;
+      ok.textContent = "⏳ 3s...";
+      setTimeout(() => {
+        ok.disabled = false;
+        addCoins(500);
+        sfxHomeEntryKhushi();
+        spawnSpecialEffect(window.innerWidth * 0.5, window.innerHeight * 0.45, ["#ffea00", "#06d6a0", "#ffffff"], 30, true);
+        closeDialog();
+      }, 1500);
+    };
+    document.getElementById("dialogCancelBtn").textContent = "नहीं, धन्यवाद";
+    document.getElementById("dialogBox").classList.add("show");
+  }
+
+  /* ================= 8. IN-GAME EMOJI & QUICK CHAT ================= */
+  function toggleQuickChat() {
+    document.getElementById("quickChatPopover").classList.toggle("show");
+  }
+
+  function sendQuickReaction(emoji, phrase) {
+    document.getElementById("quickChatPopover").classList.remove("show");
+    const mySeat = match.seats.includes("blue") ? "blue" : activeColor();
+    setReaction(emoji, `${profile.name}: ${phrase}`, mySeat, 0, 2600);
+    const pPos = podToScreen(mySeat);
+    spawnSpecialEffect(pPos.x, pPos.y, ["#ffea00", "#38bdf8", "#ffffff"], 18, true);
+    sfxOutKhushi();
+  }
+
+  /* Spin Modal */
   function openSpinModal() {
     resetModalParts();
-    document.getElementById("dialogTitle").textContent = "🎡 Green Ludo लकी स्पिन व्हील";
-    document.getElementById("dialogText").textContent = "पहिया घुमाएं और मुफ्त कॉइन या हीरे जीतें!";
+    document.getElementById("dialogTitle").textContent = "🎡 Green Ludo लकी स्पिन";
+    document.getElementById("dialogText").textContent = "पहिया घुमाएं और मुफ्त गेम कॉइन या हीरे जीतें!";
     document.getElementById("spinWheelStage").style.display = "grid";
 
     const ok = document.getElementById("dialogOkBtn");
@@ -3611,76 +2794,37 @@
     ok.onclick = () => {
       ok.disabled = true;
       sfxDice();
-      const extra = 1080 + Math.floor(Math.random() * 360);
-      currentSpinDeg += extra;
+      currentSpinDeg += 1080 + Math.floor(Math.random() * 360);
       document.getElementById("spinDisc").style.transform = `rotate(${currentSpinDeg}deg)`;
       setTimeout(() => {
         ok.disabled = false;
-        const prizes = [
-          { type: "coins", val: 500, label: "500 कॉइन जीते!" },
-          { type: "gems", val: 30, label: "30 हीरे जीते!" },
-          { type: "coins", val: 1000, label: "1,000 जैकपॉट जीते!" },
-          { type: "coins", val: 300, label: "300 कॉइन जीते!" }
-        ];
-        const won = prizes[Math.floor(Math.random() * prizes.length)];
-        if (won.type === "coins") addCoins(won.val);
-        else addGems(won.val);
+        addCoins(500);
         sfxHomeEntryKhushi();
-        spawnSpecialEffect(window.innerWidth * 0.5, window.innerHeight * 0.45, ["#ffea00", "#06d6a0", "#ef233c"], 34, true);
-        document.getElementById("dialogText").textContent = `🥳 बधाई हो! आपने ${won.label}`;
+        document.getElementById("dialogText").textContent = "🥳 बधाई हो! आपने 500 फ्री कॉइन जीते!";
       }, 2250);
     };
-
     document.getElementById("dialogCancelBtn").textContent = "बंद करें";
-    document.getElementById("dialogBox").classList.add("show");
-  }
-
-  function openRulesModal() {
-    resetModalParts();
-    document.getElementById("dialogTitle").textContent = "Green Ludo — नियम";
-    document.getElementById("dialogText").innerHTML =
-      "• 6 आने पर गोटी अपने आप घर से बाहर निकलेगी और <b>SUPER 6</b> शॉकवेव चलेगी<br>" +
-      "• डाइस चलने के बाद केवल <b>आपकी चलने वाली गोटी</b> ही सुनहरे रिंग के साथ पॉप-अप होगी<br>" +
-      "• दुश्मन की गोटी काटने पर स्क्रीन शेक + विस्फोट इफेक्ट और गोटी रोते हुए वापस जाएगी<br>" +
-      "• चारों गोटियां घर पहुंचने पर आतिशबाज़ी और ग्रैंड विक्ट्री सेलिब्रेशन होगा";
-    document.getElementById("dialogCancelBtn").style.display = "none";
-    const ok = document.getElementById("dialogOkBtn");
-    ok.className = "m-btn m-gold";
-    ok.textContent = "समझ गया";
-    ok.onclick = closeDialog;
     document.getElementById("dialogBox").classList.add("show");
   }
 
   function openPlayerCountSelector(modeKey, modeLabel) {
     resetModalParts();
-    document.getElementById("dialogTitle").textContent = `${modeLabel} — 1–2–3–4 खिलाड़ी चुनें`;
-    document.getElementById("dialogText").textContent = "कितने खिलाड़ियों के साथ खेलना चाहते हैं?";
+    document.getElementById("dialogTitle").textContent = `${modeLabel} — खिलाड़ी चुनें`;
+    document.getElementById("dialogText").textContent = "1, 2, 3 या 4 खिलाड़ियों की सीट चुनें:";
 
     const grid = document.getElementById("playerCountGrid");
     grid.style.display = "grid";
     grid.innerHTML = "";
 
-    const choices = [
-      { n: 1, tag: "Solo+Bot" },
-      { n: 2, tag: "2 Seats" },
-      { n: 3, tag: "3 Seats" },
-      { n: 4, tag: "4 Seats" }
-    ];
-
-    choices.forEach((ch, idx) => {
+    [{ n: 1, tag: "Solo+Bot" }, { n: 2, tag: "2 Seats" }, { n: 3, tag: "3 Seats" }, { n: 4, tag: "4 Seats" }].forEach(ch => {
       const btn = document.createElement("button");
       btn.className = "cnt-choice-btn shine-box";
-      btn.style.animationDelay = `${idx * 0.2}s`;
       btn.innerHTML = `<span class="cnt-choice-num">${ch.n}</span><span class="cnt-choice-sub">${ch.tag}</span>`;
-      btn.onclick = () => {
-        closeDialog();
-        launchGameWithCount(modeKey, ch.n);
-      };
+      btn.onclick = () => { closeDialog(); launchGameWithCount(modeKey, ch.n); };
       grid.appendChild(btn);
     });
 
     document.getElementById("dialogOkBtn").style.display = "none";
-    document.getElementById("dialogCancelBtn").style.display = "inline-block";
     document.getElementById("dialogCancelBtn").textContent = "बंद करें";
     document.getElementById("dialogBox").classList.add("show");
   }
@@ -3688,104 +2832,20 @@
   function setActiveTab(tabEl, tabName) {
     document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("tab-active"));
     tabEl.classList.add("tab-active");
-    if (tabName === "event") openCoinTableDialog();
+    if (tabName === "event") openFreeTournamentModal();
     else if (tabName === "adda") startVoice3s();
-    else if (tabName === "inventory") openDpDialog();
-    else if (tabName === "social") openLeaderboard();
+    else if (tabName === "inventory") openThemesModal();
+    else if (tabName === "social") openLeaderboard("daily");
   }
 
   function onLangChange(langCode) {
     profile.lang = langCode;
     persist();
     syncStartView();
-    if (isGameActive()) {
-      refreshBoardBanner();
-    }
-  }
-
-  function openLeaderboard() {
-    resetModalParts();
-    const list = document.getElementById("dialogList");
-    list.style.display = "flex";
-    list.innerHTML = "";
-
-    const rows = [
-      { name: `${profile.name} (आप)`, city: "भारत", coins: profile.coins },
-      ...INDIA_CITIES_LB
-    ];
-
-    rows.forEach((r, i) => {
-      const li = document.createElement("li");
-      li.className = "lb-item";
-      li.innerHTML = `
-        <span>#${i + 1} ${r.name} <span class="lb-city">(${r.city})</span></span>
-        <span class="lb-coins">🪙 ${Number(r.coins).toLocaleString("en-IN")}</span>
-      `;
-      list.appendChild(li);
-    });
-
-    document.getElementById("dialogTitle").textContent = "🏆 भारत कॉइन लीडरबोर्ड";
-    document.getElementById("dialogText").textContent = "भारत के प्रमुख शहरों की रैंकिंग:";
-    document.getElementById("dialogCancelBtn").style.display = "none";
-    const ok = document.getElementById("dialogOkBtn");
-    ok.className = "m-btn m-gold";
-    ok.textContent = "बंद करें";
-    ok.onclick = closeDialog;
-    document.getElementById("dialogBox").classList.add("show");
-  }
-
-  function openCoinTableDialog() {
-    resetModalParts();
-    const list = document.getElementById("dialogList");
-    list.style.display = "flex";
-    list.innerHTML = "";
-
-    COIN_TABLES.forEach(tb => {
-      const li = document.createElement("li");
-      li.className = "lb-item";
-      li.style.cursor = "pointer";
-      li.innerHTML = `
-        <span>${tb.title}</span>
-        <span class="lb-coins">🪙 ${tb.entry} → ${tb.win}</span>
-      `;
-      li.onclick = () => {
-        closeDialog();
-        if (profile.coins >= tb.entry) {
-          profile.coins -= tb.entry;
-          persist();
-          syncStartView();
-        }
-        openPlayerCountSelector("bot", tb.title);
-      };
-      list.appendChild(li);
-    });
-
-    document.getElementById("dialogTitle").textContent = "🏆 भारत टूर्नामेंट और कॉइन टेबल";
-    document.getElementById("dialogText").textContent = "टेबल चुनें और 1–4 खिलाड़ी सेट करें:";
-    document.getElementById("dialogOkBtn").style.display = "none";
-    document.getElementById("dialogCancelBtn").textContent = "बंद करें";
-    document.getElementById("dialogBox").classList.add("show");
   }
 
   function inviteWhatsApp() {
-    const msg = encodeURIComponent(
-      `👑 Green Ludo में आओ! 1–2–3–4 खिलाड़ी लूडो खेलते हैं: ${location.href}`
-    );
-    window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
-  }
-
-  function openDpDialog() {
-    resetModalParts();
-    document.getElementById("dialogTitle").textContent = "कस्टम DP";
-    document.getElementById("dialogText").textContent = "अपनी फोटो चुनें (128×128 में सेव होगी):";
-    const ok = document.getElementById("dialogOkBtn");
-    ok.className = "m-btn m-gold";
-    ok.textContent = "फ़ोटो चुनें";
-    ok.onclick = () => {
-      closeDialog();
-      document.getElementById("dpInput").click();
-    };
-    document.getElementById("dialogBox").classList.add("show");
+    shareReferralInvite();
   }
 
   function onDpSelected(e) {
@@ -3796,23 +2856,18 @@
       const img = new Image();
       img.onload = () => {
         const c = document.createElement("canvas");
-        c.width = 128;
-        c.height = 128;
+        c.width = 128; c.height = 128;
         const ctx = c.getContext("2d");
         const side = Math.min(img.width, img.height);
         ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 128, 128);
         profile.dp = c.toDataURL("image/jpeg", 0.72);
         persist();
         syncStartView();
+        if (document.getElementById("dialogBox").classList.contains("show")) openProfileModal();
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
-  }
-
-  function closeDialog() {
-    resetModalParts();
-    document.getElementById("dialogBox").classList.remove("show");
   }
 
   function addCoins(amt) {
@@ -3850,36 +2905,28 @@
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       chunks = [];
       recorder = new MediaRecorder(stream);
-      recorder.ondataavailable = ev => {
-        if (ev.data.size > 0) chunks.push(ev.data);
-      };
+      recorder.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
       recorder.onstop = () => {
         stream.getTracks().forEach(t => t.stop());
         if (clipUrl) URL.revokeObjectURL(clipUrl);
-        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-        clipUrl = URL.createObjectURL(blob);
+        clipUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }));
         document.getElementById("addaNewTag").textContent = "▶️";
         document.getElementById("gameRecBtn").classList.remove("active-rec");
         document.getElementById("gameRecBtn").textContent = "🎙️ 3s";
         document.getElementById("gamePlayVoiceBtn").style.display = "inline-block";
         playVoiceClip();
       };
-
       recorder.start();
       document.getElementById("addaNewTag").textContent = "REC";
       document.getElementById("gameRecBtn").classList.add("active-rec");
       document.getElementById("gameRecBtn").textContent = "⏺️ 3s";
-
       clearTimeout(stopTimer);
-      stopTimer = setTimeout(() => {
-        if (recorder && recorder.state === "recording") recorder.stop();
-      }, 3000);
+      stopTimer = setTimeout(() => { if (recorder && recorder.state === "recording") recorder.stop(); }, 3000);
     } catch (_) {}
   }
 
   function playVoiceClip() {
-    if (!clipUrl) return;
-    new Audio(clipUrl).play();
+    if (clipUrl) new Audio(clipUrl).play();
   }
 
   function requestExitWarning() {
@@ -3888,12 +2935,12 @@
     document.getElementById("dialogTitle").textContent = txt.exitTitle;
     document.getElementById("dialogText").textContent = txt.exitMsg;
     document.getElementById("dialogCancelBtn").textContent = txt.stay;
-
     const ok = document.getElementById("dialogOkBtn");
     ok.className = "m-btn m-danger";
     ok.textContent = txt.exitYes;
     ok.onclick = () => {
       closeDialog();
+      document.getElementById("quickChatPopover").classList.remove("show");
       document.getElementById("gameScreen").style.display = "none";
       document.getElementById("startScreen").style.display = "flex";
       if (profile.music) startBgMusic();
@@ -3901,10 +2948,46 @@
     document.getElementById("dialogBox").classList.add("show");
   }
 
+  /* ================= CORE LUDO GAMEPLAY ================= */
+  function syncStartView() {
+    applyThemeClass();
+    const txt = t();
+    document.getElementById("gemsText").textContent = profile.gems.toLocaleString("en-IN");
+    document.getElementById("coinsText").textContent = profile.coins.toLocaleString("en-IN");
+    document.getElementById("lvlBadgeText").textContent = `★${1 + Math.floor(profile.wins / 3)}`;
+    document.getElementById("streakPillNum").textContent = `DAY ${profile.streakDay}`;
+    document.getElementById("langSelect").value = profile.lang;
+    document.getElementById("heroDiceFace").innerHTML = buildPippedDiceHtml(5);
+
+    document.getElementById("splashPawnLeft").innerHTML = buildCuteGotiSvg("blue", "sp_l", "happy");
+    document.getElementById("splashPawnRight").innerHTML = buildCuteGotiSvg("green", "sp_r", "happy");
+    document.getElementById("splashMiniDie").innerHTML = buildPippedDiceHtml(6);
+
+    document.getElementById("dioPawnR").innerHTML = buildCuteGotiSvg("red", "hero_r", "smile");
+    document.getElementById("dioPawnG").innerHTML = buildCuteGotiSvg("green", "hero_g", "happy");
+    document.getElementById("dioPawnB").innerHTML = buildCuteGotiSvg("blue", "hero_b", "smile");
+    document.getElementById("dioPawnY").innerHTML = buildCuteGotiSvg("yellow", "hero_y", "smile");
+
+    const sIco = profile.sound ? "🔊" : "🔇";
+    document.getElementById("boardSoundBtn").textContent = sIco;
+    document.getElementById("boardSoundBtn").classList.toggle("pill-off", !profile.sound);
+
+    if (profile.dp) {
+      document.getElementById("userAvatar").innerHTML = `<img src="${profile.dp}" alt="DP" />`;
+    }
+
+    document.getElementById("brandGreenSmall").textContent = txt.greenSmall;
+    document.getElementById("brandLudoBig").textContent = txt.ludoBig;
+    document.getElementById("brandStarTag").textContent = txt.starTag;
+    document.getElementById("mOnline").textContent = txt.online;
+    document.getElementById("mTeam").textContent = txt.team;
+    document.getElementById("mFriends").textContent = txt.friends;
+    document.getElementById("mBot").textContent = txt.bot;
+    document.getElementById("mPass").textContent = txt.pass;
+  }
+
   function launchGameWithCount(modeKey, count) {
     Object.values(match.tokenReactions).forEach(r => r.timer && clearTimeout(r.timer));
-    armBackTrap();
-
     stopBgMusic();
 
     const seatColors =
@@ -3915,9 +2998,7 @@
 
     const botSet = new Set();
     if (count === 1 || modeKey === "bot") {
-      seatColors.forEach(c => {
-        if (c !== "blue") botSet.add(c);
-      });
+      seatColors.forEach(c => { if (c !== "blue") botSet.add(c); });
     }
 
     match = {
@@ -3940,12 +3021,11 @@
     };
 
     document.getElementById("cornerTopLabel").textContent = isBotColor("green") ? "Computer" : "P2";
-    document.getElementById("cornerBotLabel").textContent = "You";
+    document.getElementById("cornerBotLabel").textContent = profile.name.slice(0, 10) || "You";
     document.getElementById("startScreen").style.display = "none";
     document.getElementById("gameScreen").style.display = "flex";
-    stopBgMusic();
 
-    setReaction("🎲", `${count}-प्लेयर मोड शुरू! अपनी सीट का बड़ा डाइस उछालें`);
+    setReaction("🎲", `${count}-प्लेयर मैच शुरू! अपनी सीट का डाइस उछालें`);
     triggerFx("👑 GREEN LUDO");
     renderSeatDicePods();
     drawBoard();
@@ -3963,22 +3043,15 @@
       if (color === "red") return "Bot-R";
       return "Bot-Y";
     }
-    if (color === "green") return "P2";
-    if (color === "red") return "P3";
-    return "P4";
+    return color === "green" ? "P2" : color === "red" ? "P3" : "P4";
   }
 
   function seatDot(color) {
     return { red: "🔴", green: "🟢", yellow: "🟡", blue: "🔵" }[color];
   }
 
-  function isBotColor(color) {
-    return match.botColors.has(color);
-  }
-
-  function activeColor() {
-    return match.seats[match.turn];
-  }
+  function isBotColor(color) { return match.botColors.has(color); }
+  function activeColor() { return match.seats[match.turn]; }
 
   function isMovable(step, val) {
     if (step === 56) return false;
@@ -3993,6 +3066,13 @@
     const pod = document.createElement("div");
     pod.dataset.seat = color;
     pod.className = `seat-pod shine-box ${isTurn ? "pod-active" : ""} ${alignRight ? "pod-right" : ""}`;
+
+    if (isTurn) {
+      const turnBadge = document.createElement("span");
+      turnBadge.className = "turn-indicator-pill";
+      turnBadge.textContent = isBotColor(color) ? "BOT TURN" : "YOUR TURN";
+      pod.appendChild(turnBadge);
+    }
 
     let dotsHtml = "";
     for (let i = 0; i < 4; i++) {
@@ -4012,13 +3092,8 @@
     diceBtn.disabled = !isTurn || match.hasRolled || match.busy || isBotColor(color);
     diceBtn.onclick = () => rollPlayerDice(color, false);
 
-    if (alignRight) {
-      pod.appendChild(diceBtn);
-      pod.appendChild(meta);
-    } else {
-      pod.appendChild(meta);
-      pod.appendChild(diceBtn);
-    }
+    if (alignRight) { pod.appendChild(diceBtn); pod.appendChild(meta); }
+    else { pod.appendChild(meta); pod.appendChild(diceBtn); }
     return pod;
   }
 
@@ -4030,12 +3105,46 @@
 
     if (match.seats.includes("red")) topRow.appendChild(buildPodElement("red", tossingColor, false));
     if (match.seats.includes("green")) topRow.appendChild(buildPodElement("green", tossingColor, true));
-
     if (match.seats.includes("blue")) botRow.appendChild(buildPodElement("blue", tossingColor, false));
     if (match.seats.includes("yellow")) botRow.appendChild(buildPodElement("yellow", tossingColor, true));
 
     topRow.style.display = topRow.children.length ? "flex" : "none";
     botRow.style.display = botRow.children.length ? "flex" : "none";
+  }
+
+  function computeThreatStates() {
+    const fearMap = {}, killerMap = {}, activeTrackTokens = [];
+    match.seats.forEach(col => {
+      match.pieces[col].forEach((step, idx) => {
+        if (step >= 0 && step <= 50) activeTrackTokens.push({ col, idx, step, spot: (COLOR_START[col] + step) % 52 });
+      });
+    });
+
+    for (let i = 0; i < activeTrackTokens.length; i++) {
+      const ahead = activeTrackTokens[i];
+      if (SAFE_SPOTS.has(ahead.spot)) continue;
+      for (let j = 0; j < activeTrackTokens.length; j++) {
+        if (i === j) continue;
+        const behind = activeTrackTokens[j];
+        if (ahead.col === behind.col) continue;
+        const dist = (ahead.spot - behind.spot + 52) % 52;
+        if (dist >= 1 && dist <= 6) {
+          const aKey = `${ahead.col}-${ahead.idx}`, bKey = `${behind.col}-${behind.idx}`;
+          if (!fearMap[aKey] || dist < fearMap[aKey]) fearMap[aKey] = dist;
+          killerMap[bKey] = true;
+        }
+      }
+    }
+    return { fearMap, killerMap };
+  }
+
+  function canPieceCaptureOnRoll(color, idx, diceVal) {
+    const step = match.pieces[color][idx];
+    const nextStep = step === -1 && diceVal === 6 ? 0 : step + diceVal;
+    if (nextStep < 0 || nextStep > 50) return false;
+    const targetSpot = (COLOR_START[color] + nextStep) % 52;
+    if (SAFE_SPOTS.has(targetSpot)) return false;
+    return match.seats.some(opp => opp !== color && match.pieces[opp].some(oStep => oStep >= 0 && oStep <= 50 && (COLOR_START[opp] + oStep) % 52 === targetSpot));
   }
 
   function rollPlayerDice(color, fromBot = false) {
@@ -4061,10 +3170,7 @@
         spawnSpecialEffect(pPos.x, pPos.y, ["#ffea00", "#ff6d00", "#ef233c", "#ffffff"], 34, true);
       }
 
-      const movable = match.pieces[color]
-        .map((p, i) => (isMovable(p, val) ? i : -1))
-        .filter(i => i !== -1);
-
+      const movable = match.pieces[color].map((p, i) => (isMovable(p, val) ? i : -1)).filter(i => i !== -1);
       const killerPick = movable.find(idx => canPieceCaptureOnRoll(color, idx, val));
 
       renderSeatDicePods(null);
@@ -4079,36 +3185,12 @@
         refreshBoardBanner(val, false, true);
         setTimeout(() => executeStepMove(color, chosenIdx), 480);
       } else {
-        if (killerPick !== undefined) {
-          setReaction("😈⚔️", `${seatTitle(color)} किलर मोड में! पॉप-अप गोटी से दुश्मन को काटें!`);
-        }
         refreshBoardBanner(val, false, false);
       }
     }, 420);
   }
 
-  function checkNearDanger(moverColor, targetStep) {
-    if (targetStep < 0 || targetStep > 50) return false;
-    const mySpot = (COLOR_START[moverColor] + targetStep) % 52;
-    if (SAFE_SPOTS.has(mySpot)) return false;
-
-    for (const opp of match.seats) {
-      if (opp === moverColor) continue;
-      for (const oppStep of match.pieces[opp]) {
-        if (oppStep < 0 || oppStep > 50) continue;
-        const oppSpot = (COLOR_START[opp] + oppStep) % 52;
-        const distAhead = (mySpot - oppSpot + 52) % 52;
-        if (distAhead >= 1 && distAhead <= 6) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  function sleep(ms) {
-    return new Promise(res => setTimeout(res, ms));
-  }
+  function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 
   async function executeStepMove(color, idx) {
     if (!match.hasRolled || color !== activeColor() || match.busy) return;
@@ -4127,7 +3209,7 @@
       const scr = boardCoordToScreen(entryXY);
       spawnSpecialEffect(scr.x, scr.y, ["#06d6a0", "#ffea00", "#ffffff"], 26, true);
       triggerFx("🎉 AUTO OUT!", entryXY);
-      setReaction("😄🎉", `${seatTitle(color)} की गोटी 6 पर खुद बाहर आई — खुशी!`, color, idx);
+      setReaction("😄🎉", `${seatTitle(color)} की गोटी 6 पर खुद बाहर आई!`, color, idx);
       drawBoard([], { color, idx });
       await sleep(300);
     } else {
@@ -4136,17 +3218,9 @@
         sfxStep(false, s);
         const curXY = pieceXY(color, match.pieces[color][idx]);
         triggerFx(`✨ ${s}/${diceVal}`, curXY);
-
-        if (match.pieces[color][idx] === 56) {
-          setReaction("🥳🏠", `${seatTitle(color)} की गोटी घर में प्रवेश कर रही है!`, color, idx);
-        } else if (checkNearDanger(color, match.pieces[color][idx])) {
-          setReaction("😨", `${seatTitle(color)} दुश्मन के पास — डर मोड!`, color, idx);
-        } else {
-          setReaction("😊", `${seatTitle(color)} आगे बढ़ा (${s}/${diceVal})`, color, idx);
-        }
-
+        setReaction("😊", `${seatTitle(color)} आगे बढ़ा (${s}/${diceVal})`, color, idx);
         drawBoard([], { color, idx });
-        await sleep(150);
+        await sleep(145);
       }
     }
 
@@ -4166,18 +3240,12 @@
       sfxHomeEntryKhushi();
       const homeCount = match.pieces[color].filter(p => p === 56).length;
       const homeScr = boardCoordToScreen([7, 7]);
-      spawnSpecialEffect(homeScr.x, homeScr.y, ["#ffea00", "#06d6a0", "#ef233c", "#38bdf8", "#ffffff"], 42, true);
+      spawnSpecialEffect(homeScr.x, homeScr.y, ["#ffea00", "#06d6a0", "#ef233c", "#ffffff"], 40, true);
       triggerFx(`🥳 HOME ${homeCount}/4!`, pieceXY(color, 56));
-      setReaction(
-        "🥳🎉😄",
-        `वाह! ${seatTitle(color)} की गोटी घर पहुंची (${homeCount}/4) — खुशी का जश्न!`,
-        color,
-        idx,
-        3200
-      );
+      setReaction("🥳🎉", `वाह! ${seatTitle(color)} की गोटी घर पहुंची (${homeCount}/4)!`, color, idx, 3000);
       renderSeatDicePods(null);
       drawBoard([], null);
-      await sleep(520);
+      await sleep(500);
     }
 
     if (finalStep >= 0 && finalStep <= 50) {
@@ -4187,30 +3255,27 @@
           if (opp === color) continue;
           for (let oIdx = 0; oIdx < match.pieces[opp].length; oIdx++) {
             const oStep = match.pieces[opp][oIdx];
-            if (oStep >= 0 && oStep <= 50) {
-              if ((COLOR_START[opp] + oStep) % 52 === landedGlobal) {
-                sfxCaptureKiller();
-                triggerScreenShake();
-                const hitScr = boardCoordToScreen(pieceXY(color, finalStep));
-                spawnSpecialEffect(hitScr.x, hitScr.y, ["#ef233c", "#ff9100", "#ffea00", "#ffffff"], 44, true);
-                triggerFx("⚔️ KILLER!", pieceXY(color, finalStep));
-                setReaction("😈⚔️", `${seatTitle(color)} किलर मोड में! ${seatTitle(opp)} की गोटी कटी!`, color, idx);
-                drawBoard([], { color, idx });
-                await sleep(350);
+            if (oStep >= 0 && oStep <= 50 && (COLOR_START[opp] + oStep) % 52 === landedGlobal) {
+              sfxCaptureKiller();
+              triggerScreenShake();
+              const hitScr = boardCoordToScreen(pieceXY(color, finalStep));
+              spawnSpecialEffect(hitScr.x, hitScr.y, ["#ef233c", "#ff9100", "#ffea00", "#ffffff"], 44, true);
+              triggerFx("⚔️ KILLER!", pieceXY(color, finalStep));
+              setReaction("😈⚔️", `${seatTitle(color)} ने ${seatTitle(opp)} की गोटी काटी!`, color, idx);
+              drawBoard([], { color, idx });
+              await sleep(340);
 
-                sfxCrySad();
-                for (let backStep = oStep - 1; backStep >= 0; backStep--) {
-                  match.pieces[opp][oIdx] = backStep;
-                  sfxStep(true, backStep);
-                  setReaction("😭", `${seatTitle(opp)} रोते हुए पीछे जा रही है...`, opp, oIdx);
-                  drawBoard([], { color: opp, idx: oIdx });
-                  await sleep(100);
-                }
-                match.pieces[opp][oIdx] = -1;
-                setReaction("😭💔", `${seatTitle(opp)} रोते-रोते घर वापस पहुंची!`, opp, oIdx);
-                drawBoard();
-                await sleep(240);
+              sfxCrySad();
+              for (let backStep = oStep - 1; backStep >= 0; backStep--) {
+                match.pieces[opp][oIdx] = backStep;
+                sfxStep(true, backStep);
+                drawBoard([], { color: opp, idx: oIdx });
+                await sleep(95);
               }
+              match.pieces[opp][oIdx] = -1;
+              setReaction("😭💔", `${seatTitle(opp)} रोते-रोते घर वापस पहुंची!`, opp, oIdx);
+              drawBoard();
+              await sleep(220);
             }
           }
         }
@@ -4222,9 +3287,10 @@
     match.busy = false;
 
     if (match.pieces[color].every(p => p === 56)) {
-      triggerFx("👑 WINNER!");
-      setReaction("🤩🥳👑", `ज़बरदस्त! ${seatTitle(color)} जीत गया — महा-जश्न!`, color, idx);
-      drawBoard();
+      profile.matches += 1;
+      if (color === "blue") profile.wins += 1;
+      persist();
+      syncStartView();
       showGrandVictoryCelebration(color);
       return;
     }
@@ -4235,9 +3301,7 @@
       renderSeatDicePods(null);
       drawBoard();
       refreshBoardBanner(null, false, false, finalStep === 56);
-      if (isBotColor(activeColor())) {
-        setTimeout(() => rollPlayerDice(activeColor(), true), 600);
-      }
+      if (isBotColor(activeColor())) setTimeout(() => rollPlayerDice(activeColor(), true), 600);
     }
   }
 
@@ -4248,26 +3312,38 @@
     renderSeatDicePods(null);
     drawBoard();
     refreshBoardBanner();
-    if (isBotColor(activeColor())) {
-      setTimeout(() => rollPlayerDice(activeColor(), true), 600);
-    }
+    if (isBotColor(activeColor())) setTimeout(() => rollPlayerDice(activeColor(), true), 600);
   }
 
   function refreshBoardBanner(val = null, blocked = false, autoMoving = false, homeBonus = false) {
-    const c = activeColor();
-    const label = seatTitle(c);
+    const label = seatTitle(activeColor());
     const el = document.getElementById("boardMsg");
+    if (blocked) el.textContent = `${label} का ${val} आया — अगली बारी`;
+    else if (autoMoving) el.textContent = `${label} का ${val} आया — चाल चल रही है...`;
+    else if (val) el.textContent = `${label} ने ${val} चला — ऊपर उठी गोटी चुनें`;
+    else if (homeBonus) el.textContent = `🥳 गोटी घर पहुंची! ${label} को बोनस डाइस मिला`;
+    else el.textContent = `${label} की बारी — ${label} का बड़ा डाइस उछालें`;
+  }
 
-    if (blocked) {
-      el.textContent = `${label} का ${val} आया — अगली बारी`;
-    } else if (autoMoving) {
-      el.textContent = `${label} का ${val} आया — चाल चल रही है...`;
-    } else if (val) {
-      el.textContent = `${label} ने ${val} चला — ऊपर उठी गोटी चुनें`;
-    } else if (homeBonus) {
-      el.textContent = `🥳 गोटी घर पहुंची! ${label} को बोनस डाइस मिला`;
-    } else {
-      el.textContent = `${label} की बारी — ${label} का बड़ा डाइस उछालें`;
+  function triggerFx(label, coord = null) {
+    document.getElementById("fxBadge").textContent = label;
+    if (coord) {
+      match.fxCell = coord;
+      setTimeout(() => { match.fxCell = null; drawBoard(); }, 420);
+    }
+  }
+
+  function setReaction(emoji, text, color = null, idx = null, durationMs = 1800) {
+    document.getElementById("reactionEmoji").textContent = emoji;
+    document.getElementById("reactionText").textContent = text;
+    if (color !== null && idx !== null) {
+      const key = `${color}-${idx}`;
+      if (match.tokenReactions[key]?.timer) clearTimeout(match.tokenReactions[key].timer);
+      match.tokenReactions[key] = {
+        emoji,
+        timer: setTimeout(() => { delete match.tokenReactions[key]; drawBoard(); }, durationMs)
+      };
+      drawBoard();
     }
   }
 
@@ -4283,7 +3359,6 @@
     return TRACK_52[(COLOR_START[color] + step) % 52];
   }
 
-  /* Tight sub-cell offsets so grouped tokens stay strictly inside their single 1/15 cell */
   const CLUSTER_OFFSETS = [
     [[0, 0]],
     [[-0.65, 0], [0.65, 0]],
@@ -4292,7 +3367,6 @@
   ];
 
   const GOLD_STAR_SVG = `<svg width="68%" height="68%" viewBox="0 0 24 24"><polygon points="12,2 15,8.5 22,9.3 16.8,14 18.2,21 12,17.5 5.8,21 7.2,14 2,9.3 9,8.5" fill="#ffca28" stroke="#92400e" stroke-width="1.5"/></svg>`;
-
   function buildArrowSvg(rotDeg, fill) {
     return `<svg width="58%" height="58%" viewBox="0 0 24 24" style="transform:rotate(${rotDeg}deg)"><path d="M5 12H18M13 7L18 12L13 17" stroke="${fill}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
   }
@@ -4304,14 +3378,9 @@
     tokensLayer.innerHTML = "";
 
     const { fearMap, killerMap } = computeThreatStates();
-
-    const cells = Array.from({ length: 15 }, () =>
-      Array.from({ length: 15 }, () => {
-        const d = document.createElement("div");
-        d.className = "sq sq-white";
-        return d;
-      })
-    );
+    const cells = Array.from({ length: 15 }, () => Array.from({ length: 15 }, () => {
+      const d = document.createElement("div"); d.className = "sq sq-white"; return d;
+    }));
 
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells[r][c].className = "sq sq-red";
     for (let r = 0; r < 6; r++) for (let c = 9; c < 15; c++) cells[r][c].className = "sq sq-green";
@@ -4320,13 +3389,10 @@
 
     cells[6][1].className = "sq sq-red";
     for (let c = 1; c <= 5; c++) cells[7][c].className = "sq sq-red";
-
     cells[1][8].className = "sq sq-green";
     for (let r = 1; r <= 5; r++) cells[r][7].className = "sq sq-green";
-
     cells[8][13].className = "sq sq-yellow";
     for (let c = 9; c <= 13; c++) cells[7][c].className = "sq sq-yellow";
-
     cells[13][6].className = "sq sq-blue";
     for (let r = 9; r <= 13; r++) cells[r][7].className = "sq sq-blue";
 
@@ -4335,26 +3401,12 @@
     cells[7][14].innerHTML = buildArrowSvg(180, "#eab308");
     cells[14][7].innerHTML = buildArrowSvg(-90, "#0284c7");
 
-    [[2,6],[6,12],[12,8],[8,2]].forEach(([r, c]) => {
-      cells[r][c].innerHTML = GOLD_STAR_SVG;
-    });
+    [[2,6],[6,12],[12,8],[8,2]].forEach(([r, c]) => { cells[r][c].innerHTML = GOLD_STAR_SVG; });
+    if (match.fxCell && cells[match.fxCell[0]]?.[match.fxCell[1]]) cells[match.fxCell[0]][match.fxCell[1]].classList.add("sq-fx-flash");
 
-    if (match.fxCell) {
-      const [fr, fc] = match.fxCell;
-      if (cells[fr] && cells[fr][fc]) {
-        cells[fr][fc].classList.add("sq-fx-flash");
-      }
-    }
+    for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) grid.appendChild(cells[r][c]);
 
-    for (let r = 0; r < 15; r++) {
-      for (let c = 0; c < 15; c++) {
-        grid.appendChild(cells[r][c]);
-      }
-    }
-
-    const cellGroups = {};
-    const allTokens = [];
-
+    const cellGroups = {}, allTokens = [];
     match.seats.forEach(col => {
       match.pieces[col].forEach((step, idx) => {
         const item = { col, step, idx, xy: pieceXY(col, step) };
@@ -4405,10 +3457,7 @@
 
       if (isFear) goti.classList.add("goti-fear");
       if (isKiller) goti.classList.add("goti-killer");
-      if (canPick) {
-        goti.classList.add("can-pick");
-        goti.style.animationDelay = `${idx * 0.1}s`;
-      }
+      if (canPick) goti.classList.add("can-pick");
       if (isMoving) goti.classList.add("is-moving");
 
       let mood = "smile";
@@ -4445,6 +3494,37 @@
       goti.onclick = () => executeStepMove(col, idx);
       tokensLayer.appendChild(goti);
     });
+  }
+
+  function showGrandVictoryCelebration(winnerColor) {
+    stopBgMusic();
+    sfxWinGrand();
+    addCoins(500);
+    addGems(25);
+
+    document.getElementById("vicWinnerName").textContent = `${seatDot(winnerColor)} ${seatTitle(winnerColor)} जीते!`;
+    const parade = document.getElementById("vicPawnsParade");
+    parade.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const div = document.createElement("div");
+      div.className = "vic-pawn-dance";
+      div.innerHTML = buildCuteGotiSvg(winnerColor, `vic_${i}`, "happy");
+      parade.appendChild(div);
+    }
+
+    document.getElementById("victoryOverlay").classList.add("show");
+  }
+
+  function replaySameMatch() {
+    document.getElementById("victoryOverlay").classList.remove("show");
+    launchGameWithCount(match.mode, match.countSelected || 1);
+  }
+
+  function exitVictoryToHome() {
+    document.getElementById("victoryOverlay").classList.remove("show");
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("startScreen").style.display = "flex";
+    if (profile.music) startBgMusic();
   }
 
   syncStartView();
