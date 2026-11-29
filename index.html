@@ -1447,11 +1447,11 @@
     pointer-events: none;
   }
 
-  /* ================= LITTLE CUTE BALLOON GOTIS — BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
+  /* ================= CUTE GLOSSY BIRDY GOTIS — BALANCED MEDIUM POP-UP ON YOUR TURN ================= */
   .gem-goti {
     position: absolute;
-    width: 8.6%;
-    height: 9.8%;
+    width: 8.8%;
+    height: 10.0%;
     transform: translate(-50%, -74%) scale(var(--g-scale, 1));
     pointer-events: auto;
     cursor: pointer;
@@ -3211,99 +3211,100 @@
     return `<div class="pip-grid">${dots}</div>`;
   }
 
-  /* ================= LITTLE CUTE BALLOON GOTI WITH BIG EYES & SMILE ================= */
-  const BALLOON_GOTI_PALETTE = {
-    red:    { hi: "#ffe4e6", main: "#ff2a55", shade: "#9f1239", rim: "#fff1f2", cheek: "#ff758f", knot: "#be123c" },
-    green:  { hi: "#d1fae5", main: "#10b981", shade: "#065f46", rim: "#ecfdf5", cheek: "#fb7185", knot: "#047857" },
-    blue:   { hi: "#e0f2fe", main: "#0ea5e9", shade: "#075985", rim: "#f0f9ff", cheek: "#f472b6", knot: "#0369a1" },
-    yellow: { hi: "#fef9c3", main: "#facc15", shade: "#a16207", rim: "#fefce8", cheek: "#fb7185", knot: "#ca8a04" }
+  /* ================= ORIGINAL CHUBBY BIRDY GOTI (ANGRY-BIRD-INSPIRED, NOT COPIED) WITH GLOSSY EYES & SMILE ================= */
+  const BIRDY_GOTI_PALETTE = {
+    red:    { hi: "#ffe4e6", main: "#ff2a55", shade: "#9f1239", rim: "#fff1f2", cheek: "#fb7185", tuft: "#ff4d6d", beak: "#ffca28" },
+    green:  { hi: "#d1fae5", main: "#10b981", shade: "#065f46", rim: "#ecfdf5", cheek: "#fb7185", tuft: "#34d399", beak: "#ffca28" },
+    blue:   { hi: "#e0f2fe", main: "#0ea5e9", shade: "#075985", rim: "#f0f9ff", cheek: "#f472b6", tuft: "#38bdf8", beak: "#ffca28" },
+    yellow: { hi: "#fef9c3", main: "#facc15", shade: "#a16207", rim: "#fefce8", cheek: "#fb7185", tuft: "#fde047", beak: "#ff7b00" }
   };
 
   function buildCuteGotiSvg(color, uid, mood = "smile") {
-    const p = BALLOON_GOTI_PALETTE[color];
-    const gBalloon = `bln_${color}_${uid}`;
-    const gGold = `blg_${color}_${uid}`;
+    const p = BIRDY_GOTI_PALETTE[color];
+    const gBody = `bdy_${color}_${uid}`;
+    const gBase = `bse_${color}_${uid}`;
 
-    /* Default: Big cute eyes + sweet smile */
+    /* Default: Big glossy eyes + cute smiling beak/smile */
     let faceMarkup = `
-      <ellipse cx="25.8" cy="28.2" rx="4.6" ry="5.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-      <ellipse cx="38.2" cy="28.2" rx="4.6" ry="5.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-      <circle cx="26.2" cy="28.6" r="2.7" fill="#1e1b4b"/>
-      <circle cx="37.8" cy="28.6" r="2.7" fill="#1e1b4b"/>
-      <circle cx="25.0" cy="27.0" r="1.35" fill="#ffffff"/>
-      <circle cx="36.6" cy="27.0" r="1.35" fill="#ffffff"/>
-      <circle cx="27.4" cy="30.0" r="0.65" fill="#ffffff"/>
-      <circle cx="39.0" cy="30.0" r="0.65" fill="#ffffff"/>
-      <ellipse cx="20.2" cy="32.4" rx="2.9" ry="1.65" fill="${p.cheek}" opacity="0.82"/>
-      <ellipse cx="43.8" cy="32.4" rx="2.9" ry="1.65" fill="${p.cheek}" opacity="0.82"/>
-      <path d="M27.6 34.4 Q32 39.2 36.4 34.4" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+      <ellipse cx="25.2" cy="29.0" rx="5.1" ry="6.1" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+      <ellipse cx="38.8" cy="29.0" rx="5.1" ry="6.1" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+      <circle cx="25.8" cy="29.4" r="2.9" fill="#1e1b4b"/>
+      <circle cx="38.2" cy="29.4" r="2.9" fill="#1e1b4b"/>
+      <circle cx="24.3" cy="27.3" r="1.65" fill="#ffffff"/>
+      <circle cx="36.7" cy="27.3" r="1.65" fill="#ffffff"/>
+      <circle cx="27.2" cy="30.8" r="0.8" fill="#ffffff"/>
+      <circle cx="39.6" cy="30.8" r="0.8" fill="#ffffff"/>
+      <ellipse cx="19.2" cy="33.4" rx="2.9" ry="1.6" fill="${p.cheek}" opacity="0.85"/>
+      <ellipse cx="44.8" cy="33.4" rx="2.9" ry="1.6" fill="${p.cheek}" opacity="0.85"/>
+      <path d="M28.2 35.2 Q32 39.2 35.8 35.2 Q32 36.8 28.2 35.2 Z" fill="${p.beak}" stroke="#1e1b4b" stroke-width="1.4" stroke-linejoin="round"/>
     `;
 
     if (mood === "happy") {
       faceMarkup = `
-        <path d="M22.2 28.8 Q25.8 25.0 29.4 28.8" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-        <path d="M34.6 28.8 Q38.2 25.0 41.8 28.8" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-        <ellipse cx="20.2" cy="32.2" rx="3.1" ry="1.75" fill="${p.cheek}" opacity="0.88"/>
-        <ellipse cx="43.8" cy="32.2" rx="3.1" ry="1.75" fill="${p.cheek}" opacity="0.88"/>
-        <path d="M27.0 33.8 Q32 40.5 37.0 33.8 Z" fill="#ff4d6d" stroke="#1e1b4b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M21.4 29.4 Q25.2 25.0 29.0 29.4" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M35.0 29.4 Q38.8 25.0 42.6 29.4" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <ellipse cx="19.2" cy="33.0" rx="3.1" ry="1.7" fill="${p.cheek}" opacity="0.9"/>
+        <ellipse cx="44.8" cy="33.0" rx="3.1" ry="1.7" fill="${p.cheek}" opacity="0.9"/>
+        <path d="M27.2 34.4 Q32 41.2 36.8 34.4 Z" fill="#ff4d6d" stroke="#1e1b4b" stroke-width="1.5" stroke-linejoin="round"/>
       `;
     } else if (mood === "killer") {
       faceMarkup = `
-        <ellipse cx="25.8" cy="28.6" rx="4.4" ry="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-        <ellipse cx="38.2" cy="28.6" rx="4.4" ry="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-        <circle cx="26.2" cy="29.0" r="2.5" fill="#1e1b4b"/>
-        <circle cx="37.8" cy="29.0" r="2.5" fill="#1e1b4b"/>
-        <circle cx="25.1" cy="27.6" r="1.2" fill="#ffffff"/>
-        <circle cx="36.7" cy="27.6" r="1.2" fill="#ffffff"/>
-        <path d="M21.5 24.4 L29.5 26.8" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round"/>
-        <path d="M42.5 24.4 L34.5 26.8" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round"/>
-        <path d="M28.2 35.6 Q32 33.2 35.8 35.6" stroke="#1e1b4b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+        <ellipse cx="25.2" cy="29.4" rx="4.7" ry="5.3" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+        <ellipse cx="38.8" cy="29.4" rx="4.7" ry="5.3" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+        <circle cx="25.8" cy="29.8" r="2.6" fill="#1e1b4b"/>
+        <circle cx="38.2" cy="29.8" r="2.6" fill="#1e1b4b"/>
+        <circle cx="24.5" cy="28.0" r="1.4" fill="#ffffff"/>
+        <circle cx="36.9" cy="28.0" r="1.4" fill="#ffffff"/>
+        <path d="M20.5 24.5 L29.8 27.4" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M43.5 24.5 L34.2 27.4" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M28.5 36.2 Q32 33.6 35.5 36.2" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
       `;
     } else if (mood === "fear") {
       faceMarkup = `
-        <circle cx="25.8" cy="28.4" r="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-        <circle cx="38.2" cy="28.4" r="5.0" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.3"/>
-        <circle cx="25.8" cy="28.4" r="2.1" fill="#1e1b4b"/>
-        <circle cx="38.2" cy="28.4" r="2.1" fill="#1e1b4b"/>
-        <circle cx="24.8" cy="27.0" r="1.1" fill="#ffffff"/>
-        <circle cx="37.2" cy="27.0" r="1.1" fill="#ffffff"/>
-        <ellipse cx="32" cy="35.8" rx="2.3" ry="2.8" fill="#1e1b4b"/>
+        <circle cx="25.2" cy="29.0" r="5.3" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+        <circle cx="38.8" cy="29.0" r="5.3" fill="#ffffff" stroke="#1e1b4b" stroke-width="1.35"/>
+        <circle cx="25.2" cy="29.0" r="2.1" fill="#1e1b4b"/>
+        <circle cx="38.8" cy="29.0" r="2.1" fill="#1e1b4b"/>
+        <circle cx="24.0" cy="27.2" r="1.3" fill="#ffffff"/>
+        <circle cx="37.6" cy="27.2" r="1.3" fill="#ffffff"/>
+        <ellipse cx="32" cy="36.6" rx="2.4" ry="2.9" fill="#1e1b4b"/>
       `;
     }
 
     return `
       <svg viewBox="0 0 64 76">
         <defs>
-          <radialGradient id="${gBalloon}" cx="34%" cy="24%" r="76%">
+          <radialGradient id="${gBody}" cx="35%" cy="24%" r="76%">
             <stop offset="0%" stop-color="#ffffff"/>
             <stop offset="22%" stop-color="${p.hi}"/>
             <stop offset="62%" stop-color="${p.main}"/>
             <stop offset="100%" stop-color="${p.shade}"/>
           </radialGradient>
-          <linearGradient id="${gGold}" x1="0%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id="${gBase}" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fff9c4"/>
             <stop offset="50%" stop-color="#ffca28"/>
             <stop offset="100%" stop-color="#92400e"/>
           </linearGradient>
         </defs>
 
-        <!-- Soft ground shadow -->
+        <!-- Ground shadow -->
         <ellipse cx="32" cy="64.5" rx="18" ry="6.5" fill="rgba(2, 6, 23, 0.42)"/>
 
-        <!-- Tiny cute balloon knot + mini gold base -->
-        <path d="M28.5 52.5 L32 49.5 L35.5 52.5 L33.5 56 L30.5 56 Z"
-              fill="${p.knot}" stroke="${p.rim}" stroke-width="1.0" stroke-linejoin="round"/>
-        <ellipse cx="32" cy="59.5" rx="14.5" ry="5.5" fill="url(#${gGold})" stroke="#451a03" stroke-width="1.2"/>
+        <!-- Cute top crest / tuft -->
+        <path d="M29.5 11.5 C26.5 5.5, 31.5 3.5, 32.5 9.5 C34.5 4.5, 39.5 6.8, 35.5 12.2 Z"
+              fill="${p.tuft}" stroke="${p.rim}" stroke-width="1.2" stroke-linejoin="round"/>
 
-        <!-- Little puffy round balloon body -->
-        <path d="M32 7.5 C46.5 7.5, 53.5 19.5, 53.5 31.5 C53.5 42.5, 43.5 50.5, 32 50.5 C20.5 50.5, 10.5 42.5, 10.5 31.5 C10.5 19.5, 17.5 7.5, 32 7.5 Z"
-              fill="url(#${gBalloon})" stroke="${p.rim}" stroke-width="1.5"/>
+        <!-- Little gold goti base -->
+        <ellipse cx="32" cy="59.5" rx="14.5" ry="5.5" fill="url(#${gBase})" stroke="#451a03" stroke-width="1.2"/>
 
-        <!-- Glossy balloon shine arc -->
-        <ellipse cx="22.8" cy="15.8" rx="5.2" ry="2.6" transform="rotate(-28 22.8 15.8)" fill="rgba(255,255,255,0.88)"/>
-        <circle cx="17.8" cy="20.4" r="1.6" fill="rgba(255,255,255,0.75)"/>
+        <!-- Chubby cute birdy-goti body -->
+        <path d="M32 10.5 C47.5 10.5, 54.5 21.5, 54.5 34.5 C54.5 46.5, 44.5 54.5, 32 54.5 C19.5 54.5, 9.5 46.5, 9.5 34.5 C9.5 21.5, 16.5 10.5, 32 10.5 Z"
+              fill="url(#${gBody})" stroke="${p.rim}" stroke-width="1.5"/>
 
-        <!-- Cute eyes & smiling face -->
+        <!-- Glossy top highlight -->
+        <ellipse cx="23.5" cy="17.5" rx="5.5" ry="2.5" transform="rotate(-24 23.5 17.5)" fill="rgba(255,255,255,0.88)"/>
+
+        <!-- Glossy eyes + cute smile -->
         ${faceMarkup}
       </svg>
     `;
