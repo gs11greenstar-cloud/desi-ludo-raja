@@ -1168,15 +1168,15 @@
 
   .gem-goti {
     position: absolute;
-    width: 7.4%;
-    height: 7.4%;
-    transform: translate(-50%, -50%) scale(var(--g-scale, 1));
+    width: 8.8%;
+    height: 8.8%;
+    transform: translate(-50%, -50%) scale(var(--g-scale, 1.12));
     pointer-events: auto;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.52));
     transition: left 0.12s linear, top 0.12s linear;
   }
 
@@ -1204,11 +1204,11 @@
   }
 
   @keyframes gotiPickPopUp {
-    0%   { transform: translate(-50%, -50%) scale(1.0); }
-    100% { transform: translate(-50%, -54%) scale(1.06); }
+    0%   { transform: translate(-50%, -50%) scale(1.12); }
+    100% { transform: translate(-50%, -54%) scale(1.2); }
   }
 
-  .gem-goti.is-moving { transform: translate(-50%, -53%) scale(1.08) !important; animation: none !important; z-index: 13 !important; }
+  .gem-goti.is-moving { transform: translate(-50%, -53%) scale(1.22) !important; animation: none !important; z-index: 13 !important; }
   .gem-goti svg { width: 100%; height: 100%; overflow: visible; }
 
   .pin-emo-tag {
@@ -1939,7 +1939,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "green_ludo_pro_v36";
+  const STORAGE_KEY = "green_ludo_pro_v37";
   const todayStr = new Date().toISOString().slice(0, 10);
 
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -2228,10 +2228,13 @@
     }
     if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     if (audioCtx && !diceNoiseBuffer) {
-      const len = Math.floor(audioCtx.sampleRate * 0.055);
+      const len = Math.floor(audioCtx.sampleRate * 0.045);
       diceNoiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const data = diceNoiseBuffer.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+      for (let i = 0; i < len; i++) {
+        const env = Math.exp(-i / (len * 0.22));
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
     }
     return audioCtx;
   }
@@ -2261,6 +2264,42 @@
     osc.start(startAt); osc.stop(startAt + dur + 0.02);
   }
 
+  function playDiceRattleHit(delay = 0, pitch = 420, gainAmt = 0.22) {
+    if (!profile.sound) return;
+    const ctx = ensureAudio();
+    if (!ctx || ctx.state !== "running" || !diceNoiseBuffer) return;
+    const startAt = ctx.currentTime + delay;
+
+    const src = ctx.createBufferSource();
+    src.buffer = diceNoiseBuffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(pitch * 2.4, startAt);
+    filter.Q.setValueAtTime(1.8, startAt);
+
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(gainAmt, startAt);
+    nGain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.042);
+
+    src.connect(filter);
+    filter.connect(nGain);
+    nGain.connect(ctx.destination);
+    src.start(startAt);
+
+    const thud = ctx.createOscillator();
+    const tGain = ctx.createGain();
+    thud.type = "sine";
+    thud.frequency.setValueAtTime(pitch, startAt);
+    thud.frequency.exponentialRampToValueAtTime(110, startAt + 0.035);
+    tGain.gain.setValueAtTime(gainAmt * 0.45, startAt);
+    tGain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.038);
+    thud.connect(tGain);
+    tGain.connect(ctx.destination);
+    thud.start(startAt);
+    thud.stop(startAt + 0.045);
+  }
+
   const DESI_ROYAL_MELODY = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
 
   function startBgMusic() {
@@ -2281,7 +2320,13 @@
   function sfxDice() {
     doVibrate(22);
     if (!profile.sound) return;
-    [2200, 1800, 2600, 1500].forEach((f, i) => playNote(f, 0.04, "triangle", 0.14, i * 0.065));
+    [
+      { d: 0.00, p: 460, g: 0.24 },
+      { d: 0.07, p: 520, g: 0.21 },
+      { d: 0.14, p: 440, g: 0.19 },
+      { d: 0.21, p: 560, g: 0.16 },
+      { d: 0.29, p: 390, g: 0.25 }
+    ].forEach(h => playDiceRattleHit(h.d, h.p, h.g));
   }
 
   function sfxSuperSix() {
@@ -3372,7 +3417,7 @@
 
     allTokens.forEach(item => {
       const { col, step, idx, xy } = item;
-      let leftPct, topPct, scaleVal = 1.0, isTopEdgeRow = false;
+      let leftPct, topPct, scaleVal = 1.12, isTopEdgeRow = false;
 
       if (step === -1) {
         [leftPct, topPct] = YARD_SPOT_PCT[col][idx];
@@ -3387,7 +3432,7 @@
         const [dx, dy] = CLUSTER_OFFSETS[count - 1][slot % 4];
         leftPct = Math.min(96.67, Math.max(3.33, baseLeft + dx));
         topPct = Math.min(96.67, Math.max(3.33, baseTop + dy));
-        if (count > 1) scaleVal = 0.74;
+        if (count > 1) scaleVal = 0.82;
       }
 
       const tKey = `${col}-${idx}`;
