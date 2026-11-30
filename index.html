@@ -920,15 +920,15 @@
     padding: 0 4px;
   }
 
-  /* ================= BALANCED 1:1 SQUARE PRO GAME SCREEN (#gameScreen) ================= */
+  /* ================= WIDE BADA BOARD + BIGGER KHAND PRO GAME SCREEN (#gameScreen) ================= */
   #gameScreen {
     display: none;
     flex: 1;
     min-height: 100dvh;
     flex-direction: column;
     justify-content: space-between;
-    padding: 8px 10px 10px;
-    gap: 7px;
+    padding: 6px 8px 8px;
+    gap: 5px;
     position: relative;
     background: var(--lobby-bg);
   }
@@ -940,7 +940,7 @@
     background: linear-gradient(180deg, rgba(4, 14, 40, 0.94), rgba(10, 34, 88, 0.9));
     border: 1.6px solid #ffca28;
     border-radius: 12px;
-    padding: 6px 8px;
+    padding: 5px 8px;
     gap: 5px;
   }
 
@@ -969,12 +969,12 @@
     background: linear-gradient(180deg, rgba(4, 14, 40, 0.94), rgba(10, 34, 88, 0.9));
     border: 1.6px solid #ffca28;
     border-radius: 11px;
-    padding: 5px 10px;
+    padding: 4px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    min-height: 30px;
+    min-height: 28px;
   }
 
   .reaction-badge { font-size: 15px; line-height: 1; }
@@ -1004,16 +1004,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    min-height: 58px;
+    min-height: 54px;
   }
 
   .seat-pod {
-    width: 48%;
-    max-width: 215px;
+    width: 48.5%;
+    max-width: 225px;
     background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
     border: 2px solid rgba(255, 202, 40, 0.6);
     border-radius: 14px;
-    padding: 6px 8px;
+    padding: 5px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1053,8 +1053,8 @@
   .mini-home-dot.done { background: #ffea00; box-shadow: 0 0 6px #ffea00; }
 
   .pod-dice-big {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
     border-radius: 12px;
     border: 2.2px solid #ffca28;
@@ -1099,13 +1099,14 @@
   .pip-dot { width: 7.5px; height: 7.5px; border-radius: 50%; background: #0f172a; }
   .pip-dot.pip-red { width: 9.5px; height: 9.5px; background: #ef233c; }
 
-  /* ================= TRUE 1:1 SQUARE LUXURY LUDO BOARD ================= */
+  /* ================= BADA LUXURY LUDO BOARD + WIDER KHAND (CELLS) ================= */
   .board-stage {
-    width: 100%;
+    width: calc(100% + 12px);
+    margin: 0 -6px;
     aspect-ratio: 1 / 1;
     background: var(--board-frame);
-    padding: 6px;
-    border-radius: 16px;
+    padding: 5px;
+    border-radius: 15px;
     box-shadow: 0 6px 0 #451a03, 0 14px 28px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 255, 255, 0.8);
     position: relative;
   }
@@ -1138,12 +1139,20 @@
     overflow: hidden;
   }
 
-  .sq { border: 0.6px solid #cbd5e1; display: flex; align-items: center; justify-content: center; position: relative; }
-  .sq-red    { background: linear-gradient(145deg, #ff4d6d, #d90429); border-color: rgba(0,0,0,0.12); }
-  .sq-green  { background: linear-gradient(145deg, #10b981, #047857); border-color: rgba(0,0,0,0.12); }
-  .sq-yellow { background: linear-gradient(145deg, #fde047, #eab308); border-color: rgba(0,0,0,0.12); }
-  .sq-blue   { background: linear-gradient(145deg, #38bdf8, #0284c7); border-color: rgba(0,0,0,0.12); }
-  .sq-white  { background: linear-gradient(180deg, #ffffff, #f1f5f9); }
+  .sq {
+    border: 1px solid #94a3b8;
+    box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .sq-red    { background: linear-gradient(145deg, #ff4d6d, #d90429); border-color: rgba(69, 10, 10, 0.35); }
+  .sq-green  { background: linear-gradient(145deg, #10b981, #047857); border-color: rgba(6, 78, 59, 0.35); }
+  .sq-yellow { background: linear-gradient(145deg, #fde047, #eab308); border-color: rgba(113, 63, 18, 0.35); }
+  .sq-blue   { background: linear-gradient(145deg, #38bdf8, #0284c7); border-color: rgba(12, 74, 110, 0.35); }
+  .sq-white  { background: linear-gradient(180deg, #ffffff, #f8fafc); }
   .sq-fx-flash { box-shadow: inset 0 0 0 2.5px #ffffff, 0 0 18px #ffea00; filter: brightness(1.18); }
 
   .board-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
@@ -1166,6 +1175,7 @@
 
   .tokens-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 
+  /* GOTI SIZE SAME AS REQUESTED (8.8% & scaleVal 1.12 / 0.82) */
   .gem-goti {
     position: absolute;
     width: 8.8%;
@@ -1242,7 +1252,7 @@
     background: linear-gradient(180deg, rgba(4, 14, 40, 0.94), rgba(10, 34, 88, 0.92));
     border: 1.6px solid #ffca28;
     border-radius: 11px;
-    padding: 6px 10px;
+    padding: 5px 10px;
     font-size: 11.5px;
     font-weight: 900;
     color: #ffea00;
@@ -1788,7 +1798,7 @@
     </nav>
   </section>
 
-  <!-- BALANCED 1:1 SQUARE PRO GAME SCREEN (#gameScreen) -->
+  <!-- WIDE BADA BOARD + BIGGER KHAND PRO GAME SCREEN (#gameScreen) -->
   <section id="gameScreen">
     <header class="game-header">
       <span class="game-logo">👑 <span class="hdr-green-sm">GREEN</span> <span class="hdr-ludo-lg">LUDO</span></span>
@@ -1832,33 +1842,33 @@
           <div id="ludoGrid15" class="ludo-15"></div>
 
           <svg class="board-overlay-svg" viewBox="0 0 1500 1500">
-            <rect x="80" y="80" width="440" height="440" rx="28" fill="#ffffff" stroke="#991b1b" stroke-width="10"/>
-            <rect x="98" y="98" width="404" height="404" rx="20" fill="#fff5f5" stroke="#fecdd3" stroke-width="4"/>
-            <circle cx="215" cy="215" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
-            <circle cx="385" cy="215" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
-            <circle cx="215" cy="385" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
-            <circle cx="385" cy="385" r="54" fill="#ffe4e6" stroke="#ef233c" stroke-width="8"/>
+            <rect x="65" y="65" width="470" height="470" rx="30" fill="#ffffff" stroke="#991b1b" stroke-width="11"/>
+            <rect x="83" y="83" width="434" height="434" rx="22" fill="#fff5f5" stroke="#fecdd3" stroke-width="4"/>
+            <circle cx="206" cy="206" r="64" fill="#ffe4e6" stroke="#ef233c" stroke-width="9.5"/>
+            <circle cx="394" cy="206" r="64" fill="#ffe4e6" stroke="#ef233c" stroke-width="9.5"/>
+            <circle cx="206" cy="394" r="64" fill="#ffe4e6" stroke="#ef233c" stroke-width="9.5"/>
+            <circle cx="394" cy="394" r="64" fill="#ffe4e6" stroke="#ef233c" stroke-width="9.5"/>
 
-            <rect x="980" y="80" width="440" height="440" rx="28" fill="#ffffff" stroke="#065f46" stroke-width="10"/>
-            <rect x="998" y="98" width="404" height="404" rx="20" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="4"/>
-            <circle cx="1115" cy="215" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
-            <circle cx="1285" cy="215" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
-            <circle cx="1115" cy="385" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
-            <circle cx="1285" cy="385" r="54" fill="#d1fae5" stroke="#10b981" stroke-width="8"/>
+            <rect x="965" y="65" width="470" height="470" rx="30" fill="#ffffff" stroke="#065f46" stroke-width="11"/>
+            <rect x="983" y="83" width="434" height="434" rx="22" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="4"/>
+            <circle cx="1106" cy="206" r="64" fill="#d1fae5" stroke="#10b981" stroke-width="9.5"/>
+            <circle cx="1294" cy="206" r="64" fill="#d1fae5" stroke="#10b981" stroke-width="9.5"/>
+            <circle cx="1106" cy="394" r="64" fill="#d1fae5" stroke="#10b981" stroke-width="9.5"/>
+            <circle cx="1294" cy="394" r="64" fill="#d1fae5" stroke="#10b981" stroke-width="9.5"/>
 
-            <rect x="80" y="980" width="440" height="440" rx="28" fill="#ffffff" stroke="#075985" stroke-width="10"/>
-            <rect x="98" y="998" width="404" height="404" rx="20" fill="#f0f9ff" stroke="#bae6fd" stroke-width="4"/>
-            <circle cx="215" cy="1115" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
-            <circle cx="385" cy="1115" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
-            <circle cx="215" cy="1285" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
-            <circle cx="385" cy="1285" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="8"/>
+            <rect x="65" y="965" width="470" height="470" rx="30" fill="#ffffff" stroke="#075985" stroke-width="11"/>
+            <rect x="83" y="983" width="434" height="434" rx="22" fill="#f0f9ff" stroke="#bae6fd" stroke-width="4"/>
+            <circle cx="206" cy="1106" r="64" fill="#e0f2fe" stroke="#0284c7" stroke-width="9.5"/>
+            <circle cx="394" cy="1106" r="64" fill="#e0f2fe" stroke="#0284c7" stroke-width="9.5"/>
+            <circle cx="206" cy="1294" r="64" fill="#e0f2fe" stroke="#0284c7" stroke-width="9.5"/>
+            <circle cx="394" cy="1294" r="64" fill="#e0f2fe" stroke="#0284c7" stroke-width="9.5"/>
 
-            <rect x="980" y="980" width="440" height="440" rx="28" fill="#ffffff" stroke="#92400e" stroke-width="10"/>
-            <rect x="998" y="998" width="404" height="404" rx="20" fill="#fefce8" stroke="#fef08a" stroke-width="4"/>
-            <circle cx="1115" cy="1115" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
-            <circle cx="1285" cy="1115" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
-            <circle cx="1115" cy="1285" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
-            <circle cx="1285" cy="1285" r="54" fill="#fef9c3" stroke="#eab308" stroke-width="8"/>
+            <rect x="965" y="965" width="470" height="470" rx="30" fill="#ffffff" stroke="#92400e" stroke-width="11"/>
+            <rect x="983" y="983" width="434" height="434" rx="22" fill="#fefce8" stroke="#fef08a" stroke-width="4"/>
+            <circle cx="1106" cy="1106" r="64" fill="#fef9c3" stroke="#eab308" stroke-width="9.5"/>
+            <circle cx="1294" cy="1106" r="64" fill="#fef9c3" stroke="#eab308" stroke-width="9.5"/>
+            <circle cx="1106" cy="1294" r="64" fill="#fef9c3" stroke="#eab308" stroke-width="9.5"/>
+            <circle cx="1294" cy="1294" r="64" fill="#fef9c3" stroke="#eab308" stroke-width="9.5"/>
 
             <polygon points="600,600 900,600 750,750" fill="#10b981" stroke="#1e293b" stroke-width="7"/>
             <polygon points="900,600 900,900 750,750" fill="#eab308" stroke="#1e293b" stroke-width="7"/>
@@ -1939,7 +1949,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "green_ludo_pro_v37";
+  const STORAGE_KEY = "green_ludo_pro_v38";
   const todayStr = new Date().toISOString().slice(0, 10);
 
   let profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -2042,10 +2052,10 @@
   const SAFE_SPOTS = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 
   const YARD_SPOT_PCT = {
-    red:    [[215 / 15, 215 / 15], [385 / 15, 215 / 15], [215 / 15, 385 / 15], [385 / 15, 385 / 15]],
-    green:  [[1115 / 15, 215 / 15], [1285 / 15, 215 / 15], [1115 / 15, 385 / 15], [1285 / 15, 385 / 15]],
-    blue:   [[215 / 15, 1115 / 15], [385 / 15, 1115 / 15], [215 / 15, 1285 / 15], [385 / 15, 1285 / 15]],
-    yellow: [[1115 / 15, 1115 / 15], [1285 / 15, 1115 / 15], [1115 / 15, 1285 / 15], [1285 / 15, 1285 / 15]]
+    red:    [[206 / 15, 206 / 15], [394 / 15, 206 / 15], [206 / 15, 394 / 15], [394 / 15, 394 / 15]],
+    green:  [[1106 / 15, 206 / 15], [1294 / 15, 206 / 15], [1106 / 15, 394 / 15], [1294 / 15, 394 / 15]],
+    blue:   [[206 / 15, 1106 / 15], [394 / 15, 1106 / 15], [206 / 15, 1294 / 15], [394 / 15, 1294 / 15]],
+    yellow: [[1106 / 15, 1106 / 15], [1294 / 15, 1106 / 15], [1106 / 15, 1294 / 15], [1294 / 15, 1294 / 15]]
   };
 
   const COLOR_START = { red: 0, green: 13, yellow: 26, blue: 39 };
@@ -2574,7 +2584,7 @@
         <b style="color:#ffea00;">❓ Help & About Green Ludo:</b><br>
         • यह 100% फ्री मनोरंजन लूडो गेम है (कोई रियल पैसा या जुआ नहीं)।<br>
         • Back दबाने पर मैच या ऐप बंद करने से पहले चेतावनी मिलेगी।<br>
-        • वर्जन: Green Ludo Studio v3.7
+        • वर्जन: Green Ludo Studio v3.8
       </div>
     `;
 
